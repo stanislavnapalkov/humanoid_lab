@@ -662,7 +662,7 @@
       el.innerHTML = progChip() + '<a class="who" href="#/account" title="Your account">@' + esc(me.username) + '</a><button class="linkbtn" id="signout" type="button">Sign out</button>';
       document.getElementById("signout").onclick = function () { (syncTimer && remoteOK ? FB.saveProgress(P).catch(function () {}) : Promise.resolve()).then(function () { return FB.signOut(); }).then(function () { me = null; signedOutProgress(); renderAuth(); route(); toast("Signed out", "info", "See you soon."); }, fail); };
     } else {
-      el.innerHTML = progChip() + '<a href="#/signin">Sign in</a><a class="cta" href="#/signup">Sign up</a>';
+      el.innerHTML = '<a href="#/signin">Sign in</a>' + progChip() + '<a class="cta" href="#/signup">Sign up</a>';
     }
   }
 
