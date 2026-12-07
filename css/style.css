@@ -419,3 +419,33 @@ main > .card h2{margin-top:0}
   .fwrap > .fside:first-child{order:2}
   .fwrap > .fmainc{order:1}
 }
+
+/* form Select component */
+.sortrow{align-items:center;gap:14px;margin:6px 0 16px}
+.sel{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.8rem;color:var(--dim)}
+.sel .sellabel{text-transform:uppercase;letter-spacing:.1em}
+.selbox{position:relative;display:inline-block}
+.selbox::after{content:"";position:absolute;right:12px;top:50%;width:7px;height:7px;border-right:2px solid var(--y);border-bottom:2px solid var(--y);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.selbox select{appearance:none;-webkit-appearance:none;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:0;font:inherit;font-size:.85rem;padding:10px 34px 10px 12px;min-height:40px;cursor:pointer}
+.selbox select:hover{border-color:var(--y)}
+.selbox select:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.selbox option{background:#101216;color:var(--text)}
+@media (max-width:860px){
+  /* phone header: logo and account on one row, menu on the second (was three rows) */
+  .top{display:grid;grid-template-columns:1fr auto;grid-template-areas:"brand auth" "nav nav";gap:8px 10px;padding:10px 16px}
+  .top .brand{grid-area:brand;font-size:.8rem;white-space:nowrap}
+  .top nav{grid-area:nav}
+  .top .auth{grid-area:auth;justify-self:end;gap:8px;font-size:.7rem;min-height:0}
+  .top .auth a.cta{padding:5px 8px}
+}
+@media (max-width:860px){ .top .auth a,.top .auth .chip,.top .auth .linkbtn,.top .auth .who{white-space:nowrap} }
+@media (max-width:400px){
+  .top .brand{font-size:.72rem}
+  .top .auth{gap:6px;font-size:.65rem}
+  .top .auth a{letter-spacing:.04em}
+  .top .auth a.cta{padding:5px 7px}
+}
+@media (max-width:340px){
+  .top{grid-template-columns:1fr;grid-template-areas:"brand" "nav" "auth"}
+  .top .auth{justify-self:start}
+}

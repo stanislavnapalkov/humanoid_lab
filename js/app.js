@@ -10,6 +10,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  function siteName(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } }
   function robot(id) { return DATA.robots.find(function (r) { return r.id === id; }); }
   function guide(id) { return DATA.guides.find(function (g) { return g.id === id; }); }
   function fullName(r) { return r.maker + " " + r.name; }
@@ -308,9 +309,17 @@
       DATA.robots.length + ' robots tracked. Specs refresh every day.</p>' +
       '<div id="homeprog" title="Open your progress">' + progStrip() + '</div>' +
       '<p><a class="btn" href="#/finder">Start the finder</a> &nbsp; <a class="btn ghost" href="#/robots">Browse all robots</a></p>' +
+      featuredRobots() +
       '<h2>Newest guides</h2><div class="grid">' + DATA.guides.map(guideCard).join("") + "</div>";
     typeText(document.getElementById("typed"), HERO);
     document.getElementById("homeprog").onclick = function (e) { if (!(e.target.closest && e.target.closest("a"))) go("#/progress"); };
+  }
+
+  function featuredRobots() {
+    var pick = ["unitree-g1", "tesla-optimus-gen3", "figure-03"].map(robot).filter(Boolean);
+    if (!pick.length) return "";
+    return '<h2>Meet the humanoids</h2><div class="grid">' + pick.map(function (r, i) { return robotCard(r, i, "yes", true); }).join("") + "</div>" +
+      '<p class="meta"><a href="#/robots">See all ' + DATA.robots.length + " robots &rarr;</a></p>";
   }
 
   function typeText(el, text) {
@@ -404,7 +413,7 @@
     var t = BADGE[maker] || String(maker).split(/\s+/).map(function (w) { return w.charAt(0); }).join("").slice(0, 2).toUpperCase();
     return '<span class="mbadge" title="' + esc(maker) + '" aria-hidden="true">' + esc(t) + "</span>";
   }
-  function robotCard(r, i, m) {
+  function robotCard(r, i, m, noPick) {
     var tags = '<span class="tag ' + (r.availability === "For sale" ? "y" : "") + '">' + esc(r.availability) + "</span>" +
       (m === "unknown" ? '<span class="tag r" title="The maker has not published this yet">some answers unknown</span>' : "") +
       (r.status === "needs_review" ? '<span class="tag w" title="We are double-checking these specs">specs being checked</span>' : "");
@@ -412,7 +421,7 @@
       '<h3><a class="title" href="#/robot/' + esc(r.id) + '">' + esc(r.name) + "</a></h3><p>" + esc(r.summary) + "</p>" +
       '<div class="tags">' + tags + "</div>" +
       '<div class="tags"><span class="tag">' + (money(r.price_usd) || "price ?") + "</span><span class=\"tag\">" + (fmt(r.height_cm, " cm") || "height ?") + "</span></div>" +
-      '<label class="pick"><input type="checkbox" data-id="' + esc(r.id) + '"' + (picked.indexOf(r.id) > -1 ? " checked" : "") + "> Add to compare</label></article>";
+      (noPick ? "" : '<label class="pick"><input type="checkbox" data-id="' + esc(r.id) + '"' + (picked.indexOf(r.id) > -1 ? " checked" : "") + "> Add to compare</label>") + "</article>";
   }
 
   function compareBar() {
@@ -444,10 +453,39 @@
     updateBar();
   }
 
+  // ---- form Select component: label above a styled dropdown, same look everywhere
+  function selectField(o) {
+    return '<label class="sel" for="' + esc(o.id) + '"><span class="sellabel">' + esc(o.label) + '</span><span class="selbox"><select id="' + esc(o.id) + '">' +
+      o.options.map(function (op) { return '<option value="' + esc(op[0]) + '"' + (op[0] === o.value ? " selected" : "") + ">" + esc(op[1]) + "</option>"; }).join("") + "</select></span></label>";
+  }
+  var robotSort = "default";
+  var SORTS = [["default", "Featured order"], ["price_asc", "Price: low to high"], ["price_desc", "Price: high to low"], ["height_desc", "Height: tall to short"], ["height_asc", "Height: short to tall"], ["name", "Name: A to Z"]];
+  function sortedRobots(mode) {
+    var list = DATA.robots.slice(), key = { price_asc: "price_usd", price_desc: "price_usd", height_asc: "height_cm", height_desc: "height_cm" }[mode];
+    if (mode === "name") return list.sort(function (a, b) { return fullName(a).localeCompare(fullName(b)); });
+    if (!key) return list;
+    var dir = /_desc$/.test(mode) ? -1 : 1;
+    return list.sort(function (a, b) {   // robots with no published value always go last
+      var x = a[key], y = b[key];
+      if (x == null && y == null) return 0;
+      if (x == null) return 1;
+      if (y == null) return -1;
+      return (x - y) * dir;
+    });
+  }
   function robots() {
     main.innerHTML = "<h1>All robots</h1><p class=\"lead\">" + DATA.robots.length + " humanoids tracked. Tick up to three to compare.</p>" +
-      '<div class="grid">' + DATA.robots.map(function (r, i) { return robotCard(r, i, "yes"); }).join("") + "</div>" + compareBar();
-    wirePicks(main);
+      '<div class="toolrow sortrow">' + selectField({ id: "robotsort", label: "Sort by", value: robotSort, options: SORTS }) + '<span class="meta" id="sortnote" aria-live="polite"></span></div>' +
+      '<div class="grid" id="rgrid"></div>' + compareBar();
+    function paint() {
+      var list = sortedRobots(robotSort), grid = document.getElementById("rgrid");
+      grid.innerHTML = list.map(function (r, i) { return robotCard(r, i, "yes"); }).join("");
+      var unknownN = /^(price|height)/.test(robotSort) ? list.filter(function (r) { return r[/^price/.test(robotSort) ? "price_usd" : "height_cm"] == null; }).length : 0;
+      document.getElementById("sortnote").textContent = unknownN ? unknownN + " robot" + (unknownN === 1 ? " has" : "s have") + " no published " + (/^price/.test(robotSort) ? "price" : "height") + " yet and " + (unknownN === 1 ? "is" : "are") + " listed last." : "";
+      wirePicks(main);
+    }
+    document.getElementById("robotsort").addEventListener("change", function (e) { robotSort = e.target.value; paint(); });
+    paint();
   }
 
   function row(label, vals, i) {
@@ -480,7 +518,7 @@
         return l ? esc(l) + (r.software && r.software.notes ? "<small>" + esc(r.software.notes) + "</small>" : "") : null;
       }), 7),
       row("Official sources", list.map(function (r) {
-        return r.sources.map(function (s, k) { return '<a href="' + esc(s) + '" rel="noopener" target="_blank">source ' + (k + 1) + "</a>"; }).join("<br>") +
+        return r.sources.map(function (s, k) { return '<a href="' + esc(s) + '" rel="noopener" target="_blank">' + esc(siteName(s) || "source " + (k + 1)) + "</a>"; }).join("<br>") +
           (r.spec_note ? "<small>" + esc(r.spec_note) + "</small>" : "");
       }), 8)
     ].join("");
@@ -689,7 +727,7 @@
   function threadStatus(t) {
     if (t.accepted_post_id) return '<span class="st ok">✓ Solved</span>';
     // an open question stays marked until it is solved or another member replies (the author's own follow-ups do not count)
-    if (t.kind === "ask" && (t.others == null ? t.replies : t.others) === 0) return '<span class="st open">● Needs an answer</span>';
+    if (t.kind === "ask" && !/^welcome\b/i.test(t.title || "") && (t.others == null ? t.replies : t.others) === 0) return '<span class="st open">● Needs an answer</span>';
     return "";
   }
   function threadRow(t, i) {

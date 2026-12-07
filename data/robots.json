@@ -15,13 +15,27 @@
       "battery_hours": null,
       "payload_kg": 20,
       "dof": null,
-      "software": { "languages": [], "ros2": false, "sdk": null, "notes": "Closed system (Tesla FSD-derived AI). No public SDK." },
+      "software": {
+        "languages": [],
+        "ros2": false,
+        "sdk": null,
+        "notes": "Closed system (Tesla FSD-derived AI). No public SDK."
+      },
       "summary": "Tesla's mass-production humanoid, aimed at factory work first and homes later.",
       "spec_note": "Tesla's own site does not publish a spec sheet. Height, weight, and payload come from non-official reports and should be treated as unconfirmed.",
-      "sources": ["https://www.tesla.com/master-plan-part-4", "https://www.tesla.com/we-robot"],
-      "other_sources": ["https://humanoid.press/database/humanoid-press-database-tesla-optimus-3/", "https://aiwiki.ai/wiki/tesla_optimus_gen_3"],
+      "sources": [
+        "https://www.tesla.com/master-plan-part-4",
+        "https://www.tesla.com/we-robot"
+      ],
+      "other_sources": [
+        "https://humanoid.press/database/humanoid-press-database-tesla-optimus-3/",
+        "https://aiwiki.ai/wiki/tesla_optimus_gen_3"
+      ],
       "refresh": null,
-      "guides": ["how-robots-learn", "safety-checklist"],
+      "guides": [
+        "how-robots-learn",
+        "safety-checklist"
+      ],
       "last_checked": "2026-12-06",
       "status": "needs_review"
     },
@@ -38,13 +52,28 @@
       "battery_hours": 5,
       "payload_kg": 20,
       "dof": null,
-      "software": { "languages": [], "ros2": false, "sdk": null, "notes": "Runs the company's own Helix AI. No public SDK found." },
+      "software": {
+        "languages": [],
+        "ros2": false,
+        "sdk": null,
+        "notes": "Runs the company's own Helix AI. No public SDK found."
+      },
       "summary": "Home-focused humanoid with a 2.3 kWh battery and wireless charging.",
       "spec_note": "Height 5'8\", weight, payload, and runtime are from Figure's product page.",
-      "sources": ["https://figure.ai/figure", "https://www.figure.ai/news/introducing-figure-03", "https://figure.ai/news/f-03-battery-development"],
+      "sources": [
+        "https://figure.ai/figure",
+        "https://www.figure.ai/news/introducing-figure-03",
+        "https://figure.ai/news/f-03-battery-development"
+      ],
       "other_sources": [],
-      "refresh": { "url": "https://figure.ai/figure", "price_regex": null },
-      "guides": ["how-robots-learn", "safety-checklist"],
+      "refresh": {
+        "url": "https://figure.ai/figure",
+        "price_regex": null
+      },
+      "guides": [
+        "how-robots-learn",
+        "safety-checklist"
+      ],
       "last_checked": "2026-12-06",
       "status": "ok"
     },
@@ -61,13 +90,25 @@
       "battery_hours": 4,
       "payload_kg": 22.7,
       "dof": null,
-      "software": { "languages": [], "ros2": false, "sdk": null, "notes": "Used with Agility's Arc workflow software. Public SDK not found." },
+      "software": {
+        "languages": [],
+        "ros2": false,
+        "sdk": null,
+        "notes": "Used with Agility's Arc workflow software. Public SDK not found."
+      },
       "summary": "Warehouse humanoid with bird-like backwards legs, built to work near people.",
       "spec_note": "Payload is the repeated-lift figure (50 lb) from the Digit 5 launch release. The four-hour battery figure comes from a March 2025 Digit update, not specifically from Digit 5. Height and weight for Digit 5 were not found; an earlier Digit was listed at 5'9\" and 140 lb.",
-      "sources": ["https://www.agilityrobotics.com/solutions/digit-5", "https://www.agilityrobotics.com/solutions/digit/spec-sheet", "https://agilityrobotics.com/content/agility-unveils-digit-5-humanoid-robot-built-for-cooperatively-safe-work-at-scale"],
+      "sources": [
+        "https://www.agilityrobotics.com/solutions/digit-5",
+        "https://www.agilityrobotics.com/solutions/digit/spec-sheet",
+        "https://agilityrobotics.com/content/agility-unveils-digit-5-humanoid-robot-built-for-cooperatively-safe-work-at-scale"
+      ],
       "other_sources": [],
       "refresh": null,
-      "guides": ["how-robots-learn", "safety-checklist"],
+      "guides": [
+        "how-robots-learn",
+        "safety-checklist"
+      ],
       "last_checked": "2026-12-06",
       "status": "needs_review"
     },
@@ -84,13 +125,25 @@
       "battery_hours": 4,
       "payload_kg": 30,
       "dof": 56,
-      "software": { "languages": [], "ros2": false, "sdk": null, "notes": "Enterprise product. No public SDK found." },
+      "software": {
+        "languages": [],
+        "ros2": false,
+        "sdk": null,
+        "notes": "Enterprise product. No public SDK found."
+      },
       "summary": "Industrial humanoid for factory floors with a self-swapping battery.",
       "spec_note": "From the maker's spec sheet: 56 degrees of freedom, 4 hours of battery (2 hours with heavy lifting), sustained payload 30 kg, instant payload 50 kg.",
-      "sources": ["https://bostondynamics.com/atlas/", "https://bostondynamics.com/wp-content/uploads/2026/01/atlas-spec-sheet.pdf", "https://bostondynamics.com/blog/enterprise-robotics-redefined/"],
+      "sources": [
+        "https://bostondynamics.com/atlas/",
+        "https://bostondynamics.com/wp-content/uploads/2026/01/atlas-spec-sheet.pdf",
+        "https://bostondynamics.com/blog/enterprise-robotics-redefined/"
+      ],
       "other_sources": [],
       "refresh": null,
-      "guides": ["how-robots-learn", "safety-checklist"],
+      "guides": [
+        "how-robots-learn",
+        "safety-checklist"
+      ],
       "last_checked": "2026-12-06",
       "status": "ok"
     },
@@ -107,13 +160,25 @@
       "battery_hours": 4,
       "payload_kg": 25,
       "dof": null,
-      "software": { "languages": [], "ros2": false, "sdk": null, "notes": "Runs NVIDIA Jetson computers. Public SDK not found." },
+      "software": {
+        "languages": [],
+        "ros2": false,
+        "sdk": null,
+        "notes": "Runs NVIDIA Jetson computers. Public SDK not found."
+      },
       "summary": "Human-sized industrial humanoid with hot-swappable batteries.",
       "spec_note": "Figures are for the original Apollo from Apptronik's announcements: 5'8\" tall, 160 lb, lifts 55 lb, four hours per battery. Apptronik's Apollo 2 page does not list these numbers. One Apptronik-hosted article quotes a different, larger size (6'2\", 300 lb), so verify before relying on it.",
-      "sources": ["https://apptronik.com/apollo/apollo-2", "https://apptronik.com/news-collection/apptronik-unveils-apollo", "https://apptronik.com/news-collection/apptronik-collaborates-with-nvidia"],
+      "sources": [
+        "https://apptronik.com/apollo/apollo-2",
+        "https://apptronik.com/news-collection/apptronik-unveils-apollo",
+        "https://apptronik.com/news-collection/apptronik-collaborates-with-nvidia"
+      ],
       "other_sources": [],
       "refresh": null,
-      "guides": ["how-robots-learn", "safety-checklist"],
+      "guides": [
+        "how-robots-learn",
+        "safety-checklist"
+      ],
       "last_checked": "2026-12-06",
       "status": "needs_review"
     },
@@ -123,8 +188,8 @@
       "maker": "1X Technologies",
       "availability": "Pre-order",
       "availability_note": "Home humanoid. The maker says first units ship in 2026, with some customers later.",
-      "price_usd": null,
-      "price_note": "The maker's order page shows a $200 deposit. The full price was not captured here.",
+      "price_usd": 20000,
+      "price_note": "The maker's launch page lists Early Access at $20,000 with priority delivery in 2026. A $200 deposit reserves one. News reports mention a $499 per month subscription, which we have not confirmed on the maker's page.",
       "height_cm": 168,
       "weight_kg": 30,
       "battery_hours": null,
@@ -133,10 +198,17 @@
       "software": null,
       "summary": "Soft, quiet home humanoid at about 30 kg that can lift over 150 lb.",
       "spec_note": "From the maker: 5'6\", 66 lb, carries 55 lb, arm payload 18 lb. The payload shown here is the carry figure.",
-      "sources": ["https://www.1x.tech/neo", "https://www.1x.tech/discover/neo-home-robot", "https://www.1x.tech/discover/neo-factory"],
+      "sources": [
+        "https://www.1x.tech/neo",
+        "https://www.1x.tech/discover/neo-home-robot",
+        "https://www.1x.tech/discover/neo-factory"
+      ],
       "other_sources": [],
       "refresh": null,
-      "guides": ["how-robots-learn", "safety-checklist"],
+      "guides": [
+        "how-robots-learn",
+        "safety-checklist"
+      ],
       "last_checked": "2026-12-06",
       "status": "needs_review"
     },
@@ -153,13 +225,35 @@
       "battery_hours": 2,
       "payload_kg": 2,
       "dof": 23,
-      "software": { "languages": ["C++", "Python"], "ros2": true, "sdk": "unitree_sdk2", "notes": "Secondary development is on the EDU version." },
+      "software": {
+        "languages": [
+          "C++",
+          "Python"
+        ],
+        "ros2": true,
+        "sdk": "unitree_sdk2",
+        "notes": "Secondary development is on the EDU version."
+      },
       "summary": "The affordable small humanoid for labs, schools, and serious hobbyists.",
       "spec_note": "Price, weight, and battery are from Unitree's page. One Unitree page lists height as 1270 mm and another as 1320 mm. Payload, DoF, and SDK details come from a reseller and third-party docs.",
-      "sources": ["https://www.unitree.com/g1"],
-      "other_sources": ["https://www.robotshop.com/products/unitree-g1-humanoid-robot-us", "https://www.ifixit.com/Device/Unitree_G1", "https://westonrobot.github.io/docs-legacy/robot_user_guide/unitree/g1.html"],
-      "refresh": { "url": "https://www.unitree.com/g1", "price_regex": "Price from \\$([0-9.]+)K", "price_multiplier": 1000 },
-      "guides": ["how-robots-learn", "walking-policy-sim-first", "safety-checklist"],
+      "sources": [
+        "https://www.unitree.com/g1"
+      ],
+      "other_sources": [
+        "https://www.robotshop.com/products/unitree-g1-humanoid-robot-us",
+        "https://www.ifixit.com/Device/Unitree_G1",
+        "https://westonrobot.github.io/docs-legacy/robot_user_guide/unitree/g1.html"
+      ],
+      "refresh": {
+        "url": "https://www.unitree.com/g1",
+        "price_regex": "Price from \\$([0-9.]+)K",
+        "price_multiplier": 1000
+      },
+      "guides": [
+        "how-robots-learn",
+        "walking-policy-sim-first",
+        "safety-checklist"
+      ],
       "last_checked": "2026-12-06",
       "status": "ok"
     },
@@ -176,13 +270,29 @@
       "battery_hours": null,
       "payload_kg": null,
       "dof": null,
-      "software": { "languages": ["C++", "Python"], "ros2": true, "sdk": "unitree_sdk2", "notes": "Same SDK family as G1. Verify for your exact model." },
+      "software": {
+        "languages": [
+          "C++",
+          "Python"
+        ],
+        "ros2": true,
+        "sdk": "unitree_sdk2",
+        "notes": "Same SDK family as G1. Verify for your exact model."
+      },
       "summary": "Full-size, fast, and strong. Built for research institutions.",
       "spec_note": "Height and weight are Unitree's figures for H1 (about 180 cm, 47 kg). H1-2 is listed at about 178 cm and 70 kg with 27 DoF. Price is not on Unitree's page.",
-      "sources": ["https://unitree.com/h1"],
-      "other_sources": ["https://www.therobotreport.com/unitree-robotics-unveils-g1-humanoid-for-16k/"],
+      "sources": [
+        "https://unitree.com/h1"
+      ],
+      "other_sources": [
+        "https://www.therobotreport.com/unitree-robotics-unveils-g1-humanoid-for-16k/"
+      ],
       "refresh": null,
-      "guides": ["how-robots-learn", "walking-policy-sim-first", "safety-checklist"],
+      "guides": [
+        "how-robots-learn",
+        "walking-policy-sim-first",
+        "safety-checklist"
+      ],
       "last_checked": "2026-12-06",
       "status": "needs_review"
     },
@@ -202,10 +312,16 @@
       "software": null,
       "summary": "Industrial humanoid that swaps its own battery in about 3 minutes for near 24-hour work.",
       "spec_note": "The 52 DoF and 15 kg stable load come from UBTECH's company filing for the torso. Height, weight, and runtime per battery were not found on the pages checked.",
-      "sources": ["https://www.ubtrobot.com/en/humanoid/products/walker-s2", "https://owebsite-cdn.ubtrobot.com/resources/file/2026/04/21/797179114676293.pdf"],
+      "sources": [
+        "https://www.ubtrobot.com/en/humanoid/products/walker-s2",
+        "https://owebsite-cdn.ubtrobot.com/resources/file/2026/04/21/797179114676293.pdf"
+      ],
       "other_sources": [],
       "refresh": null,
-      "guides": ["how-robots-learn", "safety-checklist"],
+      "guides": [
+        "how-robots-learn",
+        "safety-checklist"
+      ],
       "last_checked": "2026-12-06",
       "status": "needs_review"
     },
@@ -225,10 +341,16 @@
       "software": null,
       "summary": "Full-size performance humanoid with fleet control and VR teleoperation.",
       "spec_note": "A2 Lite: about 169 cm, 63 kg, about 2 hours standing endurance. A2 Ultra: 69 kg, 40 DoF, about 3 hours standing. AgiBot also makes smaller and larger models (X2, A3, A2-Max, G1) not listed here.",
-      "sources": ["https://store.agibot.com/products/a2-lite", "https://store.agibot.com/products/a2-ultra"],
+      "sources": [
+        "https://store.agibot.com/products/a2-lite",
+        "https://store.agibot.com/products/a2-ultra"
+      ],
       "other_sources": [],
       "refresh": null,
-      "guides": ["how-robots-learn", "safety-checklist"],
+      "guides": [
+        "how-robots-learn",
+        "safety-checklist"
+      ],
       "last_checked": "2026-12-06",
       "status": "ok"
     },
@@ -248,10 +370,14 @@
       "software": null,
       "summary": "Xiaomi's full-size humanoid. Reads emotions and maps its surroundings in 3D.",
       "spec_note": "From Xiaomi's product page: 177 cm, 52 kg, 21 degrees of freedom, top speed 3.6 km/h.",
-      "sources": ["https://www.mi.com/tr/product/xiaomi-cyberone/"],
+      "sources": [
+        "https://www.mi.com/tr/product/xiaomi-cyberone/"
+      ],
       "other_sources": [],
       "refresh": null,
-      "guides": ["how-robots-learn"],
+      "guides": [
+        "how-robots-learn"
+      ],
       "last_checked": "2026-12-06",
       "status": "ok"
     },
@@ -271,10 +397,15 @@
       "software": null,
       "summary": "French industrial humanoid built for heavy loads, made with Renault.",
       "spec_note": "The pages checked give no numeric specs. The maker says it is designed for 8 to 22 hours of operation a day.",
-      "sources": ["https://www.wandercraft.eu/calvin", "https://en.wandercraft.eu/calvin-40"],
+      "sources": [
+        "https://www.wandercraft.eu/calvin",
+        "https://en.wandercraft.eu/calvin-40"
+      ],
       "other_sources": [],
       "refresh": null,
-      "guides": ["how-robots-learn"],
+      "guides": [
+        "how-robots-learn"
+      ],
       "last_checked": "2026-12-06",
       "status": "needs_review"
     },
@@ -294,10 +425,16 @@
       "software": null,
       "summary": "German humanoid, 20% lighter than the previous generation, powered by NEURA's Neuron AI.",
       "spec_note": "From NEURA's 4NE1 page: height 180 cm, weight 80 kg, speed 5 km/h. The payload value was not readable. The earlier Gen 3 was announced with a 100 kg lift. The ROS 2 and Python SDK that NEURA lists is for its MiPA robot, not 4NE1.",
-      "sources": ["https://neura-robotics.com/products/4ne1/", "https://neura-robotics.com/tum-robogym-munich-4ne1-gen4-launch/"],
+      "sources": [
+        "https://neura-robotics.com/products/4ne1/",
+        "https://neura-robotics.com/tum-robogym-munich-4ne1-gen4-launch/"
+      ],
       "other_sources": [],
       "refresh": null,
-      "guides": ["how-robots-learn", "safety-checklist"],
+      "guides": [
+        "how-robots-learn",
+        "safety-checklist"
+      ],
       "last_checked": "2026-12-06",
       "status": "needs_review"
     }
