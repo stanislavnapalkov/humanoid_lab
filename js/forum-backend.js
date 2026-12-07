@@ -12,6 +12,7 @@
   // arrived from a password-reset email link (or from one that has expired).
   var startHash = String(location.hash || "");
   B.recovery = /[#&]type=recovery/.test(startHash);
+  B.confirmed = /[#&]type=signup/.test(startHash);   // the person just clicked the confirmation link in the sign-up email
   B.linkError = /error_code=otp_expired|error=access_denied/.test(startHash) ? "expired" : null;
 
   var LIMITS = { titleMin: 3, titleMax: 120, bodyMax: 5000, userRe: /^[A-Za-z0-9_]{3,24}$/, passMin: 8 };
@@ -75,7 +76,7 @@
     };
     B.signUp = function (email, pass, username, captcha) {
       var bad = checkSignup(email, pass, username); if (bad) return fail(bad);
-      return sb.auth.signUp({ email: email, password: pass, options: { data: { username: username }, captchaToken: captcha || undefined } }).then(function (r) {
+      return sb.auth.signUp({ email: email, password: pass, options: { data: { username: username }, captchaToken: captcha || undefined, emailRedirectTo: location.origin + location.pathname } }).then(function (r) {
         if (r.error) throw new Error(friendly(r.error));
         return { user: toUser(r.data.user), needsConfirm: !r.data.session };
       });

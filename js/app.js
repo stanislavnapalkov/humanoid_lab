@@ -259,7 +259,7 @@
     document.querySelectorAll("nav a").forEach(function (a) {
       a.classList.toggle("on", a.getAttribute("href") === "#/" + page);
     });
-    var views = { home: home, finder: finder, robots: robots, compare: compare, robot: robotPage, guides: guides, guide: guidePage, progress: progressPage, forum: forum, thread: threadPage, about: textPage("about"), contact: textPage("contact"), privacy: textPage("privacy"), terms: textPage("terms"), signin: signinPage, signup: signupPage, account: accountPage, forgot: forgotPage, reset: resetPage };
+    var views = { home: home, finder: finder, robots: robots, compare: compare, robot: robotPage, guides: guides, guide: guidePage, progress: progressPage, forum: forum, thread: threadPage, about: textPage("about"), contact: textPage("contact"), privacy: textPage("privacy"), terms: textPage("terms"), signin: signinPage, signup: signupPage, account: accountPage, confirmed: confirmedPage, forgot: forgotPage, reset: resetPage };
     (views[page] || notFound)(parts[1]);
     window.scrollTo(0, 0);
     main.focus({ preventScroll: true });
@@ -280,6 +280,7 @@
     forum: ["Forum | HUMANOID//LAB", "Ask questions, share code and show your humanoid robot builds."],
     thread: ["Forum thread | HUMANOID//LAB", "A question, build or code snippet from the HUMANOID//LAB forum."],
     signin: ["Sign in | HUMANOID//LAB", "Sign in to post in the forum and save your progress."],
+    confirmed: ["Email confirmed | HUMANOID//LAB", "Your email address is confirmed and your account is ready."],
     account: ["Your account | HUMANOID//LAB", "Download your data or delete your account."],
     signup: ["Sign up | HUMANOID//LAB", "Create a free account to post in the forum and save your progress."],
     forgot: ["Reset your password | HUMANOID//LAB", "Get an email link to choose a new password."],
@@ -1050,6 +1051,12 @@
       }).catch(function (er) { b.disabled = false; b.textContent = "Delete my account"; msg(document.getElementById("de"), er.message); });
     });
   }
+
+  function confirmedPage() {
+    main.innerHTML = '<h1>Email confirmed</h1><div class="ok" role="status">&#10003; Your email address is confirmed. Your account is ready.</div>' +
+      '<p class="lead">' + (me ? "You are signed in as <b>@" + esc(me.username) + "</b>. Welcome to HUMANOID//LAB." : "You can sign in now.") + "</p>" +
+      '<p>' + (me ? '<a class="btn" href="#/finder">Start the finder</a> <a class="btn ghost" href="#/forum">Open the forum</a>' : '<a class="btn" href="#/signin">Sign in</a>') + "</p>";
+  }
   function signinPage() { authPage("in"); }
   function signupPage() { authPage("up"); }
 
@@ -1107,7 +1114,7 @@
     }).catch(function (e) { box.textContent = "Could not load discussion: " + e.message; });
   }
 
-  Promise.all([load(), FB.getUser().then(function (u) { me = u; }).catch(function () { me = null; })]).then(function () { renderAuth(); if (FB.recovery || FB.linkError) currentPath = "#/reset"; if (FB.onChange) FB.onChange(function (ev, u) { var was = me; me = u; renderAuth(); if (ev === "SIGNED_IN" && u && !was) { toast("Signed in as @" + u.username, "ok"); syncProgress(); } if (ev === "SIGNED_OUT" && was) signedOutProgress(); if (ev === "PASSWORD_RECOVERY") go("#/reset"); }); route(); renderAuth(); (me ? syncProgress() : Promise.resolve()).then(function () { checkin(); if (me) award({ label: "Account", mission: "account" }); }); }).catch(function (e) {
+  Promise.all([load(), FB.getUser().then(function (u) { me = u; }).catch(function () { me = null; })]).then(function () { renderAuth(); if (FB.recovery || FB.linkError) currentPath = "#/reset"; else if (FB.confirmed) currentPath = "#/confirmed"; if (FB.onChange) FB.onChange(function (ev, u) { var was = me; me = u; renderAuth(); if (ev === "SIGNED_IN" && u && !was) { if (FB.confirmed) { FB.confirmed = false; go("#/confirmed"); } else toast("Signed in as @" + u.username, "ok"); syncProgress(); } if (ev === "SIGNED_OUT" && was) signedOutProgress(); if (ev === "PASSWORD_RECOVERY") go("#/reset"); }); route(); renderAuth(); (me ? syncProgress() : Promise.resolve()).then(function () { checkin(); if (me) award({ label: "Account", mission: "account" }); }); }).catch(function (e) {
     main.innerHTML = '<h1>Could not load data</h1><div class="empty">' + esc(e.message) + "<br>Serve the folder with a web server (see README) instead of opening the file directly.</div>";
   });
 })();
