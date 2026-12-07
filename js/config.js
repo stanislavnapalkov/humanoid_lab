@@ -18,5 +18,5 @@ window.SITE_CONFIG = {
   oauth: ["github", "google"],
   // Where Supabase hosts your data, for the Privacy page. Leave empty to show a general sentence instead.
   // Find it in Supabase: Project Settings > General > Region. For example "US East (N. Virginia)".
-  dataRegion: ""
+  dataRegion: "Canada (Central)"
 };
