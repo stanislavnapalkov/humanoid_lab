@@ -383,3 +383,5 @@ main > .card h2{margin-top:0}
 .toast.xp{padding:5px 10px;font-size:.75rem;opacity:.92;border-left-width:2px}
 .toast.xp small{display:inline;margin:0 0 0 6px}
 .by{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);border:1px solid var(--line);padding:0 5px;margin-left:2px}
+
+.cf{min-height:0;margin:0 0 12px}

@@ -73,16 +73,16 @@
     B.oauth = function (provider) {
       return sb.auth.signInWithOAuth({ provider: provider, options: { redirectTo: location.origin + location.pathname } }).then(function (r) { if (r.error) throw new Error(friendly(r.error)); });
     };
-    B.signUp = function (email, pass, username) {
+    B.signUp = function (email, pass, username, captcha) {
       var bad = checkSignup(email, pass, username); if (bad) return fail(bad);
-      return sb.auth.signUp({ email: email, password: pass, options: { data: { username: username } } }).then(function (r) {
+      return sb.auth.signUp({ email: email, password: pass, options: { data: { username: username }, captchaToken: captcha || undefined } }).then(function (r) {
         if (r.error) throw new Error(friendly(r.error));
         return { user: toUser(r.data.user), needsConfirm: !r.data.session };
       });
     };
-    B.signIn = function (email, pass) {
-      return sb.auth.signInWithPassword({ email: email, password: pass }).then(function (r) {
-        if (r.error) throw new Error("Wrong email or password, or the email is not confirmed yet.");
+    B.signIn = function (email, pass, captcha) {
+      return sb.auth.signInWithPassword({ email: email, password: pass, options: { captchaToken: captcha || undefined } }).then(function (r) {
+        if (r.error) throw new Error(/captcha/i.test(r.error.message || "") ? "The human check did not pass. Please try again." : "Wrong email or password, or the email is not confirmed yet.");
         return hydrate(r.data.user);
       });
     };
@@ -110,9 +110,9 @@
       });
     };
 
-    B.requestReset = function (email) {
+    B.requestReset = function (email, captcha) {
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail("Enter a valid email address.");
-      return sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname }).then(function (r) {
+      return sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname, captchaToken: captcha || undefined }).then(function (r) {
         if (r.error) throw new Error(friendly(r.error));
         return { demo: false };
       });

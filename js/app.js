@@ -61,6 +61,7 @@
     [/invalid login credentials/i, "That email and password do not match. Check both, or use Forgot password."],
     [/email not confirmed/i, "Please confirm your email first. Open the link we sent you, then sign in."],
     [/already registered|already been registered|already exists/i, "An account with this email already exists. Sign in instead."],
+    [/captcha/i, "The human check did not pass. Please try again."],
     [/posting too fast/i, "You are posting too fast. Wait a few minutes and try again."],
     [/rate limit|too many requests|over_.*_rate_limit/i, "Too many attempts in a short time. Wait a few minutes and try again."],
     [/missing oauth secret|provider is not enabled|unsupported provider/i, "This sign-in method is not switched on yet. Use your email and password for now."],
@@ -956,6 +957,25 @@
     }).catch(function (e) { document.getElementById("tbox").textContent = "Could not load thread: " + friendly(e.message); });
   }
 
+
+  // ---- optional human check (Cloudflare Turnstile). Only loads on sign-in, sign-up and reset pages, and only when a site key is set in js/config.js.
+  var turnstileLoad = null;
+  function humanCheck(boxId) {
+    var key = (window.SITE_CONFIG || {}).turnstileSiteKey, state = { token: "", on: !!(key && FB.mode === "live"), widget: null };
+    if (!state.on) return state;
+    var box = document.getElementById(boxId);
+    turnstileLoad = turnstileLoad || new Promise(function (res, rej) {
+      var sc = document.createElement("script"); sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; sc.async = true;
+      sc.onload = res; sc.onerror = function () { turnstileLoad = null; rej(new Error("load")); }; document.head.appendChild(sc);
+    });
+    turnstileLoad.then(function () {
+      if (!box || !box.isConnected) return;
+      state.widget = window.turnstile.render(box, { sitekey: key, theme: "dark", callback: function (t) { state.token = t; }, "expired-callback": function () { state.token = ""; }, "error-callback": function () { state.token = ""; } });
+    }).catch(function () { if (box) box.textContent = "The human check could not load. Check your connection and reload the page."; });
+    state.reset = function () { state.token = ""; try { if (state.widget != null) window.turnstile.reset(state.widget); } catch (e) { /* ignore */ } };
+    return state;
+  }
+
   function authPage(mode) {
     var up = mode === "up";
     var provs = FB.mode === "live" ? ((window.SITE_CONFIG || {}).oauth || []) : [];
@@ -966,10 +986,10 @@
       (up ? '<label>Username<input name="username" autocomplete="username" maxlength="24" required><small>3 to 24 letters, numbers, or underscores. Shown on your posts.</small></label>' : "") +
       '<label>Email<input name="email" type="email" autocomplete="email" required>' + (up ? "<small>Never shown to others.</small>" : "") + "</label>" +
       '<label>Password<input name="password" type="password" autocomplete="' + (up ? "new-password" : "current-password") + '" required>' + (up ? "<small>At least 8 characters.</small>" : "") + "</label>" +
-      '<div id="ae" class="err" hidden role="alert"></div><div id="ao" class="ok" hidden></div>' +
+      '<div id="cf" class="cf"></div><div id="ae" class="err" hidden role="alert"></div><div id="ao" class="ok" hidden></div>' +
       '<div><button class="btn" type="submit">' + (up ? "Create account" : "Sign in") + "</button></div></form>" +
       '<p class="lead">' + (up ? 'Already a member? <a href="#/signin">Sign in</a>.' : 'New here? <a href="#/signup">Sign up</a>. &middot; <a href="#/forgot">Forgot password?</a>') + "</p>";
-    var f = document.getElementById("af");
+    var f = document.getElementById("af"), hc = humanCheck("cf");
     Array.prototype.forEach.call(main.querySelectorAll("[data-oauth]"), function (b) {
       b.onclick = function () {
         var old = b.textContent; b.disabled = true; b.textContent = "Opening " + b.dataset.oauth + "...";
@@ -980,13 +1000,14 @@
       e.preventDefault();
       var err = document.getElementById("ae"), ok = document.getElementById("ao");
       msg(err, ""); msg(ok, "", "ok");
-      var p = up ? FB.signUp(f.email.value.trim(), f.password.value, f.username.value.trim()) : FB.signIn(f.email.value.trim(), f.password.value);
+      if (hc.on && !hc.token) { msg(err, "Please wait for the human check to finish, then try again."); return; }
+      var p = up ? FB.signUp(f.email.value.trim(), f.password.value, f.username.value.trim(), hc.token) : FB.signIn(f.email.value.trim(), f.password.value, hc.token);
       p.then(function (res) {
         if (up && res.needsConfirm) { msg(ok, "Almost done. Check your email and click the confirmation link, then sign in.", "ok"); return; }
         me = up ? res.user : res; renderAuth(); go("#/finder");
         toast(up ? "Account created. Welcome, @" + me.username : "Signed in as @" + me.username, "ok", "Taking you to the robot finder.");
         syncProgress().then(function () { award({ label: "Account", mission: "account" }); });
-      }).catch(function (er) { msg(err, er.message); });
+      }).catch(function (er) { if (hc.reset) hc.reset(); msg(err, er.message); });
     });
   }
 
@@ -1031,19 +1052,21 @@
     main.innerHTML = "<h1>Forgot password</h1>" + demoBanner() +
       '<p class="lead">Enter your account email. If it has an account, we send a link to choose a new password.</p>' +
       '<form class="form" id="ff2" novalidate><label>Email<input name="email" type="email" autocomplete="email" required></label>' +
-      '<div id="fe" class="err" hidden role="alert"></div><div id="fo" class="ok" hidden></div>' +
+      '<div id="cf" class="cf"></div><div id="fe" class="err" hidden role="alert"></div><div id="fo" class="ok" hidden></div>' +
       '<div><button class="btn" type="submit">Send reset link</button></div></form>' +
       '<p class="lead"><a href="#/signin">Back to sign in</a></p>';
-    var f = document.getElementById("ff2");
+    var f = document.getElementById("ff2"), hc = humanCheck("cf");
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       var err = document.getElementById("fe"), ok = document.getElementById("fo");
       msg(err, ""); msg(ok, "", "ok");
-      FB.requestReset(f.email.value.trim()).then(function (res) {
+      if (hc.on && !hc.token) { msg(err, "Please wait for the human check to finish, then try again."); return; }
+      FB.requestReset(f.email.value.trim(), hc.token).then(function (res) {
         // Same message whether or not the email has an account, so nobody can probe for members.
         if (res.demo) { msg(ok, "Demo mode: no email is sent. Continue to choose a new password.", "ok"); ok.innerHTML += ' <a href="#/reset">Continue</a>'; }
         else msg(ok, "If that email has an account, a reset link is on its way. It can take a few minutes. Check spam too.", "ok");
-      }).catch(function (er) { msg(err, er.message); });
+        if (hc.reset) hc.reset();
+      }).catch(function (er) { if (hc.reset) hc.reset(); msg(err, er.message); });
     });
   }
 

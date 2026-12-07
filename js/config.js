@@ -18,5 +18,8 @@ window.SITE_CONFIG = {
   oauth: ["github", "google"],
   // Where Supabase hosts your data, for the Privacy page. Leave empty to show a general sentence instead.
   // Find it in Supabase: Project Settings > General > Region. For example "US East (N. Virginia)".
-  dataRegion: "Canada (Central)"
+  dataRegion: "Canada (Central)",
+  // Optional human check on sign-up and sign-in (Cloudflare Turnstile). Paste the PUBLIC "Site key" here.
+  // The "Secret key" goes only into Supabase (Authentication > Attack Protection), never into this file.
+  turnstileSiteKey: "0x4AAAAAAGj7FvTQCVJ0G0dp"
 };
