@@ -87,6 +87,28 @@
       });
     };
     B.signOut = function () { return sb.auth.signOut(); };
+    B.exportData = function () {
+      return B.getUser().then(function (u) {
+        if (!u) throw new Error("Sign in first.");
+        return Promise.all([
+          sb.auth.getUser(),
+          sb.from("profiles").select("*").eq("id", u.id).maybeSingle(),
+          sb.from("threads").select("*").eq("author_id", u.id),
+          sb.from("posts").select("*").eq("author_id", u.id),
+          sb.from("progress").select("data,updated_at").eq("user_id", u.id).maybeSingle()
+        ]).then(function (r) {
+          var au = (r[0].data && r[0].data.user) || {};
+          return { account: { id: u.id, email: au.email || null, created_at: au.created_at || null, sign_in_providers: (au.app_metadata && au.app_metadata.providers) || [], profile_from_sign_in: au.user_metadata || {} },
+            profile: unwrap(r[1]), threads: unwrap(r[2]), posts: unwrap(r[3]), progress: r[4].error ? null : r[4].data };
+        });
+      });
+    };
+    B.deleteAccount = function () {
+      return sb.rpc("delete_my_account").then(function (r) {
+        if (r.error) throw new Error(/function|schema cache/i.test(r.error.message || "") ? "Account deletion is not available right now. Please open a data request on the Contact page." : friendly(r.error));
+        return sb.auth.signOut({ scope: "local" }).catch(function () { /* the account is already gone */ });
+      });
+    };
 
     B.requestReset = function (email) {
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail("Enter a valid email address.");
@@ -219,6 +241,19 @@
     });
   };
   B.signOut = function () { var d = load(); d.session = null; save(); return Promise.resolve(); };
+  B.exportData = function () {
+    var d = load(), u = userById(d.session); if (!u) return fail("Sign in first.");
+    return Promise.resolve({ account: { username: u.username, email: u.email }, threads: d.threads.filter(function (t) { return t.author_id === u.id; }),
+      posts: d.posts.filter(function (p) { return p.author_id === u.id; }) });
+  };
+  B.deleteAccount = function () {
+    var d = load(), u = userById(d.session); if (!u) return fail("Sign in first.");
+    var gone = {}; d.threads.forEach(function (t) { if (t.author_id === u.id) gone[t.id] = 1; });
+    d.threads = d.threads.filter(function (t) { return !gone[t.id]; });
+    d.posts = d.posts.filter(function (p) { return p.author_id !== u.id && !gone[p.thread_id]; });
+    d.users = d.users.filter(function (x) { return x.id !== u.id; }); d.session = null; save();
+    return Promise.resolve();
+  };
 
   // No email is sent in demo mode. The reset screen just opens right away.
   B.requestReset = function (email) {

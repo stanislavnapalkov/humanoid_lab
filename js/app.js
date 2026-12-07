@@ -254,7 +254,7 @@
     document.querySelectorAll("nav a").forEach(function (a) {
       a.classList.toggle("on", a.getAttribute("href") === "#/" + page);
     });
-    var views = { home: home, finder: finder, robots: robots, compare: compare, robot: robotPage, guides: guides, guide: guidePage, progress: progressPage, forum: forum, thread: threadPage, about: textPage("about"), contact: textPage("contact"), privacy: textPage("privacy"), terms: textPage("terms"), signin: signinPage, signup: signupPage, forgot: forgotPage, reset: resetPage };
+    var views = { home: home, finder: finder, robots: robots, compare: compare, robot: robotPage, guides: guides, guide: guidePage, progress: progressPage, forum: forum, thread: threadPage, about: textPage("about"), contact: textPage("contact"), privacy: textPage("privacy"), terms: textPage("terms"), signin: signinPage, signup: signupPage, account: accountPage, forgot: forgotPage, reset: resetPage };
     (views[page] || notFound)(parts[1]);
     window.scrollTo(0, 0);
     main.focus({ preventScroll: true });
@@ -275,6 +275,7 @@
     forum: ["Forum | HUMANOID//LAB", "Ask questions, share code and show your humanoid robot builds."],
     thread: ["Forum thread | HUMANOID//LAB", "A question, build or code snippet from the HUMANOID//LAB forum."],
     signin: ["Sign in | HUMANOID//LAB", "Sign in to post in the forum and save your progress."],
+    account: ["Your account | HUMANOID//LAB", "Download your data or delete your account."],
     signup: ["Sign up | HUMANOID//LAB", "Create a free account to post in the forum and save your progress."],
     forgot: ["Reset your password | HUMANOID//LAB", "Get an email link to choose a new password."],
     reset: ["Choose a new password | HUMANOID//LAB", "Choose a new password for your account."],
@@ -635,7 +636,7 @@
   function renderAuth() {
     var el = document.getElementById("auth");
     if (me) {
-      el.innerHTML = progChip() + '<span class="who">@' + esc(me.username) + '</span><button class="linkbtn" id="signout" type="button">Sign out</button>';
+      el.innerHTML = progChip() + '<a class="who" href="#/account" title="Your account">@' + esc(me.username) + '</a><button class="linkbtn" id="signout" type="button">Sign out</button>';
       document.getElementById("signout").onclick = function () { (syncTimer && remoteOK ? FB.saveProgress(P).catch(function () {}) : Promise.resolve()).then(function () { return FB.signOut(); }).then(function () { me = null; signedOutProgress(); renderAuth(); route(); toast("Signed out", "info", "See you soon."); }, fail); };
     } else {
       el.innerHTML = progChip() + '<a href="#/signin">Sign in</a><a class="cta" href="#/signup">Sign up</a>';
@@ -937,7 +938,8 @@
     var up = mode === "up";
     var provs = FB.mode === "live" ? ((window.SITE_CONFIG || {}).oauth || []) : [];
     var oauthHTML = provs.length ? '<div class="oauth">' + provs.map(function (p) { return '<button type="button" class="btn ghost" data-oauth="' + esc(p) + '">Continue with ' + esc(p.charAt(0).toUpperCase() + p.slice(1)) + "</button>"; }).join("") + '</div><p class="meta">or use your email</p>' : "";
-    main.innerHTML = "<h1>" + (up ? "Sign up" : "Sign in") + "</h1>" + demoBanner() + oauthHTML +
+    main.innerHTML = "<h1>" + (up ? "Sign up" : "Sign in") + "</h1>" + demoBanner() +
+      (up ? '<p class="meta consent">By signing up, you agree to our <a href="#/privacy">Privacy Policy</a> and <a href="#/terms">Terms</a>. This site is not for children under 13.</p>' : "") + oauthHTML +
       '<form class="form" id="af" novalidate>' +
       (up ? '<label>Username<input name="username" autocomplete="username" maxlength="24" required><small>3 to 24 letters, numbers, or underscores. Shown on your posts.</small></label>' : "") +
       '<label>Email<input name="email" type="email" autocomplete="email" required>' + (up ? "<small>Never shown to others.</small>" : "") + "</label>" +
@@ -963,6 +965,40 @@
         toast(up ? "Account created. Welcome, @" + me.username : "Signed in as @" + me.username, "ok", "Taking you to the robot finder.");
         syncProgress().then(function () { award({ label: "Account", mission: "account" }); });
       }).catch(function (er) { msg(err, er.message); });
+    });
+  }
+
+  function accountPage() {
+    if (!me) { go("#/signin"); return; }
+    main.innerHTML = "<h1>Your account</h1>" + demoBanner() +
+      '<p class="lead">Signed in as <b>@' + esc(me.username) + '</b>. Your data is yours: take a copy, or delete it all.</p>' +
+      '<section class="card"><h2>Download my data</h2><p>A JSON file (a plain text file that other programs can read) with your account details, your posts and threads, and your progress.</p>' +
+      '<button class="btn ghost" id="dl" type="button">Download my data</button></section>' +
+      '<section class="card"><h2>Delete my account</h2><p>This permanently deletes your account, your progress, and every thread and reply you wrote. Replies from other people under your threads go too. It cannot be undone. Backups may keep a copy for a short time (see the <a href="#/privacy">Privacy policy</a>).</p>' +
+      '<form class="form" id="delf" novalidate><label>Type your username (<b>' + esc(me.username) + '</b>) to confirm<input name="c" autocomplete="off" autocapitalize="off"></label>' +
+      '<div id="de" class="err" hidden role="alert"></div><div><button class="btn danger" id="delb" type="submit" disabled>Delete my account</button></div></form></section>';
+    var dl = document.getElementById("dl");
+    dl.onclick = function () {
+      dl.disabled = true; var old = dl.textContent; dl.textContent = "Preparing...";
+      FB.exportData().then(function (data) {
+        data.progress_in_this_browser = P;
+        data.exported_at = new Date().toISOString();
+        var url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+        var a = document.createElement("a"); a.href = url; a.download = "humanoid-lab-my-data.json"; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+        toast("Download started", "ok", "humanoid-lab-my-data.json");
+      }).catch(fail).then(function () { dl.disabled = false; dl.textContent = old; });
+    };
+    var f = document.getElementById("delf"), b = document.getElementById("delb");
+    f.c.oninput = function () { b.disabled = f.c.value.trim().toLowerCase() !== me.username.toLowerCase(); };
+    f.addEventListener("submit", function (e) {
+      e.preventDefault(); if (b.disabled) return;
+      b.disabled = true; b.textContent = "Deleting...";
+      FB.deleteAccount().then(function () {
+        try { localStorage.removeItem("hl_progress_v1"); } catch (x) { /* ignore */ }
+        me = null; signedOutProgress(); P = loadP(); renderAuth(); go("#/");
+        toast("Account deleted", "info", "Your data has been removed.");
+      }).catch(function (er) { b.disabled = false; b.textContent = "Delete my account"; msg(document.getElementById("de"), er.message); });
     });
   }
   function signinPage() { authPage("in"); }

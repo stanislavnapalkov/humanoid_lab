@@ -95,4 +95,5 @@ Run `supabase/forum-v2.sql` once in the Supabase SQL Editor. It adds post type, 
 - **Back button:** a spec sheet opened from the forum or a thread shows "Back" and returns to that page.
 - **First minute:** the home page shows a real robot (robot of the day) right away; tapping a budget gives the best match without signing up.
 - **Feedback:** toasts confirm every action (saves, posts, copy, compare picks, sign in/out) and errors are explained in plain words. Buttons pulse on press.
+- **Account page:** `#/account` (click your username) lets members download their data as JSON and delete their account. Deleting needs `supabase/delete-account.sql` run once in the Supabase SQL Editor.
 - **Progress:** XP, 6 levels, a daily streak and 8 missions, shown in the header chip and on `#/progress`. Signed out: saved only in this browser (`hl_progress_v1`). Signed in: saved in the `progress` table (`supabase/progress.sql`, already installed) and removed from the browser; progress earned before signing in is merged into the account once, so it follows members between devices.

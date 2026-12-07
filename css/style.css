@@ -89,7 +89,8 @@ td small{display:block;color:var(--dim);margin-top:2px}
 .auth a:hover{color:var(--y)}
 .auth a.cta{color:#000;background:var(--y);padding:6px 12px}
 .auth a.cta:hover{background:#fff}
-.who{color:var(--y)}
+.who,.auth a.who{color:var(--y);text-transform:none;letter-spacing:0}
+.auth a.who:hover{text-decoration:underline}
 .linkbtn{background:none;border:0;color:var(--dim);font:inherit;text-transform:uppercase;letter-spacing:.1em;cursor:pointer;padding:6px 0}
 .linkbtn:hover{color:var(--y)}
 .form{display:grid;gap:14px;background:var(--panel);border:1px solid var(--line);padding:clamp(16px,3vw,24px);max-width:560px}
@@ -360,3 +361,12 @@ nav a:first-child{margin-left:0}
 .legal .notice{margin:0 0 21px}
 .legal.nf{text-align:left;padding:34px 0}
 .legal.nf h1{font-size:clamp(3rem,12vw,6rem);color:var(--y);margin:0}
+
+/* account page + sign-up consent line */
+.consent{margin:0 0 14px;line-height:1.5}
+.consent a{color:var(--y)}
+.btn.danger{background:transparent;color:#ff6b6b;border:1px solid #ff6b6b;clip-path:none}
+.btn.danger:not(:disabled):hover{background:#ff6b6b;color:#000}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+main > .card{margin:0 0 18px;opacity:1;animation:none}
+main > .card h2{margin-top:0}

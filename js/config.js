@@ -15,5 +15,8 @@ window.SITE_CONFIG = {
   },
   // One-click sign-in. Turn a provider on in Supabase (Authentication > Providers), then list it here.
   // For example: ["github", "google"]. See README.
-  oauth: ["github", "google"]
+  oauth: ["github", "google"],
+  // Where Supabase hosts your data, for the Privacy page. Leave empty to show a general sentence instead.
+  // Find it in Supabase: Project Settings > General > Region. For example "US East (N. Virginia)".
+  dataRegion: ""
 };
