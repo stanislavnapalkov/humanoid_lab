@@ -230,7 +230,7 @@
       "<h2>Missions</h2><ul class=\"missions\">" + MISSIONS.map(function (m) {
         var ok = !!P.done[m.id], pr = missionProgress(m);
         var name = !ok && m.href ? '<a href="' + m.href + '">' + esc(m.label) + "</a>" : esc(m.label);
-        return '<li class="m' + (ok ? " done" : "") + (focusId === m.id ? " focus" : "") + '" id="m-' + m.id + '"><span class="mk" aria-hidden="true">' + (ok ? "&#10003;" : "&#9675;") + "</span><span>" + name + (pr && !ok ? "<small>" + pr + "</small>" : "") + "</span><b>" + (ok ? "done" : "+" + m.xp + " XP") + "</b></li>";
+        return '<li class="m' + (ok ? " done" : "") + (!ok && m.href ? " link" : "") + (focusId === m.id ? " focus" : "") + '" id="m-' + m.id + '"><span class="mk" aria-hidden="true">' + (ok ? "&#10003;" : "&#9675;") + "</span><span>" + name + (pr && !ok ? "<small>" + pr + "</small>" : "") + "</span><b>" + (ok ? "done" : "+" + m.xp + " XP") + "</b></li>";
       }).join("") + "</ul>" +
       "<h2>How XP works</h2><ul class=\"howxp\"><li>+5 XP for your first visit each day. Visit on consecutive days to grow the streak.</li><li>+2 XP for each new robot spec sheet, +3 for each new guide or comparison.</li><li>+10 XP for a post, +5 for a reply, +3 for marking an answer.</li><li>Each mission pays a one-time bonus.</li></ul>";
     if (focusId) { var fe = document.getElementById("m-" + focusId); if (fe) { try { fe.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" }); } catch (e) { /* ignore */ } } }

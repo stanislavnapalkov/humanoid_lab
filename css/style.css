@@ -397,3 +397,9 @@ main > .card h2{margin-top:0}
 .card.rc a.title::after{content:"";position:absolute;inset:0;z-index:0}
 .card.rc .pick{position:relative;z-index:1;cursor:pointer}
 .card.rc a.title:focus-visible::after{outline:2px solid var(--y);outline-offset:2px}
+
+/* whole mission row opens its task */
+.m.link{position:relative;cursor:pointer}
+.m.link:hover{border-color:var(--y)}
+.m.link a::after{content:"";position:absolute;inset:0}
+.m.link a:focus-visible::after{outline:2px solid var(--y);outline-offset:2px}
