@@ -413,3 +413,9 @@ main > .card h2{margin-top:0}
 .cd .fg{stroke:var(--y);stroke-linecap:round;stroke-dasharray:119.4;stroke-dashoffset:0;animation:cdring 3s linear forwards}
 .cd b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 1.5rem var(--mono);color:var(--y)}
 @keyframes cdring{to{stroke-dashoffset:119.4}}
+
+/* forum: filters and helpers on the right on wide screens (stay on top on phones) */
+@media (min-width:761px){
+  .fwrap > .fside:first-child{order:2}
+  .fwrap > .fmainc{order:1}
+}
