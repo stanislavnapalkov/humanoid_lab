@@ -1,0 +1,98 @@
+# HUMANOID//LAB
+
+A free website for comparing humanoid robots and learning how to train them. No build step: plain HTML, CSS, and JavaScript.
+
+**Live site:** [add your live link here, for example https://stanislavnapalkov.github.io/humanoid_lab/]
+
+**Tools it uses:** HTML, CSS and plain JavaScript; Supabase (accounts, forum, progress); GitHub Pages (hosting) and GitHub Actions (daily data refresh); jsDelivr (loads the Supabase library); GitHub and Google sign-in (optional).
+
+**Pages:** Finder, Robots, Compare, Guides, Forum, Your progress, plus About, Contact, Privacy policy and Terms of use (their text lives in `js/pages.js`) and a friendly `404.html`. The privacy policy and terms are drafts, not legal advice: review them and fill in the [brackets] before relying on them.
+
+**License:** MIT, see `LICENSE`. **Security:** see `SECURITY.md`.
+
+## Run it on your computer
+
+**Easiest:** unzip the folder first (do not open files from inside the zip), then double-click `start-mac.command` (Mac) or `start-windows.bat` (Windows). The site opens at http://localhost:8000. Needs Python 3 installed.
+
+Do not open `index.html` by double-clicking it: the page cannot load its data from a `file://` address, and sign-up will not work. Always use http://localhost:8000 (the Supabase redirect list is set for exactly that address).
+
+Manual way:
+
+```
+cd robot-site
+python3 -m http.server 8000
+```
+
+Open http://localhost:8000. (Opening index.html directly will not work, because the page loads JSON files.)
+
+## Put it online for free
+
+1. Create a GitHub repo and push this folder.
+2. Repo Settings > Pages > deploy from the main branch, root folder.
+3. Your site is live at `https://YOURNAME.github.io/REPO/`.
+
+## Forum and accounts (free)
+
+The forum has sign up, sign in, threads, replies, and a "delete my own post" button. Anyone can read. Only signed-in members can post. Robot and guide pages show the threads for their topic.
+
+**Status:** the Supabase project `Huma_lab` is already set up. The tables and security rules from `supabase/schema.sql` are installed, and `js/config.js` holds its URL and public key, so the forum runs LIVE when you serve or deploy this folder. The steps below are only needed to rebuild it in a new project.
+
+**If the keys in `js/config.js` are empty, it runs in DEMO mode:** accounts and posts live only in each visitor's own browser. That is fine for trying it out, but nobody else sees your posts. To make it real:
+
+1. Create a free project at https://supabase.com.
+2. In the project: SQL Editor > New query. Paste the whole of `supabase/schema.sql` and press Run.
+3. Project Settings > API. Copy the Project URL and the `anon` public key into `js/config.js`.
+4. Authentication > Providers: Email is on by default. Keep "Confirm email" on so fake sign-ups are harder.
+5. Authentication > URL Configuration: set Site URL to your GitHub Pages address.
+6. Recommended: Authentication > Attack Protection > turn on CAPTCHA to reduce spam.
+
+Password reset:
+- Sign-in page has "Forgot password?". Live mode emails a reset link through Supabase; the link opens the site's "Choose a new password" screen.
+- Supabase only sends the link back to addresses on its allow list: Authentication > URL Configuration > Redirect URLs. `http://localhost:8000/**` is already added for local testing. **When you deploy, add your public address there (for example `https://YOURNAME.github.io/REPO/**`) and set it as the Site URL.**
+- Supabase's built-in email sender allows only a few emails per hour. For a public launch, connect your own email service under Authentication > Emails > SMTP Settings.
+
+Notes:
+- The `anon` key is meant to be public. Safety comes from the row rules in `schema.sql`: members can only write as themselves and delete their own posts.
+- To remove someone else's post (moderation), delete the row in Supabase > Table Editor.
+- Emails are stored by Supabase and are never shown on the site. Only the username is public.
+- The live (Supabase) path was written to Supabase's documented API but has not been run against a real project yet. Test sign up, posting, and sign out once after you add keys.
+
+## Daily data refresh
+
+`.github/workflows/refresh.yml` runs `scripts/refresh.mjs` every day and commits any change to `data/robots.json`.
+
+- Only robots with a `refresh` block are checked. Today that is Unitree G1 (price) and Figure 03 (reachable check).
+- If a page can't be read or its layout changed, old values stay and the robot is flagged `needs_review`.
+- To add auto-updates for another robot, add a `refresh` block with `url` and a `price_regex`, then look at the run log.
+
+## Adding robots and guides
+
+- Robots: add an entry to `data/robots.json`. Use `null` for anything you can't verify. The site shows it as unverified.
+- Guides: add an entry to `data/guides.json`.
+
+## Known limits (see the PRD open questions)
+
+- 13 robots from 12 makers (Unitree has G1 and H1). Each maker has one main entry.
+- Sources are the makers' own pages. Anything not official sits under "other_sources" and is labeled on the site.
+- Only some robots have automatic updates. Most maker sites have no data feed.
+- Many robots are marked "needs review": the maker has not published all specs, or only older-version numbers were found. Read each robot's `spec_note`.
+- Tesla does not publish a spec sheet, so its numbers are unconfirmed.
+
+## Forum update (post types, code blocks, solved answers)
+
+Run `supabase/forum-v2.sql` once in the Supabase SQL Editor. It adds post type, language, robots, and the accepted answer to threads. Code in posts: wrap it in three backticks, for example a line with ```python, the code, then a line with ```.
+
+## Community features
+
+- **Discord and Reddit buttons:** put your invite links in `js/config.js` under `community`. The buttons show on the forum when a link is set.
+- **One-click sign-in (GitHub, Google):** in Supabase open Authentication > Providers, turn the provider on and paste the client ID and secret from GitHub or Google (never into this site's files). Add the callback URL Supabase shows to the provider. Then list it in `js/config.js`, for example `oauth: ["github"]`. People who sign in this way get a generated name like `user_ab12cd34`.
+- **Weekly challenge and starter prompts:** edit `data/community.json`.
+- **Video and images in posts:** a YouTube link or an image link (png, jpg, gif, webp) on its own is shown inline. Other https links become clickable.
+- See `LAUNCH.md` for a checklist to get the first members.
+
+## Engagement features
+
+- **Back button:** a spec sheet opened from the forum or a thread shows "Back" and returns to that page.
+- **First minute:** the home page shows a real robot (robot of the day) right away; tapping a budget gives the best match without signing up.
+- **Feedback:** toasts confirm every action (saves, posts, copy, compare picks, sign in/out) and errors are explained in plain words. Buttons pulse on press.
+- **Progress:** XP, 6 levels, a daily streak and 8 missions, shown in the header chip and on `#/progress`. Signed out: saved only in this browser (`hl_progress_v1`). Signed in: saved in the `progress` table (`supabase/progress.sql`, already installed) and removed from the browser; progress earned before signing in is merged into the account once, so it follows members between devices.

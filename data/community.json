@@ -1,0 +1,44 @@
+{
+ "challenge": {
+  "title": "Weekly challenge: the cup",
+  "text": "Teach a humanoid to pick up a cup. Simulation counts. Share your result with a short video link or a log, and tell us what failed first.",
+  "kind": "build",
+  "prefillTitle": "Challenge: "
+ },
+ "prompts": [
+  {
+   "kind": "build",
+   "title": "What I trained this week",
+   "text": "Share what you trained, even if it failed."
+  },
+  {
+   "kind": "ask",
+   "title": "Which humanoid would you buy for learning, and why?",
+   "text": "Ask the community for a pick."
+  },
+  {
+   "kind": "compare",
+   "title": "Unitree G1 vs H1: which fits research?",
+   "robots": [
+    "unitree-g1",
+    "unitree-h1"
+   ],
+   "text": "Start a side-by-side thread."
+  },
+  {
+   "kind": "code",
+   "title": "My safety wrapper that limits commands",
+   "text": "Share a snippet others can copy."
+  },
+  {
+   "kind": "ask",
+   "title": "What is the hardest part of sim-to-real for you?",
+   "text": "Compare notes on the gap."
+  },
+  {
+   "kind": "build",
+   "title": "My first humanoid setup",
+   "text": "Show your robot, tools, and workspace."
+  }
+ ]
+}

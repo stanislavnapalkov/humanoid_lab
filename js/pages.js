@@ -1,0 +1,84 @@
+// Text pages: About, Contact, Privacy policy, Terms of use, and the friendly 404 view.
+// Everything in [square brackets] is something the site owner still needs to fill in or confirm.
+(function () {
+  var REPO = "https://github.com/stanislavnapalkov/humanoid_lab";
+  var ISSUES = REPO + "/issues";
+  var UPDATED = "December 6, 2026";
+  var DRAFT = '<p class="notice"><b>Draft. Not legal advice. Review before relying on it.</b></p>';
+  var TODO = function (t) { return '<span class="red">[' + t + "]</span>"; };
+
+  function page(title, lead, body) {
+    return "<article class=\"legal\"><h1>" + title + "</h1>" + (lead ? '<p class="lead">' + lead + "</p>" : "") + body + "</article>";
+  }
+
+  var about = function () {
+    return page("About", "A free place to compare humanoid robots and learn how to train them.",
+      "<p>I'm Stan, a Software QA Engineer who enjoys testing web and mobile apps and building AI-powered prototypes. I made HUMANOID//LAB for tech enthusiasts who like comparing robots, write code, and want to train humanoid robots themselves.</p>" +
+      "<h2>What you can do here</h2>" +
+      "<ul><li><b>Find a robot:</b> answer three quick questions about budget, size and software, and see which robots fit.</li>" +
+      "<li><b>Compare:</b> put up to three robots side by side. Specs nobody has published stay marked <b class=\"red\">?</b> so you never mistake a gap for a fact.</li>" +
+      "<li><b>Learn:</b> read the starter training guides.</li>" +
+      "<li><b>Ask and share:</b> use the forum to ask questions, post code and show your builds.</li></ul>" +
+      "<h2>Where the specs come from</h2><p>Specs come from the makers' own websites and linked sources, and a daily check refreshes some prices. If something looks wrong, tell us on the <a href=\"#/contact\">Contact</a> page.</p>" +
+      "<p>The site is free and the code is open: <a href=\"" + REPO + "\" rel=\"noopener\" target=\"_blank\">see it on GitHub</a>.</p>");
+  };
+
+  var contact = function () {
+    return page("Contact and feedback", "Found a wrong spec, a bug, or have an idea? Tell us.",
+      "<p>The simplest way is to open an issue on our GitHub page. An <b>issue</b> is a public note that anyone can read and reply to. You need a free GitHub account.</p>" +
+      '<p><a class="btn" href="' + ISSUES + '" rel="noopener" target="_blank">Open the GitHub issues page</a></p>' +
+      "<h2>Please do not post private details</h2><p>Issues are public. Never put your password, your email address, or any other private detail in one. If you need to report a security problem, read <a href=\"" + REPO + "/blob/main/SECURITY.md\" rel=\"noopener\" target=\"_blank\">SECURITY.md</a> first.</p>" +
+      "<h2>Privacy requests</h2><p>To ask for a copy of your data or to have your account deleted, open an issue titled \"Data request\" with your username only. See the <a href=\"#/privacy\">Privacy policy</a>.</p>");
+  };
+
+  var privacy = function () {
+    return page("Privacy policy", "Last updated " + UPDATED + ".",
+      DRAFT +
+      "<p>This page explains what HUMANOID//LAB collects when you use it, why, where it is kept, and what you can do about it. We only describe what the site really does.</p>" +
+      "<h2>What you can do without an account</h2><p>You can browse robots, compare them and read guides with no account. The site does not use advertising or analytics, and it does not track you across other sites.</p>" +
+      "<p>Your <b>progress</b> (experience points, streak, finished missions) is saved in your own browser using <b>local storage</b>, a small space in your browser that only this site can read. It never leaves your device unless you sign in. Clearing your browser data erases it.</p>" +
+      "<h2>What we collect when you sign up</h2><ul>" +
+      "<li><b>Email address and password.</b> Used to create your account and sign you in. The password is stored by Supabase in a scrambled (hashed) form, which means it cannot be read back. Your email is never shown to other people.</li>" +
+      "<li><b>Username.</b> Shown next to your posts. Choose one that does not reveal who you are if you prefer.</li>" +
+      "<li><b>Posts and replies.</b> The title, text, code, robots and tags you submit to the forum. They are public: anyone can read them.</li>" +
+      "<li><b>Progress.</b> While you are signed in, your experience points, streak and missions are saved to your account instead of your browser, so they follow you between devices.</li>" +
+      "<li><b>Sign-in with GitHub or Google (optional).</b> If you choose it, that service tells us your email address and basic profile name. We do not receive your password for that service.</li></ul>" +
+      "<h2>Who else receives data</h2><p>These outside services handle data on our behalf or load content you see:</p><ul>" +
+      "<li><b>Supabase</b> stores accounts, posts and progress, and sends account emails (such as password resets).</li>" +
+      "<li><b>GitHub</b> hosts the website (on GitHub Pages). Like any web host, it can see the address of visitors who load the pages. GitHub and Google also receive a request if you use their sign-in.</li>" +
+      "<li><b>jsDelivr</b> delivers a code library (the Supabase client) that the site needs. It can see your internet address when the page loads.</li>" +
+      "<li><b>YouTube</b> (in its no-cookie mode) and <b>image websites</b>: if someone posts a YouTube link or an image link in the forum, your browser loads that video or image from its own site when you open the post.</li></ul>" +
+      "<p>There are no AI services in this site, and we do not sell your data.</p>" +
+      "<h2>How long we keep it</h2><ul><li>Account details and progress: until you ask us to delete the account.</li><li>Posts and replies: until you delete them or your account is deleted. Deleting an account also deletes its posts and threads, and replies from other people under a deleted thread go with it.</li><li>Progress in your browser: until you clear your browser data.</li></ul>" +
+      "<h2>Your choices</h2><ul>" +
+      "<li><b>See your data:</b> your username, posts and progress are visible to you when you are signed in.</li>" +
+      "<li><b>Delete your posts:</b> use the Delete button on any of your own posts or threads.</li>" +
+      "<li><b>Export or delete your account:</b> there is no button for this yet. Open an issue on the <a href=\"#/contact\">Contact</a> page titled \"Data request\" with your username only, never your email or password. Before sending or deleting anything we email a confirmation to the address on the account, and we only act after you reply from that same address.</li></ul>" +
+      "<h2>Your rights (GDPR and CCPA basics)</h2><p><b>GDPR</b> is the European Union law on personal data and <b>CCPA</b> is the California law. If they apply to you, you can ask to see, correct, export or delete the personal data we hold about you. We do not sell personal data. Use the request steps above, and we will answer within 30 days.</p>" +
+      "<h2>Children</h2><p>HUMANOID//LAB is not meant for children under 13, and we do not knowingly collect their data. If you think a child has made an account, tell us and we will delete it.</p>" +
+      "<h2>Changes and contact</h2><p>If this policy changes, the date at the top changes too. Questions go through the <a href=\"#/contact\">Contact</a> page.</p>");
+  };
+
+  var terms = function () {
+    return page("Terms of use", "Last updated " + UPDATED + ".",
+      DRAFT +
+      "<p>By using HUMANOID//LAB you agree to these simple rules.</p>" +
+      "<h2>What the site is for</h2><p>HUMANOID//LAB helps people compare humanoid robots and learn how to train them. It is free and run by one person as a hobby project.</p>" +
+      "<h2>Please do not</h2><ul>" +
+      "<li>post anything illegal, hateful, threatening or harassing, or other people's private information;</li>" +
+      "<li>spam, advertise, or post links meant to trick people;</li>" +
+      "<li>post malware, or code or instructions meant to hurt people or break into systems you do not own;</li>" +
+      "<li>try to break the site, overload it, or get into other people's accounts;</li>" +
+      "<li>pretend to be someone else.</li></ul>" +
+      "<h2>Your account and posts</h2><p>You are responsible for what you post and for keeping your password safe. You keep the rights to what you write. By posting you let this site show it publicly. We may remove posts or accounts that break these rules.</p>" +
+      "<h2>Information on the site</h2><p>Robot specs, prices and guides are gathered from public sources and may be out of date or wrong. Values marked <b class=\"red\">?</b> are unknown. Check with the maker before you buy anything. Training a real robot can be dangerous: follow the maker's safety instructions and the safety guide.</p>" +
+      "<h2>Provided as is</h2><p>The site and everything on it is provided \"as is\" and \"as available\", with no promise (warranty) of any kind: we do not promise that it will always work, be free of mistakes, be up to date, or stay online. To the extent the law allows, we are not responsible for any loss or damage that comes from using the site or from relying on its robot information. Some places do not allow these limits, so they apply only as far as your local law permits.</p>" +
+      "<h2>Changes and contact</h2><p>We may update these terms and the date above will change. Questions go through the <a href=\"#/contact\">Contact</a> page.</p>");
+  };
+
+  var notfound = function () {
+    return '<article class="legal nf"><h1>404</h1><p class="lead">We could not find that page. It may have moved, or the link may have a typo. No harm done.</p><p><a class="btn" href="#/">Back to the home page</a></p></article>';
+  };
+
+  window.SitePages = { about: about, contact: contact, privacy: privacy, terms: terms, notfound: notfound };
+})();

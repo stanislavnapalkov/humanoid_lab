@@ -1,0 +1,1026 @@
+(function () {
+  "use strict";
+  var main = document.getElementById("main");
+  var DATA = { robots: [], guides: [], updated: "" };
+  var picked = [];            // robot ids chosen for comparison
+  var finderAnswers = { budget: "any", height: "any", lang: "any" };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function robot(id) { return DATA.robots.find(function (r) { return r.id === id; }); }
+  function guide(id) { return DATA.guides.find(function (g) { return g.id === id; }); }
+  function fullName(r) { return r.maker + " " + r.name; }
+
+  // ---- value formatting: null shows as a red "?" (unverified)
+  var UNK = '<span class="red">? unverified</span>';
+  function money(v) { return v == null ? null : "$" + v.toLocaleString("en-US"); }
+  function fmt(v, unit) { return v == null ? null : v + (unit || ""); }
+  function langs(r) {
+    if (!r.software) return null;
+    var out = r.software.languages.slice();
+    if (r.software.ros2) out.push("ROS 2");
+    return out.length ? out.join(", ") : "None public";
+  }
+
+  // ---- data loading
+  function load() {
+    return Promise.all([
+      fetch("data/robots.json").then(function (r) { return r.json(); }),
+      fetch("data/guides.json").then(function (r) { return r.json(); }),
+      fetch("data/community.json").then(function (r) { return r.json(); }).catch(function () { return {}; })
+    ]).then(function (res) {
+      DATA.community = res[2] || {};
+      DATA.robots = res[0].robots;
+      DATA.updated = res[0].updated;
+      DATA.guides = res[1].guides;
+      document.getElementById("updated").textContent = "DATA UPDATED " + DATA.updated;
+    });
+  }
+
+
+  // ---- feedback: toasts, friendly errors, tap animation
+  var toastBox = document.getElementById("toasts");
+  var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function toast(text, kind, sub) {
+    if (!toastBox) return;
+    var k = kind || "ok", icon = { ok: "&#10003;", err: "!", xp: "+", lvl: "&#9650;", info: "i" }[k] || "&#10003;";
+    var t = document.createElement("div");
+    t.className = "toast " + k;
+    t.innerHTML = '<span class="ti" aria-hidden="true">' + icon + '</span><span class="tt">' + esc(text) + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</span>";
+    toastBox.appendChild(t);
+    while (toastBox.children.length > 4) toastBox.removeChild(toastBox.firstChild);
+    setTimeout(function () { t.classList.add("out"); setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 250); }, k === "lvl" ? 4800 : k === "err" ? 5500 : 2800);
+  }
+  var FRIENDLY = [
+    [/invalid login credentials/i, "That email and password do not match. Check both, or use Forgot password."],
+    [/email not confirmed/i, "Please confirm your email first. Open the link we sent you, then sign in."],
+    [/already registered|already been registered|already exists/i, "An account with this email already exists. Sign in instead."],
+    [/rate limit|too many requests|over_.*_rate_limit/i, "Too many attempts in a short time. Wait a few minutes and try again."],
+    [/missing oauth secret|provider is not enabled|unsupported provider/i, "This sign-in method is not switched on yet. Use your email and password for now."],
+    [/failed to fetch|networkerror|load failed|network request failed/i, "Cannot reach the server. Check your internet connection and try again."],
+    [/password should be at least|weak password/i, "That password is too short or too easy to guess. Use at least 8 characters."],
+    [/database error/i, "We could not finish that right now. Wait a minute and try again."],
+    [/jwt|not authenticated|session.*(missing|expired)/i, "Your session ended. Sign in again, then retry."],
+    [/row-level security|violates row/i, "You do not have permission to do that. Sign in with the account that owns it."]
+  ];
+  function friendly(m) {
+    m = String(m == null ? "" : m);
+    for (var i = 0; i < FRIENDLY.length; i++) if (FRIENDLY[i][0].test(m)) return FRIENDLY[i][1];
+    return m;
+  }
+  // every button, chip and option "answers" a press with a short pulse
+  document.addEventListener("pointerdown", function (e) {
+    var el = e.target.closest && e.target.closest(".btn,.fchip,.intent,.copybtn,.linkbtn,.chip,.winchip,.sel-btn,.opts label");
+    if (!el || el.disabled) return;
+    var t = el.matches(".opts label") ? el.querySelector("span") : el;
+    if (!t) return;
+    t.classList.remove("tap"); void t.offsetWidth; t.classList.add("tap");
+    setTimeout(function () { t.classList.remove("tap"); }, 380);
+  });
+
+  // ---- progress: XP, levels, streak, missions (stored on this device)
+  var PKEY = "hl_progress_v1";
+  var LEVELS = [[0, "Booting"], [30, "Servo"], [80, "Tinkerer"], [160, "Builder"], [300, "Trainer"], [500, "Architect"]];
+  var MISSIONS = [
+    { id: "match", label: "Get your first robot match", xp: 10, href: "#/finder" },
+    { id: "specs3", label: "Open 3 robot spec sheets", xp: 10, href: "#/robots", goal: 3 },
+    { id: "compare", label: "Compare robots side by side", xp: 10, href: "#/robots" },
+    { id: "guide", label: "Read a training guide", xp: 10, href: "#/guides" },
+    { id: "account", label: "Create your account", xp: 15, href: "#/signup" },
+    { id: "post", label: "Ask a question or share code", xp: 15, href: "#/forum/new" },
+    { id: "reply", label: "Help someone with a reply", xp: 15, href: "#/forum" },
+    { id: "streak3", label: "Come back 3 days in a row", xp: 20, goal: 3 }
+  ];
+  function dayKey(d) { d = d || new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function loadP() {
+    var p = null;
+    try { p = JSON.parse(localStorage.getItem(PKEY)); } catch (e) { p = null; }
+    if (!p || typeof p !== "object") p = {};
+    p.xp = +p.xp || 0; p.streak = +p.streak || 0; p.best = +p.best || 0;
+    p.days = Array.isArray(p.days) ? p.days : []; p.done = p.done || {}; p.seen = p.seen || {};
+    return p;
+  }
+  var P = loadP(), chipBump = false;
+  var syncTimer = null, remoteOK = false;   // remoteOK: the account's progress row is reachable
+  // Signed out: progress lives in this browser only. Signed in: it lives in the database (the browser copy is removed).
+  function saveP() {
+    if (me && remoteOK && FB.saveProgress) {
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(function () { FB.saveProgress(P).catch(function () { try { localStorage.setItem(PKEY, JSON.stringify(P)); } catch (e) { /* ignore */ } }); }, 1000);
+      return;
+    }
+    try { localStorage.setItem(PKEY, JSON.stringify(P)); } catch (e) { /* storage blocked: progress lasts for this visit only */ }
+  }
+  function signedOutProgress() { remoteOK = false; clearTimeout(syncTimer); P = loadP(); refreshProgressUI(); }
+  // Combine two progress records without losing anything: the larger value of each counter, union of the rest.
+  function mergeP(a, b) {
+    var o = { xp: Math.max(a.xp, b.xp), streak: 0, best: Math.max(a.best, b.best), days: [], done: {}, seen: {} };
+    var days = {}; a.days.concat(b.days || []).forEach(function (d) { days[d] = 1; });
+    o.days = Object.keys(days).sort().slice(-30);
+    [a.done, b.done || {}].forEach(function (m) { Object.keys(m).forEach(function (k) { o.done[k] = 1; }); });
+    [a.seen, b.seen || {}].forEach(function (m) { Object.keys(m).forEach(function (k) { o.seen[k] = 1; }); });
+    // streak: whichever record was visited most recently keeps its streak
+    var la = a.days[a.days.length - 1] || "", lb = (b.days || [])[(b.days || []).length - 1] || "";
+    o.streak = la === lb ? Math.max(a.streak, b.streak) : la > lb ? a.streak : (+b.streak || 0);
+    o.best = Math.max(o.best, o.streak);
+    return o;
+  }
+  function syncProgress() {
+    if (!me || !FB.loadProgress) return Promise.resolve();
+    return FB.loadProgress().then(function (remote) {
+      var r = remote && typeof remote === "object" ? remote : { xp: 0, streak: 0, best: 0, days: [], done: {}, seen: {} };
+      r.xp = +r.xp || 0; r.streak = +r.streak || 0; r.best = +r.best || 0; r.days = Array.isArray(r.days) ? r.days : []; r.done = r.done || {}; r.seen = r.seen || {};
+      var hadLocal = P.xp > 0;
+      P = mergeP(P, r);
+      remoteOK = true;
+      return FB.saveProgress(P).then(function () {
+        try { localStorage.removeItem(PKEY); } catch (e) { /* ignore */ }   // now stored in the account, not in the browser
+        if (hadLocal) toast("Progress saved to your account", "info", "LV " + (levelOf(P.xp) + 1) + " · " + P.xp + " XP" + (hadLocal ? " (browser progress merged in)" : ""));
+        refreshProgressUI();
+      });
+    }).catch(function () { remoteOK = false; saveP(); });   // table missing or offline: keep it in the browser for now
+  }
+  function levelOf(xp) { var i = 0; LEVELS.forEach(function (l, k) { if (xp >= l[0]) i = k; }); return i; }
+  function levelInfo() {
+    var i = levelOf(P.xp), cur = LEVELS[i][0], nx = LEVELS[i + 1];
+    return { n: i + 1, name: LEVELS[i][1], pct: nx ? Math.round((P.xp - cur) / (nx[0] - cur) * 100) : 100, toNext: nx ? nx[0] - P.xp : 0, next: nx ? nx[1] : null };
+  }
+  function countSeen(prefix) { return Object.keys(P.seen).filter(function (k) { return k.indexOf(prefix) === 0; }).length; }
+  function missionDone(id) { return !!P.done[id]; }
+  function nextMission() { return MISSIONS.filter(function (m) { return !P.done[m.id]; })[0] || null; }
+  // one call per player action: xp (optional), label, once-only key, mission to complete
+  function award(o) {
+    var xp = o.xp || 0;
+    if (o.key) { if (P.seen[o.key]) xp = 0; else P.seen[o.key] = 1; }
+    var m = null;
+    if (o.mission && !P.done[o.mission]) { m = MISSIONS.filter(function (x) { return x.id === o.mission; })[0]; if (m) P.done[m.id] = 1; }
+    var n = xp + (m ? m.xp : 0);
+    saveP();
+    if (!n) { if (m) refreshProgressUI(); return; }
+    var before = levelOf(P.xp);
+    P.xp += n; saveP();
+    toast("+" + n + " XP", "xp", m ? "Mission complete: " + m.label : o.label);
+    var after = levelOf(P.xp);
+    if (after > before) setTimeout(function () { toast("Level " + (after + 1) + ": " + LEVELS[after][1], "lvl", "You levelled up. Keep going."); }, 350);
+    chipBump = true;
+    refreshProgressUI();
+  }
+  function checkin() {
+    var today = dayKey(), last = P.days[P.days.length - 1];
+    if (last === today) return;
+    var y = new Date(); y.setDate(y.getDate() - 1);
+    P.streak = last === dayKey(y) ? P.streak + 1 : 1;
+    P.best = Math.max(P.best, P.streak);
+    P.days.push(today); P.days = P.days.slice(-30);
+    saveP();
+    award({ xp: 5, label: !last ? "Welcome aboard" : P.streak > 1 ? "Day " + P.streak + " streak" : "Daily check-in" });
+    if (P.streak >= 3) award({ mission: "streak3" });
+  }
+  function refreshProgressUI() {
+    renderAuth();
+    var hp = document.getElementById("homeprog"); if (hp) hp.innerHTML = progStrip();
+    if (document.getElementById("pg-root")) progressPage();
+  }
+  function progChip() {
+    var L = levelInfo();
+    var html = '<a class="chip' + (chipBump ? " bump" : "") + '" href="#/progress" aria-label="Level ' + L.n + " " + esc(L.name) + ", " + P.xp + " XP, " + P.streak + ' day streak. Open your progress.">' +
+      "<span>LV " + L.n + '</span><span class="cx">' + P.xp + " XP</span>" + (P.streak > 1 ? '<span class="cs">&#128293; ' + P.streak + "</span>" : "") +
+      '<i class="cb" aria-hidden="true"><i style="width:' + L.pct + '%"></i></i></a>';
+    chipBump = false;
+    return html;
+  }
+  function progStrip() {
+    var L = levelInfo(), nm = nextMission();
+    return '<div class="pstrip"><a class="pl" href="#/progress"><b>LV ' + L.n + "</b> " + esc(L.name) + '</a>' +
+      '<div class="meter sm" role="progressbar" aria-label="Level progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + L.pct + '"><i style="width:' + L.pct + '%"></i></div>' +
+      '<a class="meta pxp" href="#/progress">' + P.xp + " XP" + (L.next ? " &middot; " + L.toNext + " to " + esc(L.next) : " &middot; max level") + "</a>" +
+      (nm ? '<span class="pnext">Next: <a href="#/progress/' + nm.id + '">' + esc(nm.label) + "</a> <b>+" + nm.xp + " XP</b></span>" : '<span class="pnext">All missions complete.</span>') + "</div>";
+  }
+  function missionProgress(m) {
+    if (m.id === "specs3") return Math.min(countSeen("robot:"), 3) + "/3";
+    if (m.id === "streak3") return Math.min(P.streak, 3) + "/3 days";
+    return "";
+  }
+  function progressPage(focusId) {
+    var L = levelInfo(), done = MISSIONS.filter(function (m) { return P.done[m.id]; }).length, pctM = Math.round(done / MISSIONS.length * 100);
+    var dots = "";
+    for (var i = 6; i >= 0; i--) {
+      var d = new Date(); d.setDate(d.getDate() - i);
+      var on = P.days.indexOf(dayKey(d)) > -1;
+      dots += '<span class="dot' + (on ? " on" : "") + (i === 0 ? " today" : "") + '" title="' + dayKey(d) + (on ? ": visited" : ": no visit") + '"><i>' + "SMTWTFS".charAt(d.getDay()) + "</i></span>";
+    }
+    main.innerHTML = '<div id="pg-root"></div><h1>Your progress</h1><p class="lead">Earn XP by exploring robots, reading guides and helping in the forum. Come back daily to grow your streak. ' + (me ? "Progress is saved to your account." : "Progress is saved in this browser. Sign in to save it to your account.") + "</p>" +
+      '<div class="pgrid">' +
+      '<section class="pcard"><span class="fl">Level</span><div class="biglv">LV ' + L.n + " <span>" + esc(L.name) + '</span></div>' +
+      '<div class="meter" role="progressbar" aria-label="Level progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + L.pct + '"><i style="width:' + L.pct + '%"></i></div>' +
+      '<p class="meta">' + P.xp + " XP" + (L.next ? " &middot; " + L.toNext + " XP to " + esc(L.next) : " &middot; max level reached") + "</p></section>" +
+      '<section class="pcard"><span class="fl">Streak</span><div class="biglv">' + P.streak + " <span>day" + (P.streak === 1 ? "" : "s") + '</span></div><div class="dots" aria-label="Last 7 days">' + dots + "</div>" +
+      '<p class="meta">Best: ' + P.best + (P.streak ? " &middot; visit tomorrow to make it " + (P.streak + 1) : " &middot; visit again tomorrow to start a streak") + "</p></section>" +
+      '<section class="pcard"><span class="fl">Missions</span><div class="biglv">' + done + "/" + MISSIONS.length + " <span>complete</span></div>" +
+      '<div class="meter" role="progressbar" aria-label="Missions complete" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pctM + '"><i style="width:' + pctM + '%"></i></div>' +
+      '<p class="meta">' + (done === MISSIONS.length ? "Everything done. Nice work." : "Finish them all to reach the next level faster.") + "</p></section></div>" +
+      "<h2>Missions</h2><ul class=\"missions\">" + MISSIONS.map(function (m) {
+        var ok = !!P.done[m.id], pr = missionProgress(m);
+        var name = !ok && m.href ? '<a href="' + m.href + '">' + esc(m.label) + "</a>" : esc(m.label);
+        return '<li class="m' + (ok ? " done" : "") + (focusId === m.id ? " focus" : "") + '" id="m-' + m.id + '"><span class="mk" aria-hidden="true">' + (ok ? "&#10003;" : "&#9675;") + "</span><span>" + name + (pr && !ok ? "<small>" + pr + "</small>" : "") + "</span><b>" + (ok ? "done" : "+" + m.xp + " XP") + "</b></li>";
+      }).join("") + "</ul>" +
+      "<h2>How XP works</h2><ul class=\"howxp\"><li>+5 XP for your first visit each day. Visit on consecutive days to grow the streak.</li><li>+2 XP for each new robot spec sheet, +3 for each new guide or comparison.</li><li>+10 XP for a post, +5 for a reply, +3 for marking an answer.</li><li>Each mission pays a one-time bonus.</li></ul>";
+    if (focusId) { var fe = document.getElementById("m-" + focusId); if (fe) { try { fe.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" }); } catch (e) { /* ignore */ } } }
+  }
+
+  // ---- routing
+  // In some preview frames the address-bar hash is not passed through, so keep the
+  // current path in memory too and fall back to it.
+  try { history.scrollRestoration = "manual"; } catch (e) { /* ignore */ }
+  var currentPath = null;
+  var trail = [];   // pages visited in this session, so "Back" can return to the page you came from
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#/"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    currentPath = a.getAttribute("href");
+    try { location.hash = currentPath; } catch (err) { /* ignore */ }
+    route();
+  });
+  function route() {
+    var h = (currentPath || location.hash).replace(/^#\/?/, "");
+    var parts = h.split("/");
+    var page = parts[0] || "home";
+    var cur = "#/" + h;
+    if (trail[trail.length - 1] !== cur) { trail.push(cur); if (trail.length > 30) trail.shift(); }
+    document.querySelectorAll("nav a").forEach(function (a) {
+      a.classList.toggle("on", a.getAttribute("href") === "#/" + page);
+    });
+    var views = { home: home, finder: finder, robots: robots, compare: compare, robot: robotPage, guides: guides, guide: guidePage, progress: progressPage, forum: forum, thread: threadPage, about: textPage("about"), contact: textPage("contact"), privacy: textPage("privacy"), terms: textPage("terms"), signin: signinPage, signup: signupPage, forgot: forgotPage, reset: resetPage };
+    (views[page] || notFound)(parts[1]);
+    window.scrollTo(0, 0);
+    main.focus({ preventScroll: true });
+    setMeta(page, parts[1]);
+  }
+  // text pages (About, Contact, Privacy, Terms) live in js/pages.js
+  function textPage(name) { return function () { main.innerHTML = (window.SitePages ? window.SitePages[name]() : "<h1>Page unavailable</h1>"); }; }
+  // one clear tab title and one-sentence description per page
+  var TITLES = {
+    home: ["HUMANOID//LAB: compare and train humanoid robots", "Find the right humanoid robot in a minute, then learn how to train it."],
+    finder: ["Robot finder | HUMANOID//LAB", "Answer three quick questions and see which humanoid robots fit your budget, size and software."],
+    robots: ["All robots | HUMANOID//LAB", "Every humanoid robot we track, with price, height, battery and software where it is published."],
+    compare: ["Compare robots | HUMANOID//LAB", "Put up to three humanoid robots side by side. Unknown specs stay marked."],
+    robot: ["Robot specs | HUMANOID//LAB", "Specs, official sources and training guides for this humanoid robot."],
+    guides: ["Training guides | HUMANOID//LAB", "Starter guides for learning to program and train humanoid robots."],
+    guide: ["Guide | HUMANOID//LAB", "A step-by-step training guide for humanoid robots."],
+    progress: ["Your progress | HUMANOID//LAB", "Your level, streak and missions on HUMANOID//LAB."],
+    forum: ["Forum | HUMANOID//LAB", "Ask questions, share code and show your humanoid robot builds."],
+    thread: ["Forum thread | HUMANOID//LAB", "A question, build or code snippet from the HUMANOID//LAB forum."],
+    signin: ["Sign in | HUMANOID//LAB", "Sign in to post in the forum and save your progress."],
+    signup: ["Sign up | HUMANOID//LAB", "Create a free account to post in the forum and save your progress."],
+    forgot: ["Reset your password | HUMANOID//LAB", "Get an email link to choose a new password."],
+    reset: ["Choose a new password | HUMANOID//LAB", "Choose a new password for your account."],
+    about: ["About | HUMANOID//LAB", "Who made HUMANOID//LAB, who it is for, and what it does."],
+    contact: ["Contact and feedback | HUMANOID//LAB", "Report a wrong spec, a bug, or an idea on our GitHub issues page."],
+    privacy: ["Privacy policy | HUMANOID//LAB", "What HUMANOID//LAB collects, why, where it is stored, and how you can ask for deletion."],
+    terms: ["Terms of use | HUMANOID//LAB", "The simple rules for using HUMANOID//LAB."]
+  };
+  function setMeta(page, param) {
+    var t = TITLES[page] || ["Page not found | HUMANOID//LAB", "That page could not be found."], title = t[0];
+    if (page === "robot" && robot(param)) title = fullName(robot(param)) + " specs | HUMANOID//LAB";
+    if (page === "guide" && guide(param)) title = guide(param).title + " | HUMANOID//LAB";
+    document.title = title;
+    var m = document.querySelector('meta[name="description"]'); if (m) m.setAttribute("content", t[1]);
+  }
+  window.addEventListener("hashchange", function () { currentPath = location.hash || null; route(); });
+
+  // ---- views
+  var HERO = "Find your humanoid robot. Then train it.";
+  function home() {
+    main.innerHTML =
+      '<h1 class="typed-wrap" aria-label="' + HERO + '"><span class="ghost" aria-hidden="true">' + HERO + '</span><span id="typed" class="cursor" aria-hidden="true"></span></h1>' +
+      '<p class="lead">Answer three quick questions, see matching humanoid robots side by side, then learn how to train them. ' +
+      DATA.robots.length + ' robots tracked. Specs refresh every day.</p>' +
+      '<div id="homeprog" title="Open your progress">' + progStrip() + '</div>' +
+      '<p><a class="btn" href="#/finder">Start the finder</a> &nbsp; <a class="btn ghost" href="#/robots">Browse all robots</a></p>' +
+      '<h2>Newest guides</h2><div class="grid">' + DATA.guides.map(guideCard).join("") + "</div>";
+    typeText(document.getElementById("typed"), HERO);
+    document.getElementById("homeprog").onclick = function (e) { if (!(e.target.closest && e.target.closest("a"))) go("#/progress"); };
+  }
+
+  function typeText(el, text) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = text; return; }
+    var i = 0;
+    (function tick() {
+      el.textContent = text.slice(0, i++);
+      if (i <= text.length && document.body.contains(el)) setTimeout(tick, 28);
+    })();
+  }
+
+  function guideCard(g, i) {
+    return '<article class="card" style="--i:' + i + '"><span class="maker">' + esc(g.level) + "</span>" +
+      '<h3><a class="title" href="#/guide/' + esc(g.id) + '">' + esc(g.title) + "</a></h3><p>" + esc(g.summary) + "</p></article>";
+  }
+
+  function finder() {
+    function opt(name, val, label) {
+      return '<label><input type="radio" name="' + name + '" value="' + val + '"' + (finderAnswers[name] === val ? " checked" : "") + "><span>" + label + "</span></label>";
+    }
+    main.innerHTML =
+      "<h1>Robot finder</h1><p class=\"lead\">Three questions. Robots with missing data stay in the list and are marked <b class=\"red\">?</b>, so you never lose a match by accident.</p>" +
+      '<form class="finder" id="ff">' +
+      '<fieldset><legend>1. <span>What is your budget?</span></legend><div class="opts">' +
+      opt("budget", "any", "Any") + opt("budget", "20000", "Under $20K") + opt("budget", "50000", "Under $50K") + opt("budget", "100000", "Under $100K") + "</div></fieldset>" +
+      '<fieldset><legend>2. <span>How tall?</span></legend><div class="opts">' +
+      opt("height", "any", "Any") + opt("height", "small", "Small (under 150 cm)") + opt("height", "human", "Human size (150 cm and up)") + "</div></fieldset>" +
+      '<fieldset><legend>3. <span>Which programming language or software do you need?</span></legend><div class="opts">' +
+      opt("lang", "any", "Any") + opt("lang", "Python", "Python") + opt("lang", "C++", "C++") + opt("lang", "ROS 2", "ROS 2") + "</div></fieldset>" +
+      "</form><div id=\"results\"></div>";
+    var form = document.getElementById("ff");
+    form.addEventListener("change", function () {
+      ["budget", "height", "lang"].forEach(function (n) { finderAnswers[n] = form.elements[n].value; });
+      renderResults();
+      award({ label: "First match", mission: "match" });
+    });
+    renderResults();
+  }
+
+  // Returns "yes" | "no" | "unknown" for one question
+  function match(r, a) {
+    var out = [];
+    if (a.budget !== "any") out.push(r.price_usd == null ? "unknown" : r.price_usd <= +a.budget ? "yes" : "no");
+    if (a.height !== "any") {
+      if (r.height_cm == null) out.push("unknown");
+      else out.push((a.height === "small" ? r.height_cm < 150 : r.height_cm >= 150) ? "yes" : "no");
+    }
+    if (a.lang !== "any") {
+      if (!r.software) out.push("unknown");
+      else {
+        var has = a.lang === "ROS 2" ? r.software.ros2 : r.software.languages.indexOf(a.lang) > -1;
+        out.push(has ? "yes" : "no");
+      }
+    }
+    if (out.indexOf("no") > -1) return "no";
+    return out.indexOf("unknown") > -1 ? "unknown" : "yes";
+  }
+
+  function renderResults() {
+    var scored = DATA.robots.map(function (r) { return { r: r, m: match(r, finderAnswers) }; })
+      .filter(function (x) { return x.m !== "no"; })
+      .sort(function (a, b) { return (a.m === "yes" ? 0 : 1) - (b.m === "yes" ? 0 : 1); });
+    var box = document.getElementById("results");
+    box.innerHTML = "<h2>" + scored.length + " match" + (scored.length === 1 ? "" : "es") + "</h2>" +
+      (scored.length ? '<div class="grid">' + scored.map(function (x, i) { return robotCard(x.r, i, x.m); }).join("") + "</div>"
+        : '<div class="empty">No robots match. Try a higher budget or a different language.</div>') +
+      compareBar();
+    wirePicks(box);
+  }
+
+  function robotCard(r, i, m) {
+    var tags = '<span class="tag ' + (r.availability === "For sale" ? "y" : "") + '">' + esc(r.availability) + "</span>" +
+      (m === "unknown" ? '<span class="tag r">some data unverified</span>' : "") +
+      (r.status === "needs_review" ? '<span class="tag r">needs review</span>' : "");
+    return '<article class="card" style="--i:' + i + '"><span class="maker">' + esc(r.maker) + "</span>" +
+      '<h3><a class="title" href="#/robot/' + esc(r.id) + '">' + esc(r.name) + "</a></h3><p>" + esc(r.summary) + "</p>" +
+      '<div class="tags">' + tags + "</div>" +
+      '<div class="tags"><span class="tag">' + (money(r.price_usd) || "price ?") + "</span><span class=\"tag\">" + (fmt(r.height_cm, " cm") || "height ?") + "</span></div>" +
+      '<label class="pick"><input type="checkbox" data-id="' + esc(r.id) + '"' + (picked.indexOf(r.id) > -1 ? " checked" : "") + "> Add to compare</label></article>";
+  }
+
+  function compareBar() {
+    return '<div class="bar" id="bar"><span id="barText"></span><a id="barBtn" class="btn" href="#/compare/' + picked.join(",") + '">Compare</a></div>';
+  }
+  function updateBar() {
+    var t = document.getElementById("barText"), b = document.getElementById("barBtn");
+    if (!t) return;
+    t.textContent = picked.length + " selected (choose 2 or 3)";
+    b.href = "#/compare/" + picked.join(",");
+    var ok = picked.length >= 2;
+    b.setAttribute("aria-disabled", String(!ok));
+    b.classList.toggle("ready", ok);
+    b.style.opacity = ok ? 1 : 0.35;
+    b.style.pointerEvents = ok ? "auto" : "none";
+  }
+  function wirePicks(scope) {
+    scope.querySelectorAll(".pick input").forEach(function (cb) {
+      cb.addEventListener("change", function () {
+        var id = cb.dataset.id, at = picked.indexOf(id), r = robot(id), nm = r ? r.name : id;
+        if (cb.checked) {
+          if (picked.length >= 3) { cb.checked = false; toast("Compare holds up to 3 robots", "err", "Untick one first, then add " + nm + "."); return; }
+          picked.push(id);
+          toast("Added " + nm, "ok", picked.length + " of 3 selected" + (picked.length === 1 ? ". Pick one more to compare." : ". Tap Compare when ready."));
+        } else if (at > -1) { picked.splice(at, 1); toast("Removed " + nm, "info", picked.length + " of 3 selected"); }
+        updateBar();
+      });
+    });
+    updateBar();
+  }
+
+  function robots() {
+    main.innerHTML = "<h1>All robots</h1><p class=\"lead\">" + DATA.robots.length + " humanoids tracked. Tick up to three to compare.</p>" +
+      '<div class="grid">' + DATA.robots.map(function (r, i) { return robotCard(r, i, "yes"); }).join("") + "</div>" + compareBar();
+    wirePicks(main);
+  }
+
+  function row(label, vals, i) {
+    return '<tr style="--i:' + i + '"><th scope="row">' + label + "</th>" + vals.map(function (v) {
+      return v ? "<td>" + v + "</td>" : '<td class="unk">? unverified</td>';
+    }).join("") + "</tr>";
+  }
+
+  function compare(ids) {
+    var list = (ids || "").split(",").map(robot).filter(Boolean).slice(0, 3);
+    if (list.length < 2) {
+      main.innerHTML = '<h1>Compare</h1><div class="empty">Pick 2 or 3 robots first. <a href="#/finder">Open the finder</a> or <a href="#/robots">browse all</a>.</div>';
+      return;
+    }
+    picked = list.map(function (r) { return r.id; });
+    award({ xp: 3, label: "New comparison", key: "cmp:" + picked.slice().sort().join("+"), mission: "compare" });
+    var head = "<tr><th></th>" + list.map(function (r) {
+      return '<th scope="col"><a href="#/robot/' + esc(r.id) + '">' + esc(fullName(r)) + "</a></th>";
+    }).join("") + "</tr>";
+    var rows = [
+      row("Availability", list.map(function (r) { return esc(r.availability) + "<small>" + esc(r.availability_note || "") + "</small>"; }), 0),
+      row("Price", list.map(function (r) { var p = money(r.price_usd); return (p ? p : "") + (r.price_note ? "<small>" + esc(r.price_note) + "</small>" : "") || null; }), 1),
+      row("Height", list.map(function (r) { return fmt(r.height_cm, " cm"); }), 2),
+      row("Weight", list.map(function (r) { return fmt(r.weight_kg, " kg"); }), 3),
+      row("Battery", list.map(function (r) { return fmt(r.battery_hours, " hours"); }), 4),
+      row("Payload", list.map(function (r) { return fmt(r.payload_kg, " kg"); }), 5),
+      row("Degrees of freedom", list.map(function (r) { return fmt(r.dof); }), 6),
+      row("Languages and software", list.map(function (r) {
+        var l = langs(r);
+        return l ? esc(l) + (r.software && r.software.notes ? "<small>" + esc(r.software.notes) + "</small>" : "") : null;
+      }), 7),
+      row("Official sources", list.map(function (r) {
+        return r.sources.map(function (s, k) { return '<a href="' + esc(s) + '" rel="noopener" target="_blank">source ' + (k + 1) + "</a>"; }).join("<br>") +
+          (r.spec_note ? "<small>" + esc(r.spec_note) + "</small>" : "");
+      }), 8)
+    ].join("");
+    main.innerHTML = '<p class="crumb"><a href="#/finder">&larr; Finder</a></p><h1>Side by side</h1>' +
+      '<div class="tablewrap"><table><thead>' + head + "</thead><tbody>" + rows + "</tbody></table></div>" +
+      '<p class="notice">Red <b class="red">?</b> means the maker has not published it or this site has not verified it yet. Estimates are labeled as estimates.</p>';
+  }
+
+  // "Back" returns to the page you came from; with no history (opened by link or after a refresh) it goes to the parent list
+  function backCrumb(fallbackHref, fallbackLabel) {
+    var cur = trail[trail.length - 1], prev = "";
+    for (var i = trail.length - 2; i >= 0; i--) if (trail[i] !== cur) { prev = trail[i]; break; }
+    return prev ? '<p class="crumb"><a href="' + esc(prev) + '" title="Back to the page you came from">&larr; Back</a></p>'
+      : '<p class="crumb"><a href="#' + fallbackHref.replace(/^#/, "") + '">&larr; ' + esc(fallbackLabel) + "</a></p>";
+  }
+  function robotPage(id) {
+    var r = robot(id);
+    if (!r) return notFound();
+    var specs = [
+      ["Price", money(r.price_usd)], ["Height", fmt(r.height_cm, " cm")], ["Weight", fmt(r.weight_kg, " kg")],
+      ["Battery", fmt(r.battery_hours, " h")], ["Payload", fmt(r.payload_kg, " kg")], ["DOF", fmt(r.dof)], ["Software", langs(r)]
+    ].map(function (s) {
+      return "<div><span>" + s[0] + "</span><b" + (s[1] ? "" : ' class="unk"') + ">" + (s[1] ? esc(s[1]) : "?") + "</b></div>";
+    }).join("");
+    award({ xp: 2, label: "Spec sheet explored", key: "robot:" + r.id });
+    if (countSeen("robot:") >= 3) award({ mission: "specs3" });
+    main.innerHTML = backCrumb("#/robots", "All robots") +
+      '<span class="maker tag">' + esc(r.maker) + "</span><h1>" + esc(r.name) + '</h1><p class="lead">' + esc(r.summary) + "</p>" +
+      '<div class="tags"><span class="tag ' + (r.availability === "For sale" ? "y" : "") + '">' + esc(r.availability) + '</span><span class="tag">checked ' + esc(r.last_checked) + "</span>" +
+      (r.status === "needs_review" ? '<span class="tag r">needs review</span>' : "") + "</div>" +
+      '<div class="spec">' + specs + "</div>" +
+      "<p>" + esc(r.availability_note || "") + "</p><p>" + esc(r.price_note || "") + "</p>" +
+      (r.software && r.software.notes ? "<p>" + esc(r.software.notes) + "</p>" : "") +
+      (r.spec_note ? '<p class="notice">' + esc(r.spec_note) + "</p>" : "") +
+      "<h2>Official sources</h2><ul>" + r.sources.map(function (s) { return '<li><a href="' + esc(s) + '" rel="noopener" target="_blank">' + esc(s) + "</a></li>"; }).join("") + "</ul>" +
+      ((r.other_sources || []).length ? "<h3>Other sources (not official)</h3><ul>" + r.other_sources.map(function (s) { return '<li><a href="' + esc(s) + '" rel="noopener" target="_blank">' + esc(s) + "</a></li>"; }).join("") + "</ul>" : "") +
+      "<h2>Training guides</h2><div class=\"grid\">" + r.guides.map(function (gid) { return guide(gid); }).filter(Boolean).map(guideCard).join("") + "</div>" +
+      '<h2>Discussion</h2><div class="comments" id="comments"></div>';
+    mountDiscussion("robot:" + r.id);
+  }
+
+  function guides() {
+    main.innerHTML = "<h1>Training guides</h1><p class=\"lead\">Starter guides. Add your corrections and tips in the discussion under each one.</p>" +
+      '<div class="grid">' + DATA.guides.map(guideCard).join("") + "</div>";
+  }
+
+  function guidePage(id) {
+    var g = guide(id);
+    if (!g) return notFound();
+    award({ xp: 3, label: "Guide opened", key: "guide:" + g.id, mission: "guide" });
+    main.innerHTML = backCrumb("#/guides", "Guides") + '<article class="guide"><span class="tag y">' + esc(g.level) + "</span><h1>" + esc(g.title) + '</h1><p class="lead">' + esc(g.summary) + "</p>" +
+      g.sections.map(function (s) { return "<h2>" + esc(s.h) + "</h2>" + s.p.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join(""); }).join("") +
+      '</article><h2>Discussion</h2><div class="comments" id="comments"></div>';
+    mountDiscussion("guide:" + g.id);
+  }
+
+  function notFound() {
+    main.innerHTML = window.SitePages ? window.SitePages.notfound() : '<h1>404</h1><div class="empty">Nothing here. <a href="#/">Go home</a>.</div>';
+  }
+
+  // ---- accounts + forum (see js/forum-backend.js)
+  var FB = window.ForumBackend;
+  var me = null;
+
+  function go(path) {
+    currentPath = path;
+    try { location.hash = path; } catch (e) { /* preview frames may block this */ }
+    route();
+  }
+  function when(iso) {
+    var t = Date.parse(iso); if (isNaN(t)) return String(iso || "");
+    var sec = Math.max(0, (Date.now() - t) / 1000);
+    if (sec < 60) return "just now";
+    if (sec < 3600) return Math.floor(sec / 60) + " min ago";
+    if (sec < 86400) return Math.floor(sec / 3600) + " h ago";
+    if (sec < 604800) return Math.floor(sec / 86400) + " d ago";
+    return String(iso).slice(0, 10);
+  }
+  function topicLabel(t) {
+    if (!t || t === "general") return "General";
+    var p = t.split(":");
+    if (p[0] === "robot") { var r = robot(p[1]); return r ? "Robot: " + fullName(r) : t; }
+    if (p[0] === "guide") { var g = guide(p[1]); return g ? "Guide: " + g.title : t; }
+    return t;
+  }
+  function topicOptions(sel) {
+    var o = [["general", "General"]];
+    DATA.robots.forEach(function (r) { o.push(["robot:" + r.id, "Robot: " + fullName(r)]); });
+    DATA.guides.forEach(function (g) { o.push(["guide:" + g.id, "Guide: " + g.title]); });
+    return o;
+  }
+
+  // ---- loading overlay for forum actions (appears after 150 ms so quick actions do not flicker)
+  var loadCount = 0, loadTimer = null;
+  function overlayEl() {
+    var o = document.getElementById("loading");
+    if (!o) {
+      o = document.createElement("div");
+      o.id = "loading"; o.className = "loading"; o.hidden = true;
+      o.setAttribute("role", "status"); o.setAttribute("aria-live", "polite");
+      o.innerHTML = '<div class="loadbox"><span class="spin" aria-hidden="true"></span><span id="loadtxt">Loading...</span></div>';
+      document.body.appendChild(o);
+    }
+    return o;
+  }
+  function withLoading(promise, label) {
+    var o = overlayEl();
+    loadCount++;
+    document.getElementById("loadtxt").textContent = label || "Loading...";
+    if (loadCount === 1) loadTimer = setTimeout(function () { o.hidden = false; document.body.setAttribute("aria-busy", "true"); }, 150);
+    function done() {
+      loadCount = Math.max(0, loadCount - 1);
+      if (loadCount === 0) { clearTimeout(loadTimer); o.hidden = true; document.body.removeAttribute("aria-busy"); }
+    }
+    return Promise.resolve(promise).then(function (v) { done(); return v; }, function (e) { done(); throw e; });
+  }
+
+  // ---- Select component: styled listbox with keyboard support; holds its value in a hidden input
+  function selectHTML(name, options, selected, label) {
+    var cur = options.filter(function (o) { return o[0] === selected; })[0] || options[0];
+    return '<div class="select" data-select>' +
+      '<input type="hidden" name="' + esc(name) + '" value="' + esc(cur[0]) + '">' +
+      '<button type="button" class="sel-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="' + esc(label || name) + '"><span class="sel-val">' + esc(cur[1]) + '</span><span class="sel-arrow" aria-hidden="true">&#9662;</span></button>' +
+      '<ul class="sel-list" role="listbox" tabindex="-1" hidden>' +
+      options.map(function (o) { return '<li role="option" data-v="' + esc(o[0]) + '" aria-selected="' + (o[0] === cur[0]) + '">' + esc(o[1]) + "</li>"; }).join("") +
+      "</ul></div>";
+  }
+  function initSelects(root) {
+    Array.prototype.forEach.call(root.querySelectorAll("[data-select]"), function (box) {
+      var btn = box.querySelector(".sel-btn"), list = box.querySelector(".sel-list"), input = box.querySelector("input");
+      var items = Array.prototype.slice.call(list.children), active = 0;
+      function mark(i) {
+        active = Math.max(0, Math.min(items.length - 1, i));
+        items.forEach(function (li, k) { li.classList.toggle("active", k === active); });
+        items[active].scrollIntoView({ block: "nearest" });
+      }
+      function open() {
+        list.hidden = false; btn.setAttribute("aria-expanded", "true");
+        mark(items.map(function (li) { return li.getAttribute("data-v"); }).indexOf(input.value));
+        list.focus();
+      }
+      function close(focusBtn) { list.hidden = true; btn.setAttribute("aria-expanded", "false"); if (focusBtn) btn.focus(); }
+      function pick(i) {
+        input.value = items[i].getAttribute("data-v");
+        btn.querySelector(".sel-val").textContent = items[i].textContent;
+        items.forEach(function (li, k) { li.setAttribute("aria-selected", k === i); });
+        close(true);
+      }
+      btn.addEventListener("click", function () { list.hidden ? open() : close(true); });
+      btn.addEventListener("keydown", function (e) { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); open(); } });
+      list.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowDown") { e.preventDefault(); mark(active + 1); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); mark(active - 1); }
+        else if (e.key === "Home") { e.preventDefault(); mark(0); }
+        else if (e.key === "End") { e.preventDefault(); mark(items.length - 1); }
+        else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(active); }
+        else if (e.key === "Escape") { e.preventDefault(); close(true); }
+        else if (e.key === "Tab") { close(false); }
+        else if (e.key.length === 1) {
+          var ch = e.key.toLowerCase();
+          for (var k = 1; k <= items.length; k++) { var j = (active + k) % items.length; if (items[j].textContent.toLowerCase().replace(/^(robot|guide): /, "").charAt(0) === ch) { mark(j); break; } }
+        }
+      });
+      list.addEventListener("click", function (e) { var li = e.target.closest("li"); if (li) pick(items.indexOf(li)); });
+      document.addEventListener("click", function (e) { if (!box.contains(e.target) && !list.hidden) close(false); });
+    });
+  }
+
+  function demoBanner() {
+    return FB.mode === "demo" ? '<p class="notice">DEMO MODE: accounts and posts are saved only in this browser. Add your Supabase keys in js/config.js to go live (see README). Do not use a real password here.</p>' : "";
+  }
+  function msg(el, text, kind) {
+    var k = kind || "err";
+    el.className = k; el.textContent = k === "err" ? friendly(text) : text; el.hidden = !text;
+    if (text) {
+      void el.offsetWidth; el.classList.add(k === "err" ? "shake" : "pulse");
+      try { el.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" }); } catch (e) { /* ignore */ }
+    }
+  }
+  function fail(er) { toast(friendly(er && er.message), "err"); }
+
+  function renderAuth() {
+    var el = document.getElementById("auth");
+    if (me) {
+      el.innerHTML = progChip() + '<span class="who">@' + esc(me.username) + '</span><button class="linkbtn" id="signout" type="button">Sign out</button>';
+      document.getElementById("signout").onclick = function () { (syncTimer && remoteOK ? FB.saveProgress(P).catch(function () {}) : Promise.resolve()).then(function () { return FB.signOut(); }).then(function () { me = null; signedOutProgress(); renderAuth(); route(); toast("Signed out", "info", "See you soon."); }, fail); };
+    } else {
+      el.innerHTML = progChip() + '<a href="#/signin">Sign in</a><a class="cta" href="#/signup">Sign up</a>';
+    }
+  }
+
+  // ---- forum: spaces (post types), filters, code blocks
+  var KINDS = {
+    ask: { glyph: "?", label: "Ask", one: "Question", hint: "Get an answer from people who built it" },
+    code: { glyph: "{ }", label: "Code", one: "Code", hint: "Copy-paste snippets that run" },
+    build: { glyph: "◆", label: "Builds", one: "Build log", hint: "Training logs and results" },
+    compare: { glyph: "⇄", label: "Compare", one: "Comparison", hint: "Robots side by side" }
+  };
+  var forumFilter = { kind: "all", robot: null, lang: null, topic: null, q: "", status: "all", sort: "new" };
+
+  function robotNames(t) {
+    var ids = (t.robots && t.robots.length) ? t.robots : (t.topic && t.topic.indexOf("robot:") === 0 ? [t.topic.slice(6)] : []);
+    return ids.map(function (id) { var r = robot(id); return r ? fullName(r) : id; });
+  }
+  function threadStatus(t) {
+    if (t.accepted_post_id) return '<span class="st ok">✓ Solved</span>';
+    // an open question stays marked until it is solved or another member replies (the author's own follow-ups do not count)
+    if (t.kind === "ask" && (t.others == null ? t.replies : t.others) === 0) return '<span class="st open">● Needs an answer</span>';
+    return "";
+  }
+  function threadRow(t, i) {
+    var k = KINDS[t.kind] || KINDS.ask, names = robotNames(t);
+    var meta = [names.length ? esc(names.join(" vs ")) : esc(topicLabel(t.topic)), t.lang ? esc(t.lang) : "", "@" + esc(t.author) + " &middot; " + esc(when(t.created_at))].filter(Boolean).join(" &middot; ");
+    return '<a class="fcard" style="--i:' + i + '" href="#/thread/' + esc(t.id) + '"><div class="fmain"><div class="frow"><span class="kchip">' + k.glyph + " " + esc(k.one) + "</span>" + threadStatus(t) + "</div>" +
+      '<div class="ftitle">' + esc(t.title) + '</div><div class="fmeta">' + meta + "</div></div>" +
+      '<div class="fcount"><b>' + t.replies + "</b><span>" + (t.replies === 1 ? "reply" : "replies") + "</span></div></a>";
+  }
+
+  // Message text -> safe HTML. ```lang fences become code blocks with a Copy button.
+  // Plain text paragraph: links become clickable (https only); YouTube links and image links are shown inline.
+  function cleanUrl(u) { return u.replace(/[.,;:!?)\]]+$/, ""); }
+  function ytId(u) { var m = u.match(/^https:\/\/(?:www\.)?(?:youtube\.com\/watch\?(?:[^#\s]*&)?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : null; }
+  function plain(s) {
+    s = s.replace(/^\s+|\s+$/g, "");
+    if (!s) return "";
+    var html = esc(s).replace(/https:\/\/[^\s<>"'`]+/g, function (u) {
+      var m = u.match(/^(.*?)((?:&quot;|&#39;|&gt;|&lt;|[.,;:!?)\]])*)$/);
+      return '<a href="' + m[1] + '" target="_blank" rel="noopener noreferrer nofollow ugc">' + m[1] + "</a>" + m[2];
+    });
+    var seen = {}, embeds = "";
+    (s.match(/https:\/\/[^\s<>"'`]+/g) || []).slice(0, 3).forEach(function (raw) {
+      var u = cleanUrl(raw); if (seen[u]) return; seen[u] = 1;
+      var id = ytId(u);
+      if (id) embeds += '<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/' + id + '" title="YouTube video" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+      else if (/\.(png|jpe?g|gif|webp)(\?[^\s]*)?$/i.test(u)) embeds += '<img class="uimg" src="' + esc(u) + '" alt="Image shared in this post" loading="lazy" referrerpolicy="no-referrer">';
+    });
+    return "<p>" + html + "</p>" + embeds;
+  }
+  function formatBody(text) {
+    var out = "", re = /```([^\n`]*)\n([\s\S]*?)```/g, last = 0, m;
+    text = String(text || "");
+    while ((m = re.exec(text))) {
+      out += plain(text.slice(last, m.index));
+      out += '<div class="code"><div class="codebar"><span>' + esc(m[1].trim() || "code") + '</span><button class="copybtn" type="button">Copy</button></div><pre><code>' + esc(m[2].replace(/\n$/, "")) + "</code></pre></div>";
+      last = re.lastIndex;
+    }
+    return out + plain(text.slice(last));
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".copybtn");
+    if (!b) return;
+    var text = b.closest(".code").querySelector("code").textContent;
+    var done = function () { b.textContent = "Copied"; toast("Code copied", "ok", "Paste it into your editor."); setTimeout(function () { b.textContent = "Copy"; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { b.textContent = "Press Ctrl+C"; });
+    else { var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (er) { /* ignore */ } ta.remove(); }
+  });
+
+  var composePrefill = null;
+  function communityCfg() { return (window.SITE_CONFIG || {}).community || {}; }
+  function startFrom(p) { composePrefill = p; go("#/forum/new"); }
+
+  function forum(arg) {
+    arg = arg ? decodeURIComponent(arg) : null;
+    if (arg === "new") return composePage();
+    composePrefill = null;
+    forumFilter = { kind: "all", robot: null, lang: null, topic: null, q: "", status: "all", sort: "new" };
+    if (arg && KINDS[arg]) forumFilter.kind = arg;
+    else if (arg && arg.indexOf("robot:") === 0) forumFilter.robot = arg.slice(6);
+    else if (arg) forumFilter.topic = arg;
+    var com = DATA.community || {}, cc = communityCfg();
+
+    var spaces = '<button type="button" class="space" data-kind="all"><b>#</b><span><i>All posts</i><small>Everything, newest first</small></span></button>' +
+      Object.keys(KINDS).map(function (k) { return '<button type="button" class="space" data-kind="' + k + '"><b>' + esc(KINDS[k].glyph) + "</b><span><i>" + esc(KINDS[k].label) + "</i><small>" + esc(KINDS[k].hint) + "</small></span></button>"; }).join("");
+    var robotChips = DATA.robots.map(function (r) { return '<button type="button" class="fchip" data-robot="' + esc(r.id) + '" title="' + esc(fullName(r)) + '">' + esc(r.name) + "</button>"; }).join("");
+    var langChips = FB.langs.map(function (l) { return '<button type="button" class="fchip mono" data-lang="' + esc(l) + '">' + esc(l) + "</button>"; }).join("");
+    var wide = window.innerWidth > 760 ? " open" : "";
+    var links = (cc.discord ? '<a class="btn ghost sm" target="_blank" rel="noopener noreferrer" href="' + esc(cc.discord) + '">Join our Discord</a>' : "") +
+      (cc.reddit ? '<a class="btn ghost sm" target="_blank" rel="noopener noreferrer" href="' + esc(cc.reddit) + '">Reddit</a>' : "");
+    var ch = com.challenge;
+
+    main.innerHTML = '<div class="fwrap"><aside class="fside">' +
+      '<a class="btn newpost" href="#/forum/new">+ New post</a>' +
+      '<h2>Spaces</h2><div class="spaces">' + spaces + "</div>" +
+      "<details" + wide + "><summary>By robot</summary><div class=\"chips\">" + robotChips + "</div></details>" +
+      "<details" + wide + "><summary>By language</summary><div class=\"chips\">" + langChips + "</div></details>" +
+      '<div id="helpers"></div></aside>' +
+      '<div class="fmainc"><div class="fhead"><h1>Forum</h1><div class="btnrow">' + links + "</div></div>" + demoBanner() +
+      '<p class="lead">Ask a question, share working code, show your build, or put two robots side by side.</p>' +
+      (ch ? '<div class="challenge"><div><span class="fl">This week</span><b>' + esc(ch.title) + "</b><p>" + esc(ch.text) + '</p></div><button type="button" class="btn" id="chbtn">Post your result</button></div>' : "") +
+      '<label class="searchbox"><span class="sr">Search the forum</span><input id="fsearch" type="search" placeholder="Search questions, code, robots...  (press / to focus)"></label>' +
+      '<div class="toolrow"><div class="chips" id="fstatus"><button type="button" class="fchip" data-status="all">All</button><button type="button" class="fchip" data-status="open">Needs an answer</button><button type="button" class="fchip" data-status="solved">Solved</button></div>' +
+      '<div class="chips" id="fsort"><button type="button" class="fchip" data-sort="new">Newest</button><button type="button" class="fchip" data-sort="top">Most replies</button></div></div>' +
+      '<div id="botw"></div><h2 id="fhead">Newest</h2><div id="tlist" class="threads"><div class="empty">Loading...</div></div><div id="prompts"></div></div></div>';
+
+    var all = [];
+    function mark(sel, attr, val) {
+      Array.prototype.forEach.call(main.querySelectorAll(sel), function (b) { var on = b.getAttribute(attr) === String(val); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    }
+    function paint() {
+      var f = forumFilter, q = f.q.toLowerCase();
+      mark(".space", "data-kind", f.kind); mark("[data-robot]", "data-robot", f.robot); mark("[data-lang]", "data-lang", f.lang);
+      mark("[data-status]", "data-status", f.status); mark("[data-sort]", "data-sort", f.sort);
+      var list = all.filter(function (t) {
+        if (f.kind !== "all" && t.kind !== f.kind) return false;
+        if (f.robot && robotNames(t).join("|").indexOf(fullName(robot(f.robot) || { maker: "", name: f.robot })) < 0) return false;
+        if (f.lang && t.lang !== f.lang) return false;
+        if (f.topic && t.topic !== f.topic) return false;
+        if (f.status === "open" && !(t.kind === "ask" && !t.accepted_post_id)) return false;
+        if (f.status === "solved" && !t.accepted_post_id) return false;
+        if (q && (t.title + " " + t.body + " " + robotNames(t).join(" ")).toLowerCase().indexOf(q) < 0) return false;
+        return true;
+      });
+      if (f.sort === "top") list = list.slice().sort(function (a, b) { return b.replies - a.replies; });
+      document.getElementById("fhead").textContent = (f.kind === "all" ? "Newest" : KINDS[f.kind].label) + (f.sort === "top" ? " by replies" : "");
+      var box = document.getElementById("tlist");
+      if (!box) return;
+      box.className = list.length ? "threads" : "empty";
+      box.innerHTML = list.length ? list.map(threadRow).join("") : (all.length ? "Nothing matches these filters." : "No posts yet. Pick a prompt below or start your own.");
+      // Build of the week: the most discussed build from the last 7 days
+      var week = all.filter(function (t) { return t.kind === "build" && Date.now() - Date.parse(t.created_at) < 6048e5 && t.replies > 0; }).sort(function (a, b) { return b.replies - a.replies; })[0];
+      var bw = document.getElementById("botw");
+      bw.innerHTML = week && f.kind === "all" && !f.q && !f.robot && !f.lang ? '<a class="botw" href="#/thread/' + esc(week.id) + '"><span class="fl">★ Build of the week</span><b>' + esc(week.title) + '</b><span class="fmeta">@' + esc(week.author) + " &middot; " + week.replies + " replies</span></a>" : "";
+      // Starter prompts while the forum is young
+      var pr = document.getElementById("prompts");
+      pr.innerHTML = all.length < 12 && (com.prompts || []).length ? '<h2>Not sure what to post? Start here</h2><div class="prompts">' +
+        com.prompts.map(function (p, i) { return '<button type="button" class="prompt" data-p="' + i + '"><span class="kchip">' + esc(KINDS[p.kind].glyph) + " " + esc(KINDS[p.kind].one) + "</span><b>" + esc(p.title) + "</b><small>" + esc(p.text) + "</small></button>"; }).join("") + "</div>" : "";
+    }
+    main.querySelector(".fside").addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.kind) forumFilter.kind = b.dataset.kind;
+      if (b.dataset.robot) forumFilter.robot = forumFilter.robot === b.dataset.robot ? null : b.dataset.robot;
+      if (b.dataset.lang) forumFilter.lang = forumFilter.lang === b.dataset.lang ? null : b.dataset.lang;
+      paint();
+    });
+    document.getElementById("fstatus").addEventListener("click", function (e) { var b = e.target.closest("[data-status]"); if (b) { forumFilter.status = b.dataset.status; paint(); } });
+    document.getElementById("fsort").addEventListener("click", function (e) { var b = e.target.closest("[data-sort]"); if (b) { forumFilter.sort = b.dataset.sort; paint(); } });
+    document.getElementById("fsearch").addEventListener("input", function (e) { forumFilter.q = e.target.value.trim(); paint(); });
+    document.getElementById("prompts").addEventListener("click", function (e) { var b = e.target.closest("[data-p]"); if (b) startFrom(com.prompts[+b.dataset.p]); });
+    var chb = document.getElementById("chbtn");
+    if (chb) chb.onclick = function () { startFrom({ kind: ch.kind || "build", title: ch.prefillTitle || "" }); };
+    FB.listThreads(null).then(function (list) { all = list; paint(); })
+      .catch(function (e) { var box = document.getElementById("tlist"); if (box) { box.className = "empty"; box.textContent = "Could not load posts: " + e.message; } });
+    FB.helpers().then(function (hs) {
+      var el = document.getElementById("helpers");
+      if (el && hs.length) el.innerHTML = "<h2>Top helpers</h2>" + hs.map(function (h) { return '<div class="helper"><span>@' + esc(h.name) + "</span><span class=\"fmeta\">" + (h.solved ? "★ " + h.solved + " solved &middot; " : "") + h.replies + " replies</span></div>"; }).join("");
+    }).catch(function () { /* optional */ });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "/" || e.target.closest("input,textarea,select")) return;
+    var s = document.getElementById("fsearch"); if (s) { e.preventDefault(); s.focus(); }
+  });
+
+  function composePage() {
+    if (!me) { main.innerHTML = '<h1>New post</h1><div class="empty"><a href="#/signin">Sign in</a> or <a href="#/signup">sign up</a> to post. Anyone can read.</div><p class="lead"><a href="#/forum">&larr; Back to forum</a></p>'; return; }
+    var DEF = {
+      ask: { robotLabel: "Which robot? (optional)", titleHint: "What are you trying to do, and what happens instead?", tip: "Say what you expected and what you saw. Short titles get faster answers.", bodyLabel: "Details", bodyHint: "Steps you tried, error messages, your setup.", cta: "Post question" },
+      code: { robotLabel: "Works with", titleHint: "What does this code do?", tip: "One clear job per snippet.", bodyLabel: "How to use it", bodyHint: "Setup, inputs, what you should see.", cta: "Share code" },
+      build: { robotLabel: "Robot", titleHint: "What did you train or build?", tip: "Add a video link in the text if you have one.", bodyLabel: "What happened", bodyHint: "What worked, what failed, what you would change.", cta: "Share build" },
+      compare: { robotLabel: "Pick 2 or 3 robots", titleHint: "What do you need the robot to do?", tip: "Pick the robots above. Other people see them side by side.", bodyLabel: "What matters most", bodyHint: "Budget, size, software, how you will use it.", cta: "Start comparison" }
+    };
+    var pre = composePrefill || {};
+    var kind = KINDS[pre.kind] ? pre.kind : "ask", picked = (pre.robots || []).slice(0, 3);
+    var langOpts = [["", "Not specified"]].concat(FB.langs.map(function (l) { return [l, l]; }));
+    main.innerHTML = '<p class="crumb"><a href="#/forum">&larr; Back to forum</a></p><h1>New post</h1>' + demoBanner() +
+      '<section class="cstep"><h2>1 &middot; What do you want to do?</h2><div class="intents">' +
+      Object.keys(KINDS).map(function (k) { return '<button type="button" class="intent" data-k="' + k + '"><b>' + esc(KINDS[k].glyph) + "</b><i>" + esc(k === "ask" ? "Ask a question" : k === "code" ? "Share code" : k === "build" ? "Show a build" : "Compare robots") + "</i><small>" + esc(KINDS[k].hint) + "</small></button>"; }).join("") + "</div></section>" +
+      '<form class="form wide" id="cf" novalidate><h2>2 &middot; Details</h2>' +
+      '<div class="field" role="group" aria-labelledby="rl"><span class="fl" id="rl"></span><div class="chips" id="rchips">' + DATA.robots.map(function (r) { return '<button type="button" class="fchip" data-r="' + esc(r.id) + '" title="' + esc(fullName(r)) + '">' + esc(r.name) + "</button>"; }).join("") + "</div></div>" +
+      '<label>Title<input name="title" maxlength="120" required><small id="tip"></small></label>' +
+      '<div class="field"><span class="fl">Language</span>' + selectHTML("lang", langOpts, "", "Language") + "</div>" +
+      '<label id="codelbl">Code<textarea name="code" class="mono" placeholder="Paste your snippet."></textarea></label>' +
+      '<label><span id="bl"></span><textarea name="body" maxlength="5000"></textarea></label>' +
+      '<div id="cfe" class="err" hidden role="alert"></div><h2>3 &middot; Post</h2><div><button class="btn" type="submit" id="cta"></button> <span class="meta">Posting as @' + esc(me.username) + "</span></div></form>";
+    var f = document.getElementById("cf");
+    initSelects(f);
+    function paint() {
+      var d = DEF[kind];
+      Array.prototype.forEach.call(main.querySelectorAll(".intent"), function (b) { var on = b.dataset.k === kind; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+      Array.prototype.forEach.call(main.querySelectorAll("[data-r]"), function (b) { var on = picked.indexOf(b.dataset.r) > -1; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); b.textContent = (on ? "✓ " : "") + robot(b.dataset.r).name; });
+      document.getElementById("rl").textContent = d.robotLabel;
+      f.title.placeholder = d.titleHint; document.getElementById("tip").textContent = d.tip;
+      document.getElementById("bl").textContent = d.bodyLabel; f.body.placeholder = d.bodyHint;
+      document.getElementById("codelbl").hidden = kind !== "code";
+      document.getElementById("cta").textContent = d.cta;
+    }
+    if (pre.title) f.title.value = pre.title;
+    main.querySelector(".intents").addEventListener("click", function (e) { var b = e.target.closest(".intent"); if (b) { kind = b.dataset.k; paint(); } });
+    document.getElementById("rchips").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-r]"); if (!b) return;
+      var i = picked.indexOf(b.dataset.r);
+      if (i > -1) picked.splice(i, 1); else if (picked.length < 3) picked.push(b.dataset.r); else msg(document.getElementById("cfe"), "You can pick up to 3 robots.");
+      paint();
+    });
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var err = document.getElementById("cfe"); msg(err, "");
+      var body = f.body.value.trim(), lang = f.lang.value, code = f.code.value.replace(/\s+$/, "");
+      if (kind === "code") {
+        if (!code.trim()) { msg(err, "Paste the code you want to share."); return; }
+        body = (body ? body + "\n\n" : "") + "```" + lang + "\n" + code + "\n```";
+      }
+      withLoading(FB.createThread({ title: f.title.value.trim(), body: body, kind: kind, lang: lang || null, robots: picked.slice(), topic: picked[0] ? "robot:" + picked[0] : "general" }), "Posting...")
+        .then(function (id) { composePrefill = null; go("#/thread/" + id); award({ xp: 10, label: "Post published", mission: "post" }); })
+        .catch(function (er) { msg(err, er.message); });
+    });
+    paint();
+  }
+
+  function threadPage(id, fresh) {
+    main.innerHTML = backCrumb("#/forum", "Forum") + '<div id="tbox" class="empty">Loading...</div>';
+    FB.getThread(id).then(function (res) {
+      if (!res) return notFound();
+      var t = res.thread, box = document.getElementById("tbox");
+      var mine = function (aid) { return me && me.id === aid; };
+      var k = KINDS[t.kind] || KINDS.ask, names = robotNames(t);
+      var ids = (t.robots && t.robots.length) ? t.robots : (t.topic && t.topic.indexOf("robot:") === 0 ? [t.topic.slice(6)] : []);
+      var accepted = res.posts.filter(function (p) { return t.accepted_post_id && String(p.id) === String(t.accepted_post_id); })[0] || null;
+      var rest = res.posts.filter(function (p) { return p !== accepted; });
+      var canAccept = mine(t.author_id) && t.kind === "ask";
+      function postHTML(p, isAcc) {
+        return '<div class="post' + (isAcc ? " acc" : "") + '"><span class="meta">' + (isAcc ? '<b class="accl">✓ Accepted answer</b> &middot; ' : "") + "@" + esc(p.author) + " &middot; " + esc(when(p.created_at)) + "</span>" +
+          (mine(p.author_id) ? '<button class="linkbtn del" data-del="' + esc(p.id) + '" type="button">Delete</button>' : "") +
+          (canAccept ? '<button class="linkbtn acc" data-acc="' + (isAcc ? "" : esc(p.id)) + '" type="button">' + (isAcc ? "Unmark answer" : "✓ Mark as answer") + "</button>" : "") +
+          formatBody(p.body) + "</div>";
+      }
+      var side = ids.map(function (rid) {
+        var r = robot(rid); if (!r) return "";
+        return '<div class="scard"><span class="fl">Robot in this thread</span><b>' + esc(fullName(r)) + "</b><span>" + (r.price_usd ? "Price from $" + r.price_usd.toLocaleString("en-US") : "Price not published") + "</span>" +
+          '<a class="btn ghost" href="#/robot/' + esc(r.id) + '">Open spec sheet &rarr;</a>' + "</div>";
+      }).join("");
+      var gl = [];
+      ids.forEach(function (rid) { var r = robot(rid); if (r && r.guides) r.guides.forEach(function (gid) { var g = guide(gid); if (g && gl.indexOf(gid) < 0) gl.push(gid); }); });
+      var related = gl.length ? '<div class="scard"><span class="fl">Related guides</span>' + gl.map(function (gid) { return '<a href="#/guide/' + esc(gid) + '">' + esc(guide(gid).title) + "</a>"; }).join("") + "</div>" : "";
+      box.className = "";
+      box.innerHTML = demoBanner() + '<div class="fwrap tw"><div class="fmainc">' +
+        '<div class="frow"><span class="kchip">' + k.glyph + " " + esc(k.one) + "</span>" + threadStatus(t) + '<span class="fmeta">' + esc(names.join(" vs ")) + (t.lang ? (names.length ? " &middot; " : "") + esc(t.lang) : "") + "</span></div>" +
+        "<h1>" + esc(t.title) + "</h1>" +
+        '<div class="btnrow share"><button type="button" class="btn ghost sm" id="copylink">Copy link</button><a class="btn ghost sm" target="_blank" rel="noopener noreferrer" href="https://www.reddit.com/submit?url=' + encodeURIComponent(location.href) + "&title=" + encodeURIComponent(t.title) + '">Share on Reddit</a></div>' +
+        '<div class="post op"><span class="meta">@' + esc(t.author) + " &middot; " + esc(when(t.created_at)) + "</span>" +
+        (mine(t.author_id) ? '<button class="linkbtn del" id="delt" type="button">Delete thread</button>' : "") + formatBody(t.body) + "</div>" +
+        (accepted ? postHTML(accepted, true) : "") +
+        "<h2>" + rest.length + (accepted ? " more " : " ") + (rest.length === 1 ? "reply" : "replies") + "</h2>" +
+        rest.map(function (p) { return postHTML(p, false); }).join("") +
+        (me ? '<form class="form wide" id="rf"><label>Your reply<textarea name="body" maxlength="5000" required placeholder="Write your answer. Use the code button to add a snippet."></textarea></label><div id="rfe" class="err" hidden role="alert"></div><div class="btnrow"><button class="btn ghost" id="addcode" type="button">{ } Add code</button><button class="btn" type="submit">Post reply</button></div></form>'
+          : '<div class="empty"><a href="#/signin">Sign in</a> or <a href="#/signup">sign up</a> to reply.</div>') +
+        "</div>" + ((side || related) ? '<aside class="fside tside">' + side + related + "</aside>" : "") + "</div>";
+      var cl = document.getElementById("copylink");
+      if (cl) cl.onclick = function () {
+        var done = function () { cl.textContent = "Copied"; toast("Link copied", "ok", "Share it anywhere."); setTimeout(function () { cl.textContent = "Copy link"; }, 1500); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).then(done, function () { cl.textContent = "Press Ctrl+C"; });
+      };
+      var rf = document.getElementById("rf");
+      if (rf) {
+        rf.addEventListener("submit", function (e) {
+          e.preventDefault();
+          withLoading(FB.createPost({ thread_id: t.id, body: rf.body.value.trim() }), "Posting reply...").then(function () { threadPage(id, true); award({ xp: 5, label: "Reply posted", mission: "reply" }); })
+            .catch(function (er) { msg(document.getElementById("rfe"), er.message); });
+        });
+        document.getElementById("addcode").onclick = function () {
+          var ta = rf.body, s = ta.selectionStart || ta.value.length, ins = (ta.value && !/\n$/.test(ta.value.slice(0, s)) ? "\n" : "") + "```\n\n```\n";
+          ta.value = ta.value.slice(0, s) + ins + ta.value.slice(s); ta.focus();
+          ta.selectionStart = ta.selectionEnd = s + ins.length - 5;
+        };
+      }
+      Array.prototype.forEach.call(box.querySelectorAll("[data-acc]"), function (b) {
+        b.onclick = function () {
+          var v = b.dataset.acc === "" ? null : (isNaN(+b.dataset.acc) ? b.dataset.acc : +b.dataset.acc);
+          withLoading(FB.setAccepted(t.id, v), "Saving...").then(function () { threadPage(id); if (v == null) toast("Answer unmarked", "info"); else { toast("Marked as the accepted answer", "ok", "The thread now shows as solved."); award({ xp: 3, label: "Answer marked", key: "acc:" + t.id }); } }).catch(fail);
+        };
+      });
+      var dt = document.getElementById("delt");
+      if (dt) dt.onclick = function () { withLoading(FB.deleteThread(t.id), "Deleting...").then(function () { go("#/forum"); toast("Thread deleted", "info"); }, fail); };
+      box.querySelectorAll("[data-del]").forEach(function (b) {
+        b.onclick = function () { withLoading(FB.deletePost(isNaN(+b.dataset.del) ? b.dataset.del : +b.dataset.del), "Deleting...").then(function () { threadPage(id); toast("Reply deleted", "info"); }, fail); };
+      });
+      if (fresh) {
+        var ps = box.querySelectorAll(".post"), lp = ps[ps.length - 1];
+        if (lp) { lp.classList.add("fresh"); try { lp.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" }); } catch (e2) { /* ignore */ } }
+      }
+    }).catch(function (e) { document.getElementById("tbox").textContent = "Could not load thread: " + friendly(e.message); });
+  }
+
+  function authPage(mode) {
+    var up = mode === "up";
+    var provs = FB.mode === "live" ? ((window.SITE_CONFIG || {}).oauth || []) : [];
+    var oauthHTML = provs.length ? '<div class="oauth">' + provs.map(function (p) { return '<button type="button" class="btn ghost" data-oauth="' + esc(p) + '">Continue with ' + esc(p.charAt(0).toUpperCase() + p.slice(1)) + "</button>"; }).join("") + '</div><p class="meta">or use your email</p>' : "";
+    main.innerHTML = "<h1>" + (up ? "Sign up" : "Sign in") + "</h1>" + demoBanner() + oauthHTML +
+      '<form class="form" id="af" novalidate>' +
+      (up ? '<label>Username<input name="username" autocomplete="username" maxlength="24" required><small>3 to 24 letters, numbers, or underscores. Shown on your posts.</small></label>' : "") +
+      '<label>Email<input name="email" type="email" autocomplete="email" required>' + (up ? "<small>Never shown to others.</small>" : "") + "</label>" +
+      '<label>Password<input name="password" type="password" autocomplete="' + (up ? "new-password" : "current-password") + '" required>' + (up ? "<small>At least 8 characters.</small>" : "") + "</label>" +
+      '<div id="ae" class="err" hidden role="alert"></div><div id="ao" class="ok" hidden></div>' +
+      '<div><button class="btn" type="submit">' + (up ? "Create account" : "Sign in") + "</button></div></form>" +
+      '<p class="lead">' + (up ? 'Already a member? <a href="#/signin">Sign in</a>.' : 'New here? <a href="#/signup">Sign up</a>. &middot; <a href="#/forgot">Forgot password?</a>') + "</p>";
+    var f = document.getElementById("af");
+    Array.prototype.forEach.call(main.querySelectorAll("[data-oauth]"), function (b) {
+      b.onclick = function () {
+        var old = b.textContent; b.disabled = true; b.textContent = "Opening " + b.dataset.oauth + "...";
+        FB.oauth(b.dataset.oauth).catch(function (er) { b.disabled = false; b.textContent = old; msg(document.getElementById("ae"), er.message); });
+      };
+    });
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var err = document.getElementById("ae"), ok = document.getElementById("ao");
+      msg(err, ""); msg(ok, "", "ok");
+      var p = up ? FB.signUp(f.email.value.trim(), f.password.value, f.username.value.trim()) : FB.signIn(f.email.value.trim(), f.password.value);
+      p.then(function (res) {
+        if (up && res.needsConfirm) { msg(ok, "Almost done. Check your email and click the confirmation link, then sign in.", "ok"); return; }
+        me = up ? res.user : res; renderAuth(); go("#/finder");
+        toast(up ? "Account created. Welcome, @" + me.username : "Signed in as @" + me.username, "ok", "Taking you to the robot finder.");
+        syncProgress().then(function () { award({ label: "Account", mission: "account" }); });
+      }).catch(function (er) { msg(err, er.message); });
+    });
+  }
+  function signinPage() { authPage("in"); }
+  function signupPage() { authPage("up"); }
+
+
+  function forgotPage() {
+    main.innerHTML = "<h1>Forgot password</h1>" + demoBanner() +
+      '<p class="lead">Enter your account email. If it has an account, we send a link to choose a new password.</p>' +
+      '<form class="form" id="ff2" novalidate><label>Email<input name="email" type="email" autocomplete="email" required></label>' +
+      '<div id="fe" class="err" hidden role="alert"></div><div id="fo" class="ok" hidden></div>' +
+      '<div><button class="btn" type="submit">Send reset link</button></div></form>' +
+      '<p class="lead"><a href="#/signin">Back to sign in</a></p>';
+    var f = document.getElementById("ff2");
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var err = document.getElementById("fe"), ok = document.getElementById("fo");
+      msg(err, ""); msg(ok, "", "ok");
+      FB.requestReset(f.email.value.trim()).then(function (res) {
+        // Same message whether or not the email has an account, so nobody can probe for members.
+        if (res.demo) { msg(ok, "Demo mode: no email is sent. Continue to choose a new password.", "ok"); ok.innerHTML += ' <a href="#/reset">Continue</a>'; }
+        else msg(ok, "If that email has an account, a reset link is on its way. It can take a few minutes. Check spam too.", "ok");
+      }).catch(function (er) { msg(err, er.message); });
+    });
+  }
+
+  function resetPage() {
+    if (FB.linkError) {
+      main.innerHTML = '<h1>Link expired</h1><div class="err">That reset link has expired or was already used.</div><p class="lead"><a href="#/forgot">Request a new link</a></p>';
+      return;
+    }
+    main.innerHTML = "<h1>Choose a new password</h1>" + demoBanner() +
+      '<form class="form" id="rp" novalidate>' +
+      '<label>New password<input name="p1" type="password" autocomplete="new-password" required><small>At least 8 characters.</small></label>' +
+      '<label>Repeat new password<input name="p2" type="password" autocomplete="new-password" required></label>' +
+      '<div id="re" class="err" hidden role="alert"></div><div><button class="btn" type="submit">Save new password</button></div></form>';
+    var f = document.getElementById("rp");
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var err = document.getElementById("re"); msg(err, "");
+      if (f.p1.value !== f.p2.value) { msg(err, "The two passwords do not match."); return; }
+      FB.updatePassword(f.p1.value).then(function () { return FB.getUser(); }).then(function (u) {
+        me = u; FB.recovery = false; renderAuth(); go("#/finder"); toast("Password updated", "ok", "You are signed in.");
+      }).catch(function (er) { msg(err, er.message); });
+    });
+  }
+
+  // Short discussion block on robot and guide pages
+  function mountDiscussion(topic) {
+    var box = document.getElementById("comments");
+    box.innerHTML = '<div class="empty">Loading discussion...</div>';
+    FB.listThreads(topic).then(function (list) {
+      box.innerHTML = (list.length ? '<div class="threads">' + list.slice(0, 5).map(threadRow).join("") + "</div>" : '<div class="empty">No discussion yet.</div>') +
+        '<p><a class="btn" href="#/forum/' + encodeURIComponent(topic) + '">' + (list.length ? "Open the forum for this topic" : "Start the first thread") + "</a></p>";
+    }).catch(function (e) { box.textContent = "Could not load discussion: " + e.message; });
+  }
+
+  Promise.all([load(), FB.getUser().then(function (u) { me = u; }).catch(function () { me = null; })]).then(function () { renderAuth(); if (FB.recovery || FB.linkError) currentPath = "#/reset"; if (FB.onChange) FB.onChange(function (ev, u) { var was = me; me = u; renderAuth(); if (ev === "SIGNED_IN" && u && !was) { toast("Signed in as @" + u.username, "ok"); syncProgress(); } if (ev === "SIGNED_OUT" && was) signedOutProgress(); if (ev === "PASSWORD_RECOVERY") go("#/reset"); }); route(); renderAuth(); (me ? syncProgress() : Promise.resolve()).then(function () { checkin(); if (me) award({ label: "Account", mission: "account" }); }); }).catch(function (e) {
+    main.innerHTML = '<h1>Could not load data</h1><div class="empty">' + esc(e.message) + "<br>Serve the folder with a web server (see README) instead of opening the file directly.</div>";
+  });
+})();

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HUMANOID//LAB: compare and train humanoid robots</title>
+  <meta name="description" content="Find the right humanoid robot in a minute, then learn how to train it.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HUMANOID//LAB">
+  <meta property="og:title" content="HUMANOID//LAB: compare and train humanoid robots">
+  <meta property="og:description" content="Find the right humanoid robot in a minute, then learn how to train it.">
+  <!-- [confirm: replace with your live site address once it is online] -->
+  <meta property="og:image" content="https://stanislavnapalkov.github.io/humanoid_lab/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/style.css?v=1796623507">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="#/" aria-label="Home"><span class="blink">&gt;</span> HUMANOID<span class="y">//</span>LAB</a>
+    <nav aria-label="Main">
+      <a href="#/finder">Finder</a>
+      <a href="#/robots">Robots</a>
+      <a href="#/guides">Guides</a>
+      <a href="#/forum">Forum</a>
+    </nav>
+    <div id="auth" class="auth"></div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <footer class="foot">
+    <span>Specs come from the makers and linked sources. Unverified values are marked <b class="red">?</b>.</span>
+    <nav class="flinks" aria-label="Footer">
+      <a href="#/about">About</a>
+      <a href="#/contact">Contact</a>
+      <a href="#/privacy">Privacy</a>
+      <a href="#/terms">Terms</a>
+    </nav>
+    <span id="updated"></span>
+  </footer>
+  <script src="js/config.js?v=1796623507"></script>
+  <!-- Supabase client, only used when keys are set in js/config.js?v=1796623507; otherwise the forum runs in demo mode -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" crossorigin="anonymous"></script>
+  <script src="js/forum-backend.js?v=1796623507"></script>
+  <script src="js/pages.js?v=1796623507"></script>
+  <script src="js/app.js?v=1796623507"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "guides": [
+    {
+      "id": "how-robots-learn",
+      "title": "How humanoid robots learn",
+      "level": "Beginner",
+      "summary": "The three main ways people train humanoids, and when each one fits.",
+      "sections": [
+        { "h": "1. Imitation learning", "p": ["A person guides the robot through a task, often by teleoperation, and a model learns to copy the demonstrations. This works well for manipulation such as picking things up or folding cloth. Quality depends on how many clean demonstrations you collect."] },
+        { "h": "2. Reinforcement learning in simulation", "p": ["The robot practices in a physics simulator and gets a score (a reward) for good behavior. This is the usual way to learn walking and balance, because millions of tries are cheap in simulation and dangerous on real hardware."] },
+        { "h": "3. Vision-language-action models", "p": ["Large models take camera images and a text instruction and output robot actions. Most makers keep these closed, but research versions exist for hobbyists with a good GPU."] },
+        { "h": "Which should you start with?", "p": ["If you own a small humanoid, start with simulation and a walking policy. If you care about arms and hands, start with imitation learning. Read the next guide for the simulation path."] }
+      ]
+    },
+    {
+      "id": "walking-policy-sim-first",
+      "title": "Train a walking policy in simulation first",
+      "level": "Intermediate",
+      "summary": "A safe path from a simulator to a real robot, using Python.",
+      "sections": [
+        { "h": "Before you start", "p": ["You need Python, a computer with a decent GPU, and a robot model file for your robot. Unitree publishes simulation and training repositories for its robots. Search GitHub for the maker's name plus \"mujoco\" or \"rl_gym\" and check that the repo supports your exact model."] },
+        { "h": "Step 1: Run the robot in a simulator", "p": ["Load the robot in MuJoCo or NVIDIA Isaac Lab and make it stand using the maker's example. Confirm joint names, limits, and the control rate match the real robot's documentation."] },
+        { "h": "Step 2: Define the reward", "p": ["Reward forward speed that matches a command, staying upright, and smooth motion. Penalize falling, high joint torque, and jerky actions. Start simple and add terms one at a time."] },
+        { "h": "Step 3: Randomize the world", "p": ["Vary friction, mass, motor strength, and push the robot at random during training. This domain randomization helps the policy survive the gap between simulation and reality."] },
+        { "h": "Step 4: Test before touching hardware", "p": ["Run the trained policy in a second simulator or with different settings than it trained on. If it fails there, it will fail on the real robot."] },
+        { "h": "Step 5: Deploy carefully", "p": ["Follow the safety checklist guide. Start with the robot hanging from a gantry, with an emergency stop within reach, and low torque limits."] }
+      ]
+    },
+    {
+      "id": "safety-checklist",
+      "title": "Safety checklist before running code on a real humanoid",
+      "level": "Beginner",
+      "summary": "Short checklist to protect people, the robot, and your wallet.",
+      "sections": [
+        { "h": "Space and people", "p": ["Clear a space larger than the robot's reach. Keep other people and pets outside it. Never test alone."] },
+        { "h": "Stopping", "p": ["Know where the emergency stop is and test it first. Keep the remote controller in your hand, not on a table."] },
+        { "h": "Hold it up", "p": ["For first tests, hang the robot from a gantry or stand so a fall does not break it."] },
+        { "h": "Limit the code", "p": ["Set low torque and speed limits and add a watchdog that stops motors if your program stops sending commands. Change one thing at a time."] },
+        { "h": "Batteries", "p": ["Use the maker's charger, never leave a charging battery unattended, and stop if a pack is hot or swollen."] }
+      ]
+    }
+  ]
+}

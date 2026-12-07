@@ -1,0 +1,44 @@
+// Daily refresh. Run with: node scripts/refresh.mjs
+// For every robot that has a "refresh" block, fetch its page, try to read the price,
+// and stamp last_checked. If the page can't be read, the old values are KEPT and the
+// robot is flagged "needs_review" so a human can look. Nothing is ever guessed.
+import { readFile, writeFile } from "node:fs/promises";
+
+const FILE = new URL("../data/robots.json", import.meta.url);
+const today = new Date().toISOString().slice(0, 10);
+const db = JSON.parse(await readFile(FILE, "utf8"));
+const report = [];
+
+for (const r of db.robots) {
+  if (!r.refresh || !r.refresh.url) continue;
+  try {
+    const res = await fetch(r.refresh.url, {
+      headers: { "user-agent": "humanoid-lab-refresh/1.0 (+spec comparison site)" },
+      signal: AbortSignal.timeout(20000)
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const html = await res.text();
+    r.last_checked = today;
+    if (r.refresh.price_regex) {
+      const m = html.match(new RegExp(r.refresh.price_regex));
+      if (m) {
+        const price = Math.round(parseFloat(m[1]) * (r.refresh.price_multiplier || 1));
+        if (price !== r.price_usd) report.push(`${r.id}: price ${r.price_usd} -> ${price}`);
+        r.price_usd = price;
+        r.status = "ok";
+      } else {
+        r.status = "needs_review";
+        report.push(`${r.id}: price pattern not found (page layout may have changed)`);
+      }
+    } else {
+      r.status = r.status === "needs_review" ? r.status : "ok";
+    }
+  } catch (e) {
+    r.status = "needs_review";
+    report.push(`${r.id}: could not fetch (${e.message})`);
+  }
+}
+
+db.updated = today;
+await writeFile(FILE, JSON.stringify(db, null, 2) + "\n");
+console.log(report.length ? report.join("\n") : "No changes.");
