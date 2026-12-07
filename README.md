@@ -2,7 +2,7 @@
 
 A free website for comparing humanoid robots and learning how to train them. No build step: plain HTML, CSS, and JavaScript.
 
-**Live site:** [add your live link here, for example https://stanislavnapalkov.github.io/humanoid_lab/]
+**Live site:** https://stanislavnapalkov.github.io/humanoid_lab/
 
 **Tools it uses:** HTML, CSS and plain JavaScript; Supabase (accounts, forum, progress); GitHub Pages (hosting) and GitHub Actions (daily data refresh); jsDelivr (loads the Supabase library); GitHub and Google sign-in (optional).
 
