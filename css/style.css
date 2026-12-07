@@ -449,3 +449,16 @@ main > .card h2{margin-top:0}
   .top{grid-template-columns:1fr;grid-template-areas:"brand" "nav" "auth"}
   .top .auth{justify-self:start}
 }
+
+/* spacing for button rows + smooth motion */
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0 32px}
+.ctas .btn{text-align:center}
+@media (max-width:520px){.ctas{flex-direction:column;gap:12px;margin:20px 0 28px}.ctas .btn{width:100%}}
+main.pgin{animation:pgin .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes pgin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+html{scroll-behavior:smooth}
+.btn,nav a,.auth a,.chip,.space,.fchip,.fcard,.thread,.intent,.botw,.prompt,.copybtn,.linkbtn,.m.link,.bm,.pstrip,.selbox select,.sel-btn,.card,.crumb a,.card a.title,.flinks a{transition:background-color .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease,filter .22s ease}
+.btn:hover:not([disabled]),.card:hover,.thread:hover,.fcard:hover,.space:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.sel-arrow,.selbox::after{transition:transform .22s ease}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}main.pgin{animation:none}.btn:hover,.card:hover,.thread:hover,.fcard:hover,.space:hover{transform:none}}

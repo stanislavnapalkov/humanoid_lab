@@ -263,6 +263,7 @@
     var views = { home: home, finder: finder, robots: robots, compare: compare, robot: robotPage, guides: guides, guide: guidePage, progress: progressPage, forum: forum, thread: threadPage, about: textPage("about"), contact: textPage("contact"), privacy: textPage("privacy"), terms: textPage("terms"), signin: signinPage, signup: signupPage, account: accountPage, confirmed: confirmedPage, forgot: forgotPage, reset: resetPage };
     (views[page] || notFound)(parts[1]);
     window.scrollTo(0, 0);
+    main.classList.remove("pgin"); void main.offsetWidth; main.classList.add("pgin");   // soft fade-in on every page change
     main.focus({ preventScroll: true });
     setMeta(page, parts[1]);
   }
@@ -308,7 +309,7 @@
       '<p class="lead">Answer three quick questions, see matching humanoid robots side by side, then learn how to train them. ' +
       DATA.robots.length + ' robots tracked. Specs refresh every day.</p>' +
       '<div id="homeprog" title="Open your progress">' + progStrip() + '</div>' +
-      '<p><a class="btn" href="#/finder">Start the finder</a> &nbsp; <a class="btn ghost" href="#/robots">Browse all robots</a></p>' +
+      '<div class="ctas"><a class="btn" href="#/finder">Start the finder</a><a class="btn ghost" href="#/robots">Browse all robots</a></div>' +
       '<h2>Newest guides</h2><div class="grid">' + DATA.guides.map(guideCard).join("") + "</div>";
     typeText(document.getElementById("typed"), HERO);
     document.getElementById("homeprog").onclick = function (e) { if (!(e.target.closest && e.target.closest("a"))) go("#/progress"); };
