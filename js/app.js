@@ -309,17 +309,9 @@
       DATA.robots.length + ' robots tracked. Specs refresh every day.</p>' +
       '<div id="homeprog" title="Open your progress">' + progStrip() + '</div>' +
       '<p><a class="btn" href="#/finder">Start the finder</a> &nbsp; <a class="btn ghost" href="#/robots">Browse all robots</a></p>' +
-      featuredRobots() +
       '<h2>Newest guides</h2><div class="grid">' + DATA.guides.map(guideCard).join("") + "</div>";
     typeText(document.getElementById("typed"), HERO);
     document.getElementById("homeprog").onclick = function (e) { if (!(e.target.closest && e.target.closest("a"))) go("#/progress"); };
-  }
-
-  function featuredRobots() {
-    var pick = ["unitree-g1", "tesla-optimus-gen3", "figure-03"].map(robot).filter(Boolean);
-    if (!pick.length) return "";
-    return '<h2>Meet the humanoids</h2><div class="grid">' + pick.map(function (r, i) { return robotCard(r, i, "yes", true); }).join("") + "</div>" +
-      '<p class="meta"><a href="#/robots">See all ' + DATA.robots.length + " robots &rarr;</a></p>";
   }
 
   function typeText(el, text) {
