@@ -391,3 +391,9 @@ main > .card h2{margin-top:0}
 .card.rc .maker,.card.rc h3{padding-right:46px}
 .card.rc .pick{margin-top:auto;padding-top:12px;align-self:flex-start}
 .mbadge{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--y);color:var(--y);background:#14180a;font:700 .72rem var(--mono);letter-spacing:.02em}
+
+/* whole robot card opens the spec sheet; the compare checkbox stays separate */
+.card.rc{cursor:pointer}
+.card.rc a.title::after{content:"";position:absolute;inset:0;z-index:0}
+.card.rc .pick{position:relative;z-index:1;cursor:pointer}
+.card.rc a.title:focus-visible::after{outline:2px solid var(--y);outline-offset:2px}
