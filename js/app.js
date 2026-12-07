@@ -397,11 +397,17 @@
     return '<a class="bm" href="#/robot/' + esc(r.id) + '"><span class="fl">Best match for you</span><b>' + esc(r.maker) + " " + esc(r.name) + '</b><span class="fmeta">' + esc(why.join(" · ")) + ". Open the spec sheet &rarr;</span></a>";
   }
 
+  // Round monogram badge for each maker: the same style for all, drawn from the company's initials (not their logos).
+  var BADGE = { "1X Technologies": "1X", "AgiBot": "AB", "Agility Robotics": "AR", "Apptronik": "AP", "Boston Dynamics": "BD", "Figure AI": "FA", "NEURA Robotics": "NR", "Tesla": "TE", "UBTECH Robotics": "UB", "Unitree Robotics": "UR", "Wandercraft": "WC", "Xiaomi": "XM" };
+  function makerBadge(maker) {
+    var t = BADGE[maker] || String(maker).split(/\s+/).map(function (w) { return w.charAt(0); }).join("").slice(0, 2).toUpperCase();
+    return '<span class="mbadge" title="' + esc(maker) + '" aria-hidden="true">' + esc(t) + "</span>";
+  }
   function robotCard(r, i, m) {
     var tags = '<span class="tag ' + (r.availability === "For sale" ? "y" : "") + '">' + esc(r.availability) + "</span>" +
       (m === "unknown" ? '<span class="tag r" title="The maker has not published this yet">some answers unknown</span>' : "") +
       (r.status === "needs_review" ? '<span class="tag w" title="We are double-checking these specs">specs being checked</span>' : "");
-    return '<article class="card" style="--i:' + i + '"><span class="maker">' + esc(r.maker) + "</span>" +
+    return '<article class="card rc" style="--i:' + i + '">' + makerBadge(r.maker) + '<span class="maker">' + esc(r.maker) + "</span>" +
       '<h3><a class="title" href="#/robot/' + esc(r.id) + '">' + esc(r.name) + "</a></h3><p>" + esc(r.summary) + "</p>" +
       '<div class="tags">' + tags + "</div>" +
       '<div class="tags"><span class="tag">' + (money(r.price_usd) || "price ?") + "</span><span class=\"tag\">" + (fmt(r.height_cm, " cm") || "height ?") + "</span></div>" +

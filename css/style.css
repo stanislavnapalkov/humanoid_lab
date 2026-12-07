@@ -385,3 +385,9 @@ main > .card h2{margin-top:0}
 .by{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);border:1px solid var(--line);padding:0 5px;margin-left:2px}
 
 .cf{min-height:0;margin:0 0 12px}
+
+/* robot cards: maker badge top right, compare checkbox pinned bottom left */
+.card.rc{display:flex;flex-direction:column}
+.card.rc .maker,.card.rc h3{padding-right:46px}
+.card.rc .pick{margin-top:auto;padding-top:12px;align-self:flex-start}
+.mbadge{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--y);color:var(--y);background:#14180a;font:700 .72rem var(--mono);letter-spacing:.02em}
