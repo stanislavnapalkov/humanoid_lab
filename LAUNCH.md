@@ -9,3 +9,12 @@ An empty forum keeps nobody. Do these in order.
 5. **Highlight members.** Mention the build of the week and the top helpers in your Discord and on social media.
 6. **Turn on one-click sign-in** (see README), so people do not need another password.
 7. **Measure.** Each week count new posts, replies per post, and the share of questions that get an answer within a day.
+
+## Keeping it safe and running
+
+- **Run `supabase/security-hardening.sql` once** (SQL Editor). It limits spam and tightens who can edit threads.
+- **Turn on CAPTCHA:** Supabase > Authentication > Attack Protection > enable CAPTCHA (Cloudflare Turnstile is free).
+- **Free projects pause after about a week with no activity.** Open the site or the Supabase dashboard at least weekly. If the forum shows errors, check the project page and click Restore.
+- **Weekly copy of your data:** Supabase > Table Editor > pick a table (`threads`, `posts`, `profiles`) > Export as CSV. Keep the files somewhere outside Supabase.
+- **Google sign-in:** in Google Cloud > Credentials, the only allowed redirect address should be your Supabase callback, and the consent screen should be in Production.
+- **The daily data bot pushes to `main`.** Before copying a new version into your folder, run `git pull --rebase` (the `~/sync-site.sh` script does this for you).

@@ -61,6 +61,7 @@
     [/invalid login credentials/i, "That email and password do not match. Check both, or use Forgot password."],
     [/email not confirmed/i, "Please confirm your email first. Open the link we sent you, then sign in."],
     [/already registered|already been registered|already exists/i, "An account with this email already exists. Sign in instead."],
+    [/posting too fast/i, "You are posting too fast. Wait a few minutes and try again."],
     [/rate limit|too many requests|over_.*_rate_limit/i, "Too many attempts in a short time. Wait a few minutes and try again."],
     [/missing oauth secret|provider is not enabled|unsupported provider/i, "This sign-in method is not switched on yet. Use your email and password for now."],
     [/failed to fetch|networkerror|load failed|network request failed/i, "Cannot reach the server. Check your internet connection and try again."],
