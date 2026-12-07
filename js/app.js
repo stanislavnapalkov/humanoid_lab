@@ -26,20 +26,6 @@
   }
 
 
-  // ---- original line-art figure, drawn to scale from the robot's height (a dashed outline when the height is unknown)
-  function figure(cm, x, cls) {
-    var k = Math.max(0.5, Math.min(1.1, (cm || 175) / 190)), unk = cm == null;
-    var body = '<circle cx="30" cy="9" r="7.5"/><rect x="19" y="19" width="22" height="36" rx="5"/><rect x="9" y="21" width="7" height="34" rx="3.5"/><rect x="44" y="21" width="7" height="34" rx="3.5"/><rect x="21" y="57" width="8" height="42" rx="3"/><rect x="31" y="57" width="8" height="42" rx="3"/>';
-    return '<g class="fig ' + (cls || "") + (unk ? " unk" : "") + '" transform="translate(' + (x + 30 * (1 - k)) + "," + 100 * (1 - k) + ") scale(" + k + ')">' + body + "</g>";
-  }
-  function silCard(r) {
-    return '<svg class="sil" viewBox="0 0 60 100" role="img" aria-label="' + esc(r.name) + (r.height_cm == null ? ", height not published" : ", " + r.height_cm + " centimetres tall") + '">' + figure(r.height_cm, 0) + "</svg>";
-  }
-  function silPage(r) {
-    return '<figure class="scale"><svg viewBox="0 0 150 118" role="img" aria-label="Size of ' + esc(r.name) + " next to a 175 centimetre person" + '">' +
-      figure(175, 0, "human") + figure(r.height_cm, 85) +
-      '<text x="30" y="113" text-anchor="middle">You: 175 cm</text><text x="115" y="113" text-anchor="middle">' + (r.height_cm == null ? "Height ?" : esc(r.height_cm + " cm")) + "</text></svg></figure>";
-  }
   function by(name) { return "@" + esc(name) + (name === "Admin" ? ' <span class="by">site author</span>' : ""); }
 
   // ---- data loading
@@ -413,7 +399,7 @@
     var tags = '<span class="tag ' + (r.availability === "For sale" ? "y" : "") + '">' + esc(r.availability) + "</span>" +
       (m === "unknown" ? '<span class="tag r" title="The maker has not published this yet">some answers unknown</span>' : "") +
       (r.status === "needs_review" ? '<span class="tag w" title="We are double-checking these specs">specs being checked</span>' : "");
-    return '<article class="card" style="--i:' + i + '">' + silCard(r) + '<span class="maker">' + esc(r.maker) + "</span>" +
+    return '<article class="card" style="--i:' + i + '"><span class="maker">' + esc(r.maker) + "</span>" +
       '<h3><a class="title" href="#/robot/' + esc(r.id) + '">' + esc(r.name) + "</a></h3><p>" + esc(r.summary) + "</p>" +
       '<div class="tags">' + tags + "</div>" +
       '<div class="tags"><span class="tag">' + (money(r.price_usd) || "price ?") + "</span><span class=\"tag\">" + (fmt(r.height_cm, " cm") || "height ?") + "</span></div>" +
@@ -516,7 +502,7 @@
       '<span class="maker tag">' + esc(r.maker) + "</span><h1>" + esc(r.name) + '</h1><p class="lead">' + esc(r.summary) + "</p>" +
       '<div class="tags"><span class="tag ' + (r.availability === "For sale" ? "y" : "") + '">' + esc(r.availability) + '</span><span class="tag">checked ' + esc(r.last_checked) + "</span>" +
       (r.status === "needs_review" ? '<span class="tag w" title="We are double-checking these specs">specs being checked</span>' : "") + "</div>" +
-      silPage(r) + '<div class="spec">' + specs + "</div>" +
+      '<div class="spec">' + specs + "</div>" +
       (/class="unk"/.test(specs) ? '<p class="legend"><b class="red">?</b> means the maker has not published this yet. We check again every day.' + (r.status === "needs_review" ? " <b>Specs being checked</b> means we are still double-checking the numbers shown." : "") + "</p>" : "") +
       "<p>" + esc(r.availability_note || "") + "</p><p>" + esc(r.price_note || "") + "</p>" +
       (r.software && r.software.notes ? "<p>" + esc(r.software.notes) + "</p>" : "") +
