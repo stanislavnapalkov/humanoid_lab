@@ -1052,10 +1052,20 @@
     });
   }
 
+  var cdTimer = null;
   function confirmedPage() {
+    clearInterval(cdTimer);
     main.innerHTML = '<h1>Email confirmed</h1><div class="ok" role="status">&#10003; Your email address is confirmed. Your account is ready.</div>' +
       '<p class="lead">' + (me ? "You are signed in as <b>@" + esc(me.username) + "</b>. Welcome to HUMANOID//LAB." : "You can sign in now.") + "</p>" +
-      '<p>' + (me ? '<a class="btn" href="#/finder">Start the finder</a> <a class="btn ghost" href="#/forum">Open the forum</a>' : '<a class="btn" href="#/signin">Sign in</a>') + "</p>";
+      '<p>' + (me ? '<a class="btn" href="#/finder">Start the finder</a> <a class="btn ghost" href="#/forum">Open the forum</a>' : '<a class="btn" href="#/signin">Sign in</a>') + "</p>" +
+      '<div class="cdwrap"><div class="cd" id="cd" role="timer" aria-label="Going to the home page"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="bg" cx="22" cy="22" r="19"/><circle class="fg" cx="22" cy="22" r="19"/></svg><b id="cdn">3</b></div>' +
+      '<span class="meta">Taking you to the home page. Click a button above to go somewhere else.</span></div>';
+    var n = 3, num = document.getElementById("cdn");
+    cdTimer = setInterval(function () {
+      if (!document.getElementById("cd")) { clearInterval(cdTimer); return; }   // the person moved to another page
+      n--;
+      if (n <= 0) { clearInterval(cdTimer); go("#/"); } else num.textContent = n;
+    }, 1000);
   }
   function signinPage() { authPage("in"); }
   function signupPage() { authPage("up"); }

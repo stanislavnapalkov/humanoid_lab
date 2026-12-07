@@ -403,3 +403,13 @@ main > .card h2{margin-top:0}
 .m.link:hover{border-color:var(--y)}
 .m.link a::after{content:"";position:absolute;inset:0}
 .m.link a:focus-visible::after{outline:2px solid var(--y);outline-offset:2px}
+
+/* email-confirmed countdown ring */
+.cdwrap{display:flex;align-items:center;gap:14px;margin-top:22px}
+.cd{position:relative;width:72px;height:72px;flex:0 0 auto}
+.cd svg{width:100%;height:100%;transform:rotate(-90deg)}
+.cd circle{fill:none;stroke-width:3}
+.cd .bg{stroke:var(--line)}
+.cd .fg{stroke:var(--y);stroke-linecap:round;stroke-dasharray:119.4;stroke-dashoffset:0;animation:cdring 3s linear forwards}
+.cd b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 1.5rem var(--mono);color:var(--y)}
+@keyframes cdring{to{stroke-dashoffset:119.4}}
