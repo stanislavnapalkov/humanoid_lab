@@ -370,3 +370,24 @@ nav a:first-child{margin-left:0}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 main > .card{margin:0 0 18px;opacity:1;animation:none}
 main > .card h2{margin-top:0}
+
+/* first-visitor fixes: figures, legend, best match, calmer XP toasts, site-author badge */
+.sil{display:block;height:84px;width:auto;margin:0 0 10px}
+.fig{fill:none;stroke:var(--y);stroke-width:2.2}
+.fig *{vector-effect:non-scaling-stroke}
+.fig.human{stroke:var(--dim);opacity:.7}
+.fig.unk{stroke-dasharray:4 4;opacity:.8}
+.scale{margin:14px 0 4px}
+.scale svg{display:block;width:100%;max-width:240px;height:auto}
+.scale text{fill:var(--dim);font:7px var(--mono)}
+.tag.w{border-color:var(--dim);color:var(--dim)}
+.legend{color:var(--dim);font-size:.9rem;margin:-4px 0 14px}
+.bm{display:block;margin:0 0 16px;padding:14px 16px;border:1px solid var(--y);background:#14180a;color:inherit;text-decoration:none}
+.bm b{display:block;font-size:1.15rem;color:var(--y);margin:4px 0}
+.bm .fl{font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--dim)}
+.bm .fmeta{color:var(--dim);font-size:.9rem}
+.bm.hint{border-color:var(--line);background:transparent;color:var(--dim)}
+.bm:not(.hint):hover{background:#1d2108}
+.toast.xp{padding:5px 10px;font-size:.75rem;opacity:.92;border-left-width:2px}
+.toast.xp small{display:inline;margin:0 0 0 6px}
+.by{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);border:1px solid var(--line);padding:0 5px;margin-left:2px}

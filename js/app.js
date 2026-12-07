@@ -25,6 +25,23 @@
     return out.length ? out.join(", ") : "None public";
   }
 
+
+  // ---- original line-art figure, drawn to scale from the robot's height (a dashed outline when the height is unknown)
+  function figure(cm, x, cls) {
+    var k = Math.max(0.5, Math.min(1.1, (cm || 175) / 190)), unk = cm == null;
+    var body = '<circle cx="30" cy="9" r="7.5"/><rect x="19" y="19" width="22" height="36" rx="5"/><rect x="9" y="21" width="7" height="34" rx="3.5"/><rect x="44" y="21" width="7" height="34" rx="3.5"/><rect x="21" y="57" width="8" height="42" rx="3"/><rect x="31" y="57" width="8" height="42" rx="3"/>';
+    return '<g class="fig ' + (cls || "") + (unk ? " unk" : "") + '" transform="translate(' + (x + 30 * (1 - k)) + "," + 100 * (1 - k) + ") scale(" + k + ')">' + body + "</g>";
+  }
+  function silCard(r) {
+    return '<svg class="sil" viewBox="0 0 60 100" role="img" aria-label="' + esc(r.name) + (r.height_cm == null ? ", height not published" : ", " + r.height_cm + " centimetres tall") + '">' + figure(r.height_cm, 0) + "</svg>";
+  }
+  function silPage(r) {
+    return '<figure class="scale"><svg viewBox="0 0 150 118" role="img" aria-label="Size of ' + esc(r.name) + " next to a 175 centimetre person" + '">' +
+      figure(175, 0, "human") + figure(r.height_cm, 85) +
+      '<text x="30" y="113" text-anchor="middle">You: 175 cm</text><text x="115" y="113" text-anchor="middle">' + (r.height_cm == null ? "Height ?" : esc(r.height_cm + " cm")) + "</text></svg></figure>";
+  }
+  function by(name) { return "@" + esc(name) + (name === "Admin" ? ' <span class="by">site author</span>' : ""); }
+
   // ---- data loading
   function load() {
     return Promise.all([
@@ -49,10 +66,10 @@
     var k = kind || "ok", icon = { ok: "&#10003;", err: "!", xp: "+", lvl: "&#9650;", info: "i" }[k] || "&#10003;";
     var t = document.createElement("div");
     t.className = "toast " + k;
-    t.innerHTML = '<span class="ti" aria-hidden="true">' + icon + '</span><span class="tt">' + esc(text) + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</span>";
+    t.innerHTML = k === "xp" ? '<span class="tt">' + esc(text) + (sub ? " <small>" + esc(sub) + "</small>" : "") + "</span>" : '<span class="ti" aria-hidden="true">' + icon + '</span><span class="tt">' + esc(text) + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</span>";
     toastBox.appendChild(t);
-    while (toastBox.children.length > 4) toastBox.removeChild(toastBox.firstChild);
-    setTimeout(function () { t.classList.add("out"); setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 250); }, k === "lvl" ? 4800 : k === "err" ? 5500 : 2800);
+    while (toastBox.children.length > (k === "xp" ? 2 : 4)) toastBox.removeChild(toastBox.firstChild);
+    setTimeout(function () { t.classList.add("out"); setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 250); }, k === "lvl" ? 4800 : k === "err" ? 5500 : k === "xp" ? 1800 : 2800);
   }
   var FRIENDLY = [
     [/invalid login credentials/i, "That email and password do not match. Check both, or use Forgot password."],
@@ -162,7 +179,7 @@
     if (!n) { if (m) refreshProgressUI(); return; }
     var before = levelOf(P.xp);
     P.xp += n; saveP();
-    toast("+" + n + " XP", "xp", m ? "Mission complete: " + m.label : o.label);
+    if (n >= 5) toast("+" + n + " XP", "xp", m ? "Mission: " + m.label : o.label);   // small +2 XP steps only move the header bar, so they never cover the page
     var after = levelOf(P.xp);
     if (after > before) setTimeout(function () { toast("Level " + (after + 1) + ": " + LEVELS[after][1], "lvl", "You levelled up. Keep going."); }, 350);
     chipBump = true;
@@ -326,7 +343,7 @@
       return '<label><input type="radio" name="' + name + '" value="' + val + '"' + (finderAnswers[name] === val ? " checked" : "") + "><span>" + label + "</span></label>";
     }
     main.innerHTML =
-      "<h1>Robot finder</h1><p class=\"lead\">Three questions. Robots with missing data stay in the list and are marked <b class=\"red\">?</b>, so you never lose a match by accident.</p>" +
+      "<h1>Robot finder</h1><p class=\"lead\">Three questions. Robots with missing data stay in the list and are marked <b class=\"red\">?</b> (the maker has not published it yet), so you never lose a match by accident.</p>" +
       '<form class="finder" id="ff">' +
       '<fieldset><legend>1. <span>What is your budget?</span></legend><div class="opts">' +
       opt("budget", "any", "Any") + opt("budget", "20000", "Under $20K") + opt("budget", "50000", "Under $50K") + opt("budget", "100000", "Under $100K") + "</div></fieldset>" +
@@ -368,18 +385,35 @@
       .filter(function (x) { return x.m !== "no"; })
       .sort(function (a, b) { return (a.m === "yes" ? 0 : 1) - (b.m === "yes" ? 0 : 1); });
     var box = document.getElementById("results");
-    box.innerHTML = "<h2>" + scored.length + " match" + (scored.length === 1 ? "" : "es") + "</h2>" +
+    var asked = ["budget", "height", "lang"].filter(function (n) { return finderAnswers[n] !== "any"; });
+    var unknownN = scored.filter(function (x) { return x.m === "unknown"; }).length;
+    box.innerHTML = bestMatch(scored, asked) +
+      "<h2>" + scored.length + " match" + (scored.length === 1 ? "" : "es") + "</h2>" +
+      (unknownN && asked.length ? '<p class="meta">' + unknownN + " robot" + (unknownN === 1 ? " has" : "s have") + " answers the maker has not published, so we cannot be sure they fit. They are listed after the sure matches.</p>" : "") +
       (scored.length ? '<div class="grid">' + scored.map(function (x, i) { return robotCard(x.r, i, x.m); }).join("") + "</div>"
         : '<div class="empty">No robots match. Try a higher budget or a different language.</div>') +
       compareBar();
     wirePicks(box);
   }
 
+
+  function bestMatch(scored, asked) {
+    if (!asked.length) return '<p class="bm hint"><b>Pick an answer above</b> and we will name your best match.</p>';
+    var known = function (r) { return [r.price_usd, r.height_cm, r.software].filter(function (v) { return v != null; }).length; };
+    var sure = scored.filter(function (x) { return x.m === "yes"; }).sort(function (a, b) { return known(b.r) - known(a.r) || (a.r.availability === "For sale" ? 0 : 1) - (b.r.availability === "For sale" ? 0 : 1); });
+    if (!sure.length) return '<p class="bm hint"><b>No sure match yet.</b> Try a higher budget or another language.</p>';
+    var r = sure[0].r, a = finderAnswers, why = [];
+    if (a.budget !== "any") why.push(money(r.price_usd) + ", under $" + (+a.budget / 1000) + "K");
+    if (a.height !== "any") why.push(r.height_cm + " cm");
+    if (a.lang !== "any") why.push(a.lang);
+    return '<a class="bm" href="#/robot/' + esc(r.id) + '"><span class="fl">Best match for you</span><b>' + esc(r.maker) + " " + esc(r.name) + '</b><span class="fmeta">' + esc(why.join(" · ")) + ". Open the spec sheet &rarr;</span></a>";
+  }
+
   function robotCard(r, i, m) {
     var tags = '<span class="tag ' + (r.availability === "For sale" ? "y" : "") + '">' + esc(r.availability) + "</span>" +
-      (m === "unknown" ? '<span class="tag r">some data unverified</span>' : "") +
-      (r.status === "needs_review" ? '<span class="tag r">needs review</span>' : "");
-    return '<article class="card" style="--i:' + i + '"><span class="maker">' + esc(r.maker) + "</span>" +
+      (m === "unknown" ? '<span class="tag r" title="The maker has not published this yet">some answers unknown</span>' : "") +
+      (r.status === "needs_review" ? '<span class="tag w" title="We are double-checking these specs">specs being checked</span>' : "");
+    return '<article class="card" style="--i:' + i + '">' + silCard(r) + '<span class="maker">' + esc(r.maker) + "</span>" +
       '<h3><a class="title" href="#/robot/' + esc(r.id) + '">' + esc(r.name) + "</a></h3><p>" + esc(r.summary) + "</p>" +
       '<div class="tags">' + tags + "</div>" +
       '<div class="tags"><span class="tag">' + (money(r.price_usd) || "price ?") + "</span><span class=\"tag\">" + (fmt(r.height_cm, " cm") || "height ?") + "</span></div>" +
@@ -481,8 +515,9 @@
     main.innerHTML = backCrumb("#/robots", "All robots") +
       '<span class="maker tag">' + esc(r.maker) + "</span><h1>" + esc(r.name) + '</h1><p class="lead">' + esc(r.summary) + "</p>" +
       '<div class="tags"><span class="tag ' + (r.availability === "For sale" ? "y" : "") + '">' + esc(r.availability) + '</span><span class="tag">checked ' + esc(r.last_checked) + "</span>" +
-      (r.status === "needs_review" ? '<span class="tag r">needs review</span>' : "") + "</div>" +
-      '<div class="spec">' + specs + "</div>" +
+      (r.status === "needs_review" ? '<span class="tag w" title="We are double-checking these specs">specs being checked</span>' : "") + "</div>" +
+      silPage(r) + '<div class="spec">' + specs + "</div>" +
+      (/class="unk"/.test(specs) ? '<p class="legend"><b class="red">?</b> means the maker has not published this yet. We check again every day.' + (r.status === "needs_review" ? " <b>Specs being checked</b> means we are still double-checking the numbers shown." : "") + "</p>" : "") +
       "<p>" + esc(r.availability_note || "") + "</p><p>" + esc(r.price_note || "") + "</p>" +
       (r.software && r.software.notes ? "<p>" + esc(r.software.notes) + "</p>" : "") +
       (r.spec_note ? '<p class="notice">' + esc(r.spec_note) + "</p>" : "") +
@@ -664,7 +699,7 @@
   }
   function threadRow(t, i) {
     var k = KINDS[t.kind] || KINDS.ask, names = robotNames(t);
-    var meta = [names.length ? esc(names.join(" vs ")) : esc(topicLabel(t.topic)), t.lang ? esc(t.lang) : "", "@" + esc(t.author) + " &middot; " + esc(when(t.created_at))].filter(Boolean).join(" &middot; ");
+    var meta = [names.length ? esc(names.join(" vs ")) : esc(topicLabel(t.topic)), t.lang ? esc(t.lang) : "", by(t.author) + " &middot; " + esc(when(t.created_at))].filter(Boolean).join(" &middot; ");
     return '<a class="fcard" style="--i:' + i + '" href="#/thread/' + esc(t.id) + '"><div class="fmain"><div class="frow"><span class="kchip">' + k.glyph + " " + esc(k.one) + "</span>" + threadStatus(t) + "</div>" +
       '<div class="ftitle">' + esc(t.title) + '</div><div class="fmeta">' + meta + "</div></div>" +
       '<div class="fcount"><b>' + t.replies + "</b><span>" + (t.replies === 1 ? "reply" : "replies") + "</span></div></a>";
@@ -739,7 +774,7 @@
       "<details" + wide + "><summary>By language</summary><div class=\"chips\">" + langChips + "</div></details>" +
       '<div id="helpers"></div></aside>' +
       '<div class="fmainc"><div class="fhead"><h1>Forum</h1><div class="btnrow">' + links + "</div></div>" + demoBanner() +
-      '<p class="lead">Ask a question, share working code, show your build, or put two robots side by side.</p>' +
+      '<p class="lead">Ask a question, share working code, show your build, or put two robots side by side. The first threads are written by the site author while the community grows. Yours can be the next one.</p>' +
       (ch ? '<div class="challenge"><div><span class="fl">This week</span><b>' + esc(ch.title) + "</b><p>" + esc(ch.text) + '</p></div><button type="button" class="btn" id="chbtn">Post your result</button></div>' : "") +
       '<label class="searchbox"><span class="sr">Search the forum</span><input id="fsearch" type="search" placeholder="Search questions, code, robots...  (press / to focus)"></label>' +
       '<div class="toolrow"><div class="chips" id="fstatus"><button type="button" class="fchip" data-status="all">All</button><button type="button" class="fchip" data-status="open">Needs an answer</button><button type="button" class="fchip" data-status="solved">Solved</button></div>' +
@@ -773,7 +808,7 @@
       // Build of the week: the most discussed build from the last 7 days
       var week = all.filter(function (t) { return t.kind === "build" && Date.now() - Date.parse(t.created_at) < 6048e5 && t.replies > 0; }).sort(function (a, b) { return b.replies - a.replies; })[0];
       var bw = document.getElementById("botw");
-      bw.innerHTML = week && f.kind === "all" && !f.q && !f.robot && !f.lang ? '<a class="botw" href="#/thread/' + esc(week.id) + '"><span class="fl">★ Build of the week</span><b>' + esc(week.title) + '</b><span class="fmeta">@' + esc(week.author) + " &middot; " + week.replies + " replies</span></a>" : "";
+      bw.innerHTML = week && f.kind === "all" && !f.q && !f.robot && !f.lang ? '<a class="botw" href="#/thread/' + esc(week.id) + '"><span class="fl">★ Build of the week</span><b>' + esc(week.title) + '</b><span class="fmeta">' + by(week.author) + " &middot; " + week.replies + " replies</span></a>" : "";
       // Starter prompts while the forum is young
       var pr = document.getElementById("prompts");
       pr.innerHTML = all.length < 12 && (com.prompts || []).length ? '<h2>Not sure what to post? Start here</h2><div class="prompts">' +
@@ -872,7 +907,7 @@
       var rest = res.posts.filter(function (p) { return p !== accepted; });
       var canAccept = mine(t.author_id) && t.kind === "ask";
       function postHTML(p, isAcc) {
-        return '<div class="post' + (isAcc ? " acc" : "") + '"><span class="meta">' + (isAcc ? '<b class="accl">✓ Accepted answer</b> &middot; ' : "") + "@" + esc(p.author) + " &middot; " + esc(when(p.created_at)) + "</span>" +
+        return '<div class="post' + (isAcc ? " acc" : "") + '"><span class="meta">' + (isAcc ? '<b class="accl">✓ Accepted answer</b> &middot; ' : "") + by(p.author) + " &middot; " + esc(when(p.created_at)) + "</span>" +
           (mine(p.author_id) ? '<button class="linkbtn del" data-del="' + esc(p.id) + '" type="button">Delete</button>' : "") +
           (canAccept ? '<button class="linkbtn acc" data-acc="' + (isAcc ? "" : esc(p.id)) + '" type="button">' + (isAcc ? "Unmark answer" : "✓ Mark as answer") + "</button>" : "") +
           formatBody(p.body) + "</div>";
@@ -890,7 +925,7 @@
         '<div class="frow"><span class="kchip">' + k.glyph + " " + esc(k.one) + "</span>" + threadStatus(t) + '<span class="fmeta">' + esc(names.join(" vs ")) + (t.lang ? (names.length ? " &middot; " : "") + esc(t.lang) : "") + "</span></div>" +
         "<h1>" + esc(t.title) + "</h1>" +
         '<div class="btnrow share"><button type="button" class="btn ghost sm" id="copylink">Copy link</button><a class="btn ghost sm" target="_blank" rel="noopener noreferrer" href="https://www.reddit.com/submit?url=' + encodeURIComponent(location.href) + "&title=" + encodeURIComponent(t.title) + '">Share on Reddit</a></div>' +
-        '<div class="post op"><span class="meta">@' + esc(t.author) + " &middot; " + esc(when(t.created_at)) + "</span>" +
+         '<div class="post op"><span class="meta">' + by(t.author) + " &middot; " + esc(when(t.created_at)) + "</span>" +
         (mine(t.author_id) ? '<button class="linkbtn del" id="delt" type="button">Delete thread</button>' : "") + formatBody(t.body) + "</div>" +
         (accepted ? postHTML(accepted, true) : "") +
         "<h2>" + rest.length + (accepted ? " more " : " ") + (rest.length === 1 ? "reply" : "replies") + "</h2>" +
