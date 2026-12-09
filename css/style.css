@@ -462,3 +462,19 @@ html{scroll-behavior:smooth}
 .btn:active{transform:translateY(0) scale(.98)}
 .sel-arrow,.selbox::after{transition:transform .22s ease}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}main.pgin{animation:none}.btn:hover,.card:hover,.thread:hover,.fcard:hover,.space:hover{transform:none}}
+
+/* 3D teardown link on a robot's spec sheet */
+.teardown{display:block;position:relative;border:1px solid var(--line);background:var(--panel);text-decoration:none;color:var(--text);overflow:hidden}
+.teardown img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .4s ease}
+.teardown:hover,.teardown:focus-visible{border-color:var(--y)}
+.teardown:hover img{transform:scale(1.02)}
+.td-cta{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-top:1px solid var(--line);font-family:var(--mono)}
+.td-cta b{color:var(--y);text-transform:uppercase;letter-spacing:.1em;font-size:.9rem}
+.td-cta small{color:var(--dim);font-size:.8rem;line-height:1.5}
+@media (prefers-reduced-motion:reduce){.teardown img{transition:none}}
+
+/* the home page's live teardown: the auto tour in a 16:9 frame, the frame itself not clickable, the card a link */
+.hometour{display:block;border:1px solid var(--line);background:#07080a;text-decoration:none;color:var(--text);margin-bottom:32px}
+.hometour:hover,.hometour:focus-visible{border-color:var(--y)}
+.ht-frame{display:block;position:relative;aspect-ratio:16/9;overflow:hidden}
+.ht-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;display:block}

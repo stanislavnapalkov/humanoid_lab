@@ -310,7 +310,11 @@
       DATA.robots.length + ' robots tracked. Specs refresh every day.</p>' +
       '<div id="homeprog" title="Open your progress">' + progStrip() + '</div>' +
       '<div class="ctas"><a class="btn" href="#/finder">Start the finder</a><a class="btn ghost" href="#/robots">Browse all robots</a></div>' +
-      '<h2>Newest guides</h2><div class="grid">' + DATA.guides.map(guideCard).join("") + "</div>";
+      '<h2>Newest guides</h2><div class="grid">' + DATA.guides.map(guideCard).join("") + "</div>" +
+      // the KAGE VN-1 teardown's auto tour, under the guides, playing and repeating; the whole frame links to the full teardown
+      '<h2>Live 3D teardown</h2><a class="hometour" href="teardown/kage-vn-1.html" aria-label="Open the KAGE VN-1 3D teardown">' +
+      '<span class="ht-frame"><iframe src="teardown/kage-vn-1.html#kiosk" title="KAGE VN-1 3D teardown, auto tour" tabindex="-1" loading="lazy" aria-hidden="true"></iframe></span>' +
+      '<span class="td-cta"><b>KAGE VN-1 &middot; open the full teardown &rarr;</b><small>Auto tour: walking, charging on the stand, gripping a glass, six assemblies opened. Independent humanoid model; spec source: Figure AI.</small></span></a>';
     typeText(document.getElementById("typed"), HERO);
     document.getElementById("homeprog").onclick = function (e) { if (!(e.target.closest && e.target.closest("a"))) go("#/progress"); };
   }
@@ -407,7 +411,7 @@
     return '<span class="mbadge" title="' + esc(maker) + '" aria-hidden="true">' + esc(t) + "</span>";
   }
   function robotCard(r, i, m, noPick) {
-    var tags = '<span class="tag ' + (r.availability === "For sale" ? "y" : "") + '">' + esc(r.availability) + "</span>" +
+    var tags = '<span class="tag ' + (r.availability === "For sale" ? "y" : "") + '">' + esc(r.availability) + "</span>" + (r.teardown ? '<span class="tag y" title="Has a 3D teardown">3D</span>' : "") +
       (m === "unknown" ? '<span class="tag r" title="The maker has not published this yet">some answers unknown</span>' : "") +
       (r.status === "needs_review" ? '<span class="tag w" title="We are double-checking these specs">specs being checked</span>' : "");
     return '<article class="card rc" style="--i:' + i + '">' + makerBadge(r.maker) + '<span class="maker">' + esc(r.maker) + "</span>" +
@@ -527,6 +531,15 @@
     return prev ? '<p class="crumb"><a href="' + esc(prev) + '" title="Back to the page you came from">&larr; Back</a></p>'
       : '<p class="crumb"><a href="#' + fallbackHref.replace(/^#/, "") + '">&larr; ' + esc(fallbackLabel) + "</a></p>";
   }
+  // the 3D teardown: a separate page (WebGL, its own script) linked from the robot's spec sheet
+  function teardownBlock(r) {
+    var td = r.teardown;
+    if (!td || !/^teardown\/[a-z0-9-]+\.html$/.test(td.url)) return "";
+    var img = /^teardown\/[a-z0-9-]+\.(jpg|png)$/.test(td.image || "") ? td.image : "";
+    return '<h2>3D teardown</h2><a class="teardown" href="' + esc(td.url) + '">' +
+      (img ? '<img src="' + esc(img) + '" alt="KAGE VN-1 3D model with its torso opened" loading="lazy" width="1600" height="900">' : "") +
+      '<span class="td-cta"><b>KAGE VN-1 &middot; open the 3D teardown &rarr;</b><small>Walk it, dock it on the charger, grip a glass, open six assemblies. ' + esc(td.note || "") + "</small></span></a>";
+  }
   function robotPage(id) {
     var r = robot(id);
     if (!r) return notFound();
@@ -547,6 +560,7 @@
       "<p>" + esc(r.availability_note || "") + "</p><p>" + esc(r.price_note || "") + "</p>" +
       (r.software && r.software.notes ? "<p>" + esc(r.software.notes) + "</p>" : "") +
       (r.spec_note ? '<p class="notice">' + esc(r.spec_note) + "</p>" : "") +
+      teardownBlock(r) +
       "<h2>Official sources</h2><ul>" + r.sources.map(function (s) { return '<li><a href="' + esc(s) + '" rel="noopener" target="_blank">' + esc(s) + "</a></li>"; }).join("") + "</ul>" +
       ((r.other_sources || []).length ? "<h3>Other sources (not official)</h3><ul>" + r.other_sources.map(function (s) { return '<li><a href="' + esc(s) + '" rel="noopener" target="_blank">' + esc(s) + "</a></li>"; }).join("") + "</ul>" : "") +
       "<h2>Training guides</h2><div class=\"grid\">" + r.guides.map(function (gid) { return guide(gid); }).filter(Boolean).map(guideCard).join("") + "</div>" +

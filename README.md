@@ -10,6 +10,10 @@ A free website for comparing humanoid robots and learning how to train them. No 
 
 **License:** MIT, see `LICENSE`. **Security:** see `SECURITY.md`.
 
+## 3D teardown
+
+`teardown/kage-vn-1.html` is an interactive 3D teardown of KAGE VN-1, an independent humanoid built to Figure 03's published specs (WebGL, three.js bundled into `teardown/kage-vn-1.js`, no network calls). It is reached from the home page. A robot's spec sheet can also link to a teardown: give its entry in `data/robots.json` a `teardown` block (`url`, `image`, `note`) and its card shows a **3D** tag (no robot has one now). It carries the site header (`teardown/header.js` fills Sign in / progress / Sign up from this browser). `teardown/figure-03.html` forwards the old address. The home page embeds it under Newest guides as `teardown/kage-vn-1.html#kiosk` (header hidden): the auto tour plays and repeats for good and input is ignored. It is built from the `teardown` kit (github.com/elvarofficial/teardown) with the `lab-figure03` entry, which applies this site's colours. It is an independent 3D model, not Figure's own design: the numbers (height, weight, speed, battery, charging, sensors) come from Figure's published specs at figure.ai, while the look, limb lengths and power model are our own estimates. The page's 4K STILL button saves a 3840 x 2160 render. The page carries the site header; its styles in `teardown/header.css` are generated from `css/style.css` by `python3 scripts/extract_header_css.py` (needs `pip install tinycss2`), so run that after changing the header's CSS and both pages stay identical.
+
 ## Run it on your computer
 
 **Easiest:** unzip the folder first (do not open files from inside the zip), then double-click `start-mac.command` (Mac) or `start-windows.bat` (Windows). The site opens at http://localhost:8000. Needs Python 3 installed.

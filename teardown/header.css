@@ -1,0 +1,44 @@
+/* generated from css/style.css by extract_header_css.py: the site header, scoped to header.top */
+html{overflow-y:scroll!important;scrollbar-gutter:stable}
+header.top{--bg:#07080a; --panel:#13151a; --panel2:#1b1e25; --line:#2a2e38;
+  --text:#e8ebe0; --dim:#8b909c; --y:#d7ff1f; --red:#ff3b3b;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;}
+header.top{font-family:var(--sans);font-size:16px;line-height:1.6;color:var(--text);-webkit-font-smoothing:auto;font-variant-ligatures:normal;box-sizing:border-box}
+header.top *{box-sizing:border-box}
+header.top a{color:var(--y)}
+header.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:16px clamp(16px,4vw,48px);border-bottom:1px solid var(--line);background:rgba(7,8,10,.9);position:sticky;top:0;z-index:5;backdrop-filter:blur(6px)}
+header.top .brand{font-family:var(--mono);font-weight:700;letter-spacing:.08em;text-decoration:none;color:var(--text)}
+header.top .brand .y,header.top .y{color:var(--y)}
+header.top .blink{color:var(--y);animation:hl-blink 1s steps(2) infinite}
+header.top nav a{font-family:var(--mono);text-transform:uppercase;font-size:.8rem;letter-spacing:.1em;margin-left:20px;text-decoration:none;color:var(--dim);padding:6px 0;border-bottom:2px solid transparent}
+header.top nav a:hover,header.top nav a.on{color:var(--y);border-color:var(--y)}
+@keyframes hl-blink{50%{opacity:0}}
+header.top .auth{display:flex;gap:14px;align-items:center;font-family:var(--mono);font-size:.8rem}
+header.top .auth a{color:var(--dim);text-decoration:none;text-transform:uppercase;letter-spacing:.1em}
+header.top .auth a:hover{color:var(--y)}
+header.top .auth a.cta{color:#000;background:var(--y);padding:6px 12px}
+header.top .auth a.cta:hover{background:#fff}
+header.top .who,header.top .auth a.who{color:var(--y);text-transform:none;letter-spacing:0}
+header.top .auth a.who:hover{text-decoration:underline}
+header.top .chip{display:inline-flex;align-items:center;gap:8px;position:relative;border:1px solid var(--line);padding:4px 10px 8px;color:var(--y)!important;text-decoration:none;font-size:.75rem;letter-spacing:.06em;overflow:hidden}
+header.top .chip:hover{border-color:var(--y)}
+header.top .chip .cx{color:var(--dim)}
+header.top .chip .cs{color:var(--text)}
+header.top .chip .cb{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--line)}
+header.top .chip .cb i{display:block;height:100%;background:var(--y);animation:hl-grow .8s ease-out}
+header.top .chip.bump{animation:hl-bump .6s ease-out}
+@keyframes hl-bump{0%{transform:scale(1)}30%{transform:scale(1.14);border-color:var(--y)}100%{transform:scale(1)}}
+@keyframes hl-grow{from{width:0}}
+@media (max-width:760px){header.top .chip .cx,header.top .chip .cs{display:none}}
+@media (prefers-reduced-motion:reduce){header.top .chip.bump,header.top .chip .cb i{animation:none}}
+@media (min-width:861px){header.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}header.top .auth{justify-self:end;min-height:40px}}
+header.top .auth{min-height:40px}
+header.top nav a:first-child{margin-left:0}
+@media (max-width:860px){header.top{display:grid;grid-template-columns:1fr auto;grid-template-areas:"brand auth" "nav nav";gap:8px 10px;padding:10px 16px}header.top .brand{grid-area:brand;font-size:.8rem;white-space:nowrap}header.top nav{grid-area:nav}header.top .auth{grid-area:auth;justify-self:end;gap:8px;font-size:.7rem;min-height:0}header.top .auth a.cta{padding:5px 8px}}
+@media (max-width:860px){header.top .auth a,header.top .auth .chip,header.top .auth .linkbtn,header.top .auth .who{white-space:nowrap}}
+@media (max-width:400px){header.top .brand{font-size:.72rem}header.top .auth{gap:6px;font-size:.65rem}header.top .auth a{letter-spacing:.04em}header.top .auth a.cta{padding:5px 7px}}
+@media (max-width:340px){header.top{grid-template-columns:1fr;grid-template-areas:"brand" "nav" "auth"}header.top .auth{justify-self:start}}
+header.top nav a,header.top .auth a,header.top .chip{transition:background-color .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease,filter .22s ease}
+/* on the teardown page the header sits over the full-screen console */
+header.top{position:fixed!important;left:0;right:0;top:0;z-index:20}
