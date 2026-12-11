@@ -20,6 +20,7 @@
       "<li><b>Learn:</b> read the starter training guides.</li>" +
       "<li><b>Ask and share:</b> use the forum to ask questions, post code and show your builds.</li></ul>" +
       "<h2>Where the specs come from</h2><p>Specs come from the makers' own websites and linked sources, and a daily check refreshes some prices. If something looks wrong, tell us on the <a href=\"#/contact\">Contact</a> page.</p>" +
+      "<h2>Credits</h2><p>The 3D teardown on the home page (KAGE VN-1) is built with <a href=\"https://github.com/elvarofficial/teardown\" rel=\"noopener\" target=\"_blank\">teardown</a> by elvarofficial and whaleyxbt, used under the MIT License (<a href=\"teardown/LICENSE-teardown.txt\">full licence</a>), and with <a href=\"https://threejs.org\" rel=\"noopener\" target=\"_blank\">three.js</a>, MIT License (<a href=\"teardown/LICENSE-three.txt\">full licence</a>). KAGE VN-1 is our own model and is not affiliated with Figure AI; its specs come from Figure AI's published figures. All of this is also listed in THIRD_PARTY_NOTICES.md in the code.</p>" +
       "<p>The site is free and the code is open: <a href=\"" + REPO + "\" rel=\"noopener\" target=\"_blank\">see it on GitHub</a>.</p>");
   };
 

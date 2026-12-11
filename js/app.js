@@ -314,7 +314,9 @@
       // the KAGE VN-1 teardown's auto tour, under the guides, playing and repeating; the whole frame links to the full teardown
       '<h2>Live 3D teardown</h2><a class="hometour" href="teardown/kage-vn-1.html" aria-label="Open the KAGE VN-1 3D teardown">' +
       '<span class="ht-frame"><iframe src="teardown/kage-vn-1.html#kiosk" title="KAGE VN-1 3D teardown, auto tour" tabindex="-1" loading="lazy" aria-hidden="true"></iframe></span>' +
-      '<span class="td-cta"><b>KAGE VN-1 &middot; open the full teardown &rarr;</b><small>Auto tour: walking, charging on the stand, gripping a glass, six assemblies opened. Independent humanoid model; spec source: Figure AI.</small></span></a>';
+      '<span class="td-cta"><b>KAGE VN-1 &middot; open the full teardown &rarr;</b><small>Auto tour: walking, charging on the stand, gripping a glass, six assemblies opened. Independent humanoid model; spec source: Figure AI. On a phone it opens full screen.</small></span></a>' +
+      // credit for the simulator code (MIT licence: the notice travels with it, see teardown/LICENSE-teardown.txt)
+      '<p class="htcredit">3D teardown built with <a href="https://github.com/elvarofficial/teardown" rel="noopener" target="_blank">teardown</a> by elvarofficial &amp; whaleyxbt, MIT License (<a href="teardown/LICENSE-teardown.txt">licence</a>), and <a href="https://threejs.org" rel="noopener" target="_blank">three.js</a>, MIT License (<a href="teardown/LICENSE-three.txt">licence</a>).</p>';
     typeText(document.getElementById("typed"), HERO);
     document.getElementById("homeprog").onclick = function (e) { if (!(e.target.closest && e.target.closest("a"))) go("#/progress"); };
   }

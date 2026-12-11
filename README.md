@@ -101,3 +101,7 @@ Run `supabase/forum-v2.sql` once in the Supabase SQL Editor. It adds post type, 
 - **Feedback:** toasts confirm every action (saves, posts, copy, compare picks, sign in/out) and errors are explained in plain words. Buttons pulse on press.
 - **Account page:** `#/account` (click your username) lets members download their data as JSON and delete their account. Deleting needs `supabase/delete-account.sql` run once in the Supabase SQL Editor.
 - **Progress:** XP, 6 levels, a daily streak and 8 missions, shown in the header chip and on `#/progress`. Signed out: saved only in this browser (`hl_progress_v1`). Signed in: saved in the `progress` table (`supabase/progress.sql`, already installed) and removed from the browser; progress earned before signing in is merged into the account once, so it follows members between devices.
+
+## Credits
+
+The 3D teardown is built with [teardown](https://github.com/elvarofficial/teardown) by elvarofficial and whaleyxbt (MIT License) and bundles [three.js](https://threejs.org) (MIT License). Full licence texts: `THIRD_PARTY_NOTICES.md`, `teardown/LICENSE-teardown.txt`, `teardown/LICENSE-three.txt`. They are also credited on the About page, under the home page tour and in the simulator's footer.
