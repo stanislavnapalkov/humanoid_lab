@@ -1,6 +1,6 @@
 // The site header on the teardown page: the same links as the home page, and the right-hand side filled the way the
-// site does it. Signed out: Sign in, the progress chip from this browser's saved progress, Sign up. Signed in (a
-// Supabase session in this browser): the progress chip and @username. Hidden in #kiosk, where the home page embeds it.
+// site does it. Signed out: Sign in, the progress chip from this browser's saved progress, Sign up. Signed in: the
+// account's chip, @username and Sign out (which goes to the site's #/signout). Hidden in #kiosk, where the home page embeds it.
 (function () {
   var head = document.querySelector("header.top");
   if (!head) return;
@@ -15,19 +15,28 @@
   for (var k = 0; k < LEVELS.length; k++) if (xp >= LEVELS[k][0]) i = k;
   var nx = LEVELS[i + 1];
   var pct = nx ? Math.round((xp - LEVELS[i][0]) / (nx[0] - LEVELS[i][0]) * 100) : 100;
-  var user = null;
+  // signed in: a Supabase session in this browser, and the copy of the header the site keeps for this page
+  // (js/app.js cacheHeader: username, XP, streak); the chip then shows the account's numbers
+  var session = false;
   try {
-    for (var j = 0; j < localStorage.length; j++) {
-      var key = localStorage.key(j);
-      if (!/^sb-.+-auth-token$/.test(key)) continue;
-      var s = JSON.parse(localStorage.getItem(key));
-      var u = s && (s.user || (s.currentSession && s.currentSession.user));
-      if (u) { var m = u.user_metadata || {}; user = m.username || m.user_name || m.preferred_username || (u.email ? u.email.split("@")[0] : "account"); }
-    }
-  } catch (e) { user = null; }
-  var chip = '<a class="chip" href="../#/progress" aria-label="Level ' + (i + 1) + " " + LEVELS[i][1] + ", " + xp + " XP" + (user ? "" : ", " + streak + " day streak") + '. Open your progress.">' +
-    (user ? "<span>PROGRESS</span>" : "<span>LV " + (i + 1) + '</span><span class="cx">' + xp + " XP</span>" + (streak > 1 ? '<span class="cs">&#128293; ' + streak + "</span>" : "")) +
-    '<i class="cb" aria-hidden="true"><i style="width:' + (user ? 0 : pct) + '%"></i></i></a>';
-  document.getElementById("auth").innerHTML = user ? chip + '<a class="who" href="../#/account">@' + esc(user) + "</a>" : '<a href="../#/signin">Sign in</a>' + chip + '<a class="cta" href="../#/signup">Sign up</a>';
+    for (var j = 0; j < localStorage.length; j++) if (/^sb-.+-auth-token$/.test(localStorage.key(j)) && localStorage.getItem(localStorage.key(j))) session = true;
+  } catch (e) { session = false; }
+  var acct = null;
+  try { acct = session ? JSON.parse(localStorage.getItem("hl_header_v1")) : null; } catch (e) { acct = null; }
+  if (acct && typeof acct.u === "string" && acct.u) {
+    xp = +acct.xp > 0 ? Math.floor(+acct.xp) : 0;
+    streak = +acct.streak > 0 ? Math.floor(+acct.streak) : 0;
+    i = 0;
+    for (var k2 = 0; k2 < LEVELS.length; k2++) if (xp >= LEVELS[k2][0]) i = k2;
+    nx = LEVELS[i + 1];
+    pct = nx ? Math.round((xp - LEVELS[i][0]) / (nx[0] - LEVELS[i][0]) * 100) : 100;
+  } else acct = null;
+  // the same markup as the site's renderAuth(), so the shared styles draw it the same
+  var chip = '<a class="chip" href="../#/progress" aria-label="Level ' + (i + 1) + " " + LEVELS[i][1] + ", " + xp + " XP, " + streak + ' day streak. Open your progress.">' +
+    "<span>LV " + (i + 1) + '</span><span class="cx">' + xp + " XP</span>" + (streak > 1 ? '<span class="cs">&#128293; ' + streak + "</span>" : "") +
+    '<i class="cb" aria-hidden="true"><i style="width:' + pct + '%"></i></i></a>';
+  document.getElementById("auth").innerHTML = acct
+    ? chip + '<a class="who" href="../#/account" title="Your account">@' + esc(acct.u) + '</a><a class="linkbtn" href="../#/signout">Sign out</a>'
+    : '<a href="../#/signin">Sign in</a>' + chip + '<a class="cta" href="../#/signup">Sign up</a>';
   dispatchEvent(new Event("resize"));
 })();

@@ -6,7 +6,7 @@ import os
 site = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..') + '/'
 src = open(site + 'css/style.css').read()
 rules = tinycss2.parse_stylesheet(src, skip_comments=True, skip_whitespace=True)
-KEEP = re.compile(r'(^|[\s>+~,(])(\.top\b|nav\b|\.brand\b|\.auth\b|\.chip\b|\.who\b|\.blink\b|\.y\b)')
+KEEP = re.compile(r'(^|[\s>+~,(])(\.top\b|nav\b|\.brand\b|\.auth\b|\.chip\b|\.who\b|\.blink\b|\.y\b|\.linkbtn\b)')
 KF = {}
 def scope(sel):
     sel = sel.strip()

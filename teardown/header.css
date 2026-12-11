@@ -21,6 +21,8 @@ header.top .auth a.cta{color:#000;background:var(--y);padding:6px 12px}
 header.top .auth a.cta:hover{background:#fff}
 header.top .who,header.top .auth a.who{color:var(--y);text-transform:none;letter-spacing:0}
 header.top .auth a.who:hover{text-decoration:underline}
+header.top .linkbtn{background:none;border:0;color:var(--dim);font:inherit;text-transform:uppercase;letter-spacing:.1em;cursor:pointer;padding:6px 0}
+header.top .linkbtn:hover{color:var(--y)}
 header.top .chip{display:inline-flex;align-items:center;gap:8px;position:relative;border:1px solid var(--line);padding:4px 10px 8px;color:var(--y)!important;text-decoration:none;font-size:.75rem;letter-spacing:.06em;overflow:hidden}
 header.top .chip:hover{border-color:var(--y)}
 header.top .chip .cx{color:var(--dim)}
@@ -39,6 +41,6 @@ header.top nav a:first-child{margin-left:0}
 @media (max-width:860px){header.top .auth a,header.top .auth .chip,header.top .auth .linkbtn,header.top .auth .who{white-space:nowrap}}
 @media (max-width:400px){header.top .brand{font-size:.72rem}header.top .auth{gap:6px;font-size:.65rem}header.top .auth a{letter-spacing:.04em}header.top .auth a.cta{padding:5px 7px}}
 @media (max-width:340px){header.top{grid-template-columns:1fr;grid-template-areas:"brand" "nav" "auth"}header.top .auth{justify-self:start}}
-header.top nav a,header.top .auth a,header.top .chip{transition:background-color .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease,filter .22s ease}
+header.top nav a,header.top .auth a,header.top .chip,header.top .linkbtn{transition:background-color .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease,filter .22s ease}
 /* on the teardown page the header sits over the full-screen console */
 header.top{position:fixed!important;left:0;right:0;top:0;z-index:20}

@@ -260,7 +260,7 @@
     document.querySelectorAll("nav a").forEach(function (a) {
       a.classList.toggle("on", a.getAttribute("href") === "#/" + page);
     });
-    var views = { home: home, finder: finder, robots: robots, compare: compare, robot: robotPage, guides: guides, guide: guidePage, progress: progressPage, forum: forum, thread: threadPage, about: textPage("about"), contact: textPage("contact"), privacy: textPage("privacy"), terms: textPage("terms"), signin: signinPage, signup: signupPage, account: accountPage, confirmed: confirmedPage, forgot: forgotPage, reset: resetPage };
+    var views = { home: home, finder: finder, robots: robots, compare: compare, robot: robotPage, guides: guides, guide: guidePage, progress: progressPage, forum: forum, thread: threadPage, about: textPage("about"), contact: textPage("contact"), privacy: textPage("privacy"), terms: textPage("terms"), signin: signinPage, signout: signoutPage, signup: signupPage, account: accountPage, confirmed: confirmedPage, forgot: forgotPage, reset: resetPage };
     (views[page] || notFound)(parts[1]);
     window.scrollTo(0, 0);
     main.classList.remove("pgin"); void main.offsetWidth; main.classList.add("pgin");   // soft fade-in on every page change
@@ -710,11 +710,30 @@
   }
   function fail(er) { toast(friendly(er && er.message), "err"); }
 
+  // The 3D teardown page (teardown/kage-vn-1.html) is a separate page without the account code; it draws the same
+  // header from this small copy: the username and the chip's numbers, nothing else. Removed on sign-out.
+  var HKEY = "hl_header_v1";
+  function cacheHeader() {
+    try {
+      if (me) localStorage.setItem(HKEY, JSON.stringify({ u: me.username, xp: P.xp, streak: P.streak }));
+      else localStorage.removeItem(HKEY);
+    } catch (e) { /* storage blocked: the teardown page shows the signed-out header */ }
+  }
+  function doSignOut() {
+    return (syncTimer && remoteOK ? FB.saveProgress(P).catch(function () {}) : Promise.resolve()).then(function () { return FB.signOut(); }).then(function () { me = null; signedOutProgress(); renderAuth(); toast("Signed out", "info", "See you soon."); });
+  }
+  // #/signout: the teardown page's Sign out link lands here
+  function signoutPage() {
+    if (!me) { go("#/"); return; }
+    main.innerHTML = '<p>Signing out&hellip;</p>';
+    doSignOut().then(function () { go("#/"); }, function (e) { fail(e); go("#/"); });
+  }
   function renderAuth() {
     var el = document.getElementById("auth");
+    cacheHeader();
     if (me) {
       el.innerHTML = progChip() + '<a class="who" href="#/account" title="Your account">@' + esc(me.username) + '</a><button class="linkbtn" id="signout" type="button">Sign out</button>';
-      document.getElementById("signout").onclick = function () { (syncTimer && remoteOK ? FB.saveProgress(P).catch(function () {}) : Promise.resolve()).then(function () { return FB.signOut(); }).then(function () { me = null; signedOutProgress(); renderAuth(); route(); toast("Signed out", "info", "See you soon."); }, fail); };
+      document.getElementById("signout").onclick = function () { doSignOut().then(function () { route(); }, fail); };
     } else {
       el.innerHTML = '<a href="#/signin">Sign in</a>' + progChip() + '<a class="cta" href="#/signup">Sign up</a>';
     }
