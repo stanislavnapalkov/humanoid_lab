@@ -1,0 +1,582 @@
+{
+  "note": "Humanoids found in trackers whose body type is not confirmed yet. The daily check adds a robot to robots.json once its maker confirms it walks on legs and it can be bought, pre-ordered or is sold to businesses.",
+  "checked": "2026-12-13",
+  "robots": [
+    {
+      "id": "agile-robots-agile-one-sn",
+      "name": "Agile ONE SN",
+      "maker": "Agile Robots",
+      "country": "Germany",
+      "reason": "type unknown",
+      "source": "https://humanoidstore.co/robots/agile-robots-agile-one-sn"
+    },
+    {
+      "id": "aimoga-mobo",
+      "name": "Mobo",
+      "maker": "AiMOGA Robotics (Chery)",
+      "country": "China",
+      "reason": "type unknown",
+      "source": "https://humanoidstore.co/robots/aimoga-mobo"
+    },
+    {
+      "id": "devanthro-robody",
+      "name": "Robody",
+      "maker": "Devanthro",
+      "country": "Germany",
+      "reason": "type unknown",
+      "source": "https://www.devanthro.com/about-us"
+    },
+    {
+      "id": "hexagon-aeon",
+      "name": "AEON",
+      "maker": "Hexagon Robotics",
+      "country": "Switzerland",
+      "reason": "type unknown",
+      "source": "https://hexagon.com/about/news-media/press-releases/2340225/hexagon-launches-aeon-a-humanoid-built-for-industry"
+    },
+    {
+      "id": "sanctuary-phoenix",
+      "name": "Phoenix",
+      "maker": "Sanctuary AI",
+      "country": "Canada",
+      "reason": "type unknown",
+      "source": "https://www.sanctuary.ai/"
+    },
+    {
+      "id": "t-robotics-tr-works",
+      "name": "TR-WORKS",
+      "maker": "T-Robotics",
+      "country": "USA",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/humanoids"
+    },
+    {
+      "id": "aia-orbis-aia",
+      "name": "AIA",
+      "maker": "AIA Orbis",
+      "country": null,
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/humanoids"
+    },
+    {
+      "id": "star-dynamics-xingmai-a",
+      "name": "Xingmai Model A",
+      "maker": "Star Dynamics",
+      "country": "China",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/humanoids"
+    },
+    {
+      "id": "eir-skywalker-2",
+      "name": "SkyWalker 2",
+      "maker": "EIR Technology",
+      "country": "China",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/humanoids"
+    },
+    {
+      "id": "smart-haven-juji",
+      "name": "JUJI Humanoid",
+      "maker": "Smart Haven (Siam Robot)",
+      "country": "Thailand",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/humanoids"
+    },
+    {
+      "id": "unsupervized-copaei",
+      "name": "CoPAEI",
+      "maker": "Unsupervized",
+      "country": null,
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/humanoids"
+    },
+    {
+      "id": "chengdu-honghu-2",
+      "name": "Honghu 2",
+      "maker": "Chengdu Humanoid Robot Innovation Center",
+      "country": "China",
+      "reason": "type unknown",
+      "source": "https://humanoid.guide/humanoid-robots-database/"
+    },
+    {
+      "id": "casbot-02",
+      "name": "CASBOT 02",
+      "maker": "CASBOT",
+      "country": "China",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/humanoids"
+    },
+    {
+      "id": "xspecies-homie",
+      "name": "Homie",
+      "maker": "xSpecies AI",
+      "country": null,
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/humanoids"
+    },
+    {
+      "id": "yobotics-e1",
+      "name": "E1",
+      "maker": "Shandong YOBOTICS",
+      "country": "China",
+      "reason": "type unknown",
+      "source": "https://humanoid.guide/humanoid-robots-database/"
+    },
+    {
+      "id": "yobotics-r2",
+      "name": "R2",
+      "maker": "Shandong YOBOTICS",
+      "country": "China",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/humanoids"
+    },
+    {
+      "id": "general-autonomy-taara",
+      "name": "Taara",
+      "maker": "General Autonomy",
+      "country": null,
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/humanoids"
+    },
+    {
+      "id": "jaka-pi",
+      "name": "JAKA Pi",
+      "maker": "JAKA Robotics",
+      "country": "China",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/robot/jaka-pi-jaka-robotics"
+    },
+    {
+      "id": "ihub-karna",
+      "name": "Karna",
+      "maker": "iHub Robotics",
+      "country": "India",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/humanoids"
+    },
+    {
+      "id": "vinmotion-minimotion",
+      "name": "MiniMotion",
+      "maker": "VinMotion",
+      "country": "Vietnam",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/humanoids"
+    },
+    {
+      "id": "topstar-star",
+      "name": "Star",
+      "maker": "TOPSTAR Group",
+      "country": "China",
+      "reason": "type unknown",
+      "source": "https://humanoid.guide/humanoid-robots-database/"
+    },
+    {
+      "id": "vbot-atom",
+      "name": "ATOM",
+      "maker": "Vbot",
+      "country": "China",
+      "reason": "type unknown",
+      "source": "https://humanoid.guide/humanoid-robots-database/"
+    },
+    {
+      "id": "cyan-orca-1",
+      "name": "Orca I",
+      "maker": "Cyan Robotics",
+      "country": null,
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/humanoids"
+    },
+    {
+      "id": "tlibot-tianzhen-z1",
+      "name": "Tianzhen Z1",
+      "maker": "TLIBOT",
+      "country": "China",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/robot/tianzhen-z1-tlibot"
+    },
+    {
+      "id": "tlibot-tianling-l3",
+      "name": "Tianling L3",
+      "maker": "TLIBOT",
+      "country": "China",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/robot/tianling-l3-tlibot"
+    },
+    {
+      "id": "glroad-laborer",
+      "name": "Laborer series (C1, M1)",
+      "maker": "Glroad",
+      "country": "China",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/robot/laborer-c1-glroad"
+    },
+    {
+      "id": "hecbot-lumen",
+      "name": "Lumen series (S1, H1)",
+      "maker": "Guanggu Dongzhi (HECbot)",
+      "country": "China",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/robot/lumen-h1-hecbot"
+    },
+    {
+      "id": "genisom-ne01",
+      "name": "NE01",
+      "maker": "Genisom AI",
+      "country": "China",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/robot/genisom-ne01-genisom-ai"
+    },
+    {
+      "id": "jcbot-jingchu",
+      "name": "JingChu series (JingChu 1, Elf, Xiaochu)",
+      "maker": "Hubei Jingchu (JCBOT)",
+      "country": "China",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/robot/jingchu-jcbot"
+    },
+    {
+      "id": "tuesday-labs-voxel",
+      "name": "Voxel Series-1",
+      "maker": "Tuesday Labs",
+      "country": "USA",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/robot/voxel-series-1-tuesday-labs"
+    },
+    {
+      "id": "vinrobotics-vr-m3",
+      "name": "VR-M3",
+      "maker": "VinRobotics",
+      "country": "Vietnam",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/robot/vr-m3-vinrobotics"
+    },
+    {
+      "id": "syntheva-synthia",
+      "name": "Synthia",
+      "maker": "Syntheva Robotics",
+      "country": "Norway",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/robot/synthia-snt-01a-syntheva-robotics"
+    },
+    {
+      "id": "sharpa-north",
+      "name": "North",
+      "maker": "Sharpa",
+      "country": "Singapore",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/humanoids"
+    },
+    {
+      "id": "hiro-origin",
+      "name": "Origin",
+      "maker": "HIRO Industries",
+      "country": "USA",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/robot/origin-hiro-industries"
+    },
+    {
+      "id": "pink-robotics-p0",
+      "name": "P0",
+      "maker": "Pink Robotics",
+      "country": "Germany",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/robot/p0-pink-robotics"
+    },
+    {
+      "id": "nineray-raynex-g3",
+      "name": "RayNex G3",
+      "maker": "NineRay Technology",
+      "country": "China",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/robot/raynex-g3-nineray-technology"
+    },
+    {
+      "id": "vesoma-1",
+      "name": "Vesoma 1",
+      "maker": "Vesoma",
+      "country": "Germany",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/robot/vesoma-1-vesoma"
+    },
+    {
+      "id": "revel-genesis",
+      "name": "Genesis",
+      "maker": "REVEL Robotics",
+      "country": "Czech Republic",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/robot/genesis-revel-robotics"
+    },
+    {
+      "id": "uma-northstar",
+      "name": "Northstar",
+      "maker": "UMA",
+      "country": "France",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/robot/northstar-by-uma"
+    },
+    {
+      "id": "light-origins-lightbot-0",
+      "name": "Lightbot-0",
+      "maker": "Light Origins",
+      "country": "Singapore",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/robot/lightbot-0-by-light-origins"
+    },
+    {
+      "id": "vanar-gen-1",
+      "name": "Vanar Gen 1",
+      "maker": "Vanar Robots",
+      "country": "India",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/robot/vanar-gen-1-by-vanar-robots"
+    },
+    {
+      "id": "magiclab-magicbot-x1",
+      "name": "MagicBot X1",
+      "maker": "MagicLab",
+      "country": "China",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/robot/magicbot-x1-by-magiclab"
+    },
+    {
+      "id": "highlanders-hl-ninja",
+      "name": "HL Ninja",
+      "maker": "Highlanders Inc.",
+      "country": "Japan",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/robot/hl-ninja-by-highlanders-inc"
+    },
+    {
+      "id": "keenon-xman-l1",
+      "name": "XMAN-L1",
+      "maker": "KEENON Robotics",
+      "country": "China",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/robot/xman-l1-by-keenon-robotics"
+    },
+    {
+      "id": "vision-one-netrion",
+      "name": "NETRION (M, C)",
+      "maker": "VISION ONE",
+      "country": "USA",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/robot/netrion-m-by-vision-one-details-specifications-rating"
+    },
+    {
+      "id": "laser-robotics-hector-v2",
+      "name": "HECTOR V2",
+      "maker": "Laser Robotics",
+      "country": "USA",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/robot/hector-v2-by-laser-robotics-details-specifications-rating"
+    },
+    {
+      "id": "lumos-nix",
+      "name": "NIX",
+      "maker": "Lumos Robotics",
+      "country": "China",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/humanoids"
+    },
+    {
+      "id": "rotaku-domo",
+      "name": "Domo",
+      "maker": "ROTAKU",
+      "country": "USA",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/robot/domo-by-rotaku-details-specifications-rating"
+    },
+    {
+      "id": "rokae-human-x",
+      "name": "Human.X",
+      "maker": "ROKAE",
+      "country": "China",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/robot/humanx-by-rokae-details-specifications-rating"
+    },
+    {
+      "id": "akinrobotics-akinci-5",
+      "name": "AKINCI-5",
+      "maker": "AKINROBOTICS",
+      "country": "Turkey",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/robot/akinci-5-by-akin-robotics-details-specifications-rating"
+    },
+    {
+      "id": "donut-cinnamon-1",
+      "name": "Cinnamon 1",
+      "maker": "Donut Robotics",
+      "country": "Japan",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/robot/cinnamon-1-by-donut-robotics-details-specifications-rating"
+    },
+    {
+      "id": "ubtech-walker-c",
+      "name": "Walker C",
+      "maker": "UBTECH Robotics",
+      "country": "China",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/humanoids"
+    },
+    {
+      "id": "raydiculous-tp-01",
+      "name": "TP-01",
+      "maker": "Raydiculous",
+      "country": "China",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/robot/tp-01-by-raydiculous"
+    },
+    {
+      "id": "kinetix-kaibot",
+      "name": "KaiBot",
+      "maker": "Kinetix AI",
+      "country": "China",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/robot/kaibot-by-kinetix-ai-details-specifications-rating"
+    },
+    {
+      "id": "robotis-ai-sapiens-k0",
+      "name": "AI Sapiens K0",
+      "maker": "ROBOTIS",
+      "country": "South Korea",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/robot/ai-sapiens-k0-by-robotis-details-specifications-rating"
+    },
+    {
+      "id": "robot-com-r-top",
+      "name": "R Top",
+      "maker": "Robot.com",
+      "country": "USA",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/robot/r-top-by-robotcom-details-specifications-rating"
+    },
+    {
+      "id": "westlake-titan-01",
+      "name": "Titan 01",
+      "maker": "WestLake Robotics",
+      "country": "China",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/humanoids"
+    },
+    {
+      "id": "noetix-dora",
+      "name": "Dora",
+      "maker": "Noetix Robotics",
+      "country": "China",
+      "reason": "type unknown",
+      "source": "https://robozaps.com/humanoid-robots-for-sale"
+    },
+    {
+      "id": "unix-ai-martian",
+      "name": "Martian",
+      "maker": "UniX AI",
+      "country": "China",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/humanoids"
+    },
+    {
+      "id": "realbotix-f-series",
+      "name": "F-Series (Aria, David, Melody)",
+      "maker": "Realbotix",
+      "country": "USA",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/humanoids"
+    },
+    {
+      "id": "aplux-ultra-magnus",
+      "name": "Ultra Magnus",
+      "maker": "APLUX",
+      "country": "China",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/humanoids"
+    },
+    {
+      "id": "phybot-m1",
+      "name": "Phybot M1 / C1",
+      "maker": "Phybot",
+      "country": "China",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/humanoids"
+    },
+    {
+      "id": "addverb-elixis",
+      "name": "Elixis / Elixis-W",
+      "maker": "Addverb Technologies",
+      "country": "India",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/humanoids"
+    },
+    {
+      "id": "intbot-nylo",
+      "name": "Nylo",
+      "maker": "IntBot",
+      "country": "USA",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/humanoids"
+    },
+    {
+      "id": "wirobotics-allex",
+      "name": "ALLEX",
+      "maker": "WIRobotics",
+      "country": "South Korea",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/humanoids"
+    },
+    {
+      "id": "tekntrash-alpha",
+      "name": "ALPHA",
+      "maker": "TeknTrash",
+      "country": "United Kingdom",
+      "reason": "type unknown",
+      "source": "https://robozaps.com/humanoid-robots-for-sale"
+    },
+    {
+      "id": "youibot-lever",
+      "name": "LEVER",
+      "maker": "Youibot Robotics",
+      "country": "China",
+      "reason": "type unknown",
+      "source": "https://humanoid.guide/humanoid-robots-database/"
+    },
+    {
+      "id": "aimbo-anigon",
+      "name": "Anigon",
+      "maker": "Aimbo Robotics",
+      "country": null,
+      "reason": "type unknown",
+      "source": "https://humanoid.guide/humanoid-robots-database/"
+    },
+    {
+      "id": "tau-robotics-humanoid",
+      "name": "Tau Humanoid",
+      "maker": "Tau Robotics",
+      "country": null,
+      "reason": "type unknown",
+      "source": "https://humanoid.guide/humanoid-robots-database/"
+    },
+    {
+      "id": "ati-sherpa-mecha",
+      "name": "Sherpa Mecha",
+      "maker": "Ati Robotics",
+      "country": null,
+      "reason": "type unknown",
+      "source": "https://humanoid.guide/humanoid-robots-database/"
+    },
+    {
+      "id": "almond-axol",
+      "name": "Axol",
+      "maker": "Almond AI",
+      "country": null,
+      "reason": "type unknown",
+      "source": "https://humanoid.guide/humanoid-robots-database/"
+    },
+    {
+      "id": "dobot-lumo",
+      "name": "LUMO",
+      "maker": "DOBOT",
+      "country": "China",
+      "reason": "type unknown",
+      "source": "https://www.originofbots.com/humanoids"
+    }
+  ]
+}

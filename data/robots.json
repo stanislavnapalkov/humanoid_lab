@@ -216,41 +216,6 @@
       "added": "2026-12-13"
     },
     {
-      "id": "limx-tron-2",
-      "name": "TRON 2",
-      "maker": "LimX Dynamics",
-      "country": "China",
-      "form": "Multi-form",
-      "availability": "For sale",
-      "availability_note": "Orders opened in December 2025; dealers sell the EDU kits on demand.",
-      "price_usd": 7000,
-      "price_max_usd": 25000,
-      "price_note": "From $7,000; up to about $25,000 depending on configuration.",
-      "height_cm": null,
-      "weight_kg": null,
-      "battery_hours": 4,
-      "payload_kg": 30,
-      "dof": 26,
-      "software": null,
-      "summary": "A modular robot that switches between two arms, wheeled legs and walking feet, for AI research.",
-      "spec_note": "Height and weight depend on the setup. 26 DoF counts two 7-DoF arms, two 5-DoF legs and a 2-DoF head. 30 kg is the legged payload on flat ground (20 kg on stairs); each arm lifts up to 5 kg (3 kg rated). Up to 4 hours per battery. Ships with secondary-development docs and a VLA kit.",
-      "sources": [
-        "https://limxdynamics.com/en/products/tron2",
-        "https://limxdynamics.com/en/products/tron2/spec"
-      ],
-      "other_sources": [
-        "https://www.robotshop.com/products/limx-dynamics-tron-2-edu-3-in-1-embodied-robot-us"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "ok",
-      "added": "2026-12-13"
-    },
-    {
       "id": "ff-master-mini",
       "name": "Master Mini",
       "maker": "Faraday Future",
@@ -914,41 +879,6 @@
       "status": "ok"
     },
     {
-      "id": "pndbotics-adam-u",
-      "name": "Adam-U",
-      "maker": "PNDbotics",
-      "country": "China",
-      "form": "Upper body",
-      "availability": "For sale",
-      "availability_note": "Sold through dealers as a data-collection and teleoperation platform.",
-      "price_usd": 45000,
-      "price_note": "Dealers list Adam-U from about $45,000. The walking Adam versions cost about $100,000 to $120,000.",
-      "height_cm": 177,
-      "weight_kg": 48,
-      "battery_hours": null,
-      "payload_kg": null,
-      "dof": 31,
-      "software": null,
-      "summary": "A two-armed upper-body humanoid on an adjustable wheeled column, built for teleoperation and training data.",
-      "spec_note": "Height adjusts from 135 to 177 cm; about 26 kg upper body, about 48 kg with the mobile base. Battery and payload are not published.",
-      "sources": [
-        "https://pndbotics.com/"
-      ],
-      "other_sources": [
-        "https://www.americansatellite.us/PNDbotics-Adam-U-Upper-Body-Humanoid-Robot.htm",
-        "https://humanoidstore.co/robots/pndbotics-adam-u",
-        "https://humanoidstore.co/data"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "ok",
-      "added": "2026-12-13"
-    },
-    {
       "id": "agibot-a3-ultra",
       "name": "A3 Ultra",
       "maker": "AgiBot",
@@ -1165,38 +1095,6 @@
       ],
       "other_sources": [
         "https://www.humanoidsdaily.com/news/galbot-et1-price-three-versions"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "ok",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "realbotix-echo-tabletop",
-      "name": "Echo Tabletop",
-      "maker": "Realbotix",
-      "country": "USA",
-      "form": "Upper body",
-      "availability": "Pre-order",
-      "availability_note": "Reservations since Oct 26, 2026; first run of 225 units, US deliveries planned for the second half of 2027.",
-      "price_usd": 11950,
-      "price_note": "$11,950 plus a required AI plan from $19.99 a month. $199 deposit; half the price is invoiced before your unit is built. The full-body Echo is $59,950.",
-      "height_cm": 81,
-      "weight_kg": 11.3,
-      "battery_hours": null,
-      "payload_kg": null,
-      "dof": 17,
-      "software": null,
-      "summary": "A lifelike talking bust with silicone skin and an expressive face, for companionship and education.",
-      "spec_note": "An armless tabletop bust, about 32 in tall and 25 lb. Works with ChatGPT, Claude or Gemini. Battery and payload do not apply.",
-      "sources": [],
-      "other_sources": [
-        "https://theaiinsider.tech/2026/10/26/realbotix-launches-echo-line-of-humanoid-robots/",
-        "https://the-gadgeteer.com/2026/11/03/realbotix-echo-humanoid-robot-price/"
       ],
       "refresh": null,
       "guides": [
@@ -1777,72 +1675,6 @@
       "form": "Bipedal"
     },
     {
-      "id": "agile-robots-agile-one-sn",
-      "name": "Agile ONE SN",
-      "maker": "Agile Robots",
-      "country": "Germany",
-      "availability": "Enterprise",
-      "availability_note": "Launched October 21, 2026 with NVIDIA as a research platform for labs.",
-      "price_usd": null,
-      "price_note": "No public price.",
-      "height_cm": 140,
-      "weight_kg": 43,
-      "dof": 71,
-      "battery_hours": null,
-      "payload_kg": 3,
-      "software": null,
-      "summary": "A compact Agile Robots humanoid for research labs, shipped with NVIDIA Jetson Thor and Isaac GR00T software.",
-      "spec_note": "Built on the smaller Agile ONE S body. Height, weight, DoF and payload are from HumanoidStore open data.",
-      "sources": [],
-      "other_sources": [
-        "https://humanoidstore.co/robots/agile-robots-agile-one-sn",
-        "https://humanoidstore.co/data",
-        "https://www.automate.org/robotics/news/agile-robots-launches-agile-one-sn-a-humanoid-reference-platform-built-on-nvidia-isaac-gr00t",
-        "https://techrepublic.com/article/news-nvidia-agile-one-sn-humanoid-robot"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "aimoga-mobo",
-      "name": "Mobo",
-      "maker": "AiMOGA Robotics (Chery)",
-      "country": "China",
-      "availability": "Pre-order",
-      "availability_note": "Global pre-orders opened at Chery's user summit in Wuhu in October 2026.",
-      "price_usd": null,
-      "price_note": "No public price.",
-      "height_cm": 90,
-      "weight_kg": 18,
-      "dof": 22,
-      "battery_hours": 1.5,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A 90 cm companion robot from Chery's robot brand AiMOGA, on a waitlist.",
-      "spec_note": "Specs from HumanoidStore open data (CC BY 4.0), not yet confirmed by the maker. Battery is listed runtime converted to hours.",
-      "sources": [],
-      "other_sources": [
-        "https://humanoidstore.co/robots/aimoga-mobo",
-        "https://humanoidstore.co/data",
-        "https://www.bernama.com/tv/news.php?id=2622437",
-        "https://kr-asia.com/chery-moves-beyond-cars-as-aimoga-opens-global-preorders-for-home-humanoid-robot"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
       "id": "aldebaran-nao-6",
       "name": "NAO 6",
       "maker": "Aldebaran",
@@ -1985,72 +1817,6 @@
       "guides": [
         "how-robots-learn",
         "walking-policy-sim-first",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "ok",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "devanthro-robody",
-      "name": "Robody",
-      "maker": "Devanthro",
-      "country": "Germany",
-      "availability": "Not for sale",
-      "availability_note": "In care-home and home pilots; Devanthro is preparing a wider commercial launch.",
-      "price_usd": null,
-      "price_note": "No public price; third-party estimates are $25,000 to $50,000 or a care subscription.",
-      "height_cm": 165,
-      "weight_kg": 60,
-      "dof": 15,
-      "battery_hours": 6,
-      "payload_kg": 1.5,
-      "software": null,
-      "summary": "A remote-controlled care robot that helps older people live at home longer.",
-      "spec_note": "Remote-operated through VR with AI help. Specs are from HumanoidStore open data.",
-      "sources": [
-        "https://www.devanthro.com/about-us"
-      ],
-      "other_sources": [
-        "https://humanoidstore.co/robots/devanthro-robody",
-        "https://humanoidstore.co/data"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "droidup-moya",
-      "name": "Moya",
-      "maker": "DroidUp",
-      "country": "China",
-      "availability": "Not for sale",
-      "availability_note": "Unveiled in Shanghai in January 2026; DroidUp plans to start sales in late 2026.",
-      "price_usd": null,
-      "price_note": "Planned price about ¥1.2 million (about $173,000), per DroidUp.",
-      "height_cm": 165,
-      "weight_kg": 32,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A very lifelike Chinese humanoid with warm, soft skin, built as a social companion for care, education and public spaces.",
-      "spec_note": "DroidUp: 1.65 m and about 32 kg, skin kept at 32 to 36 °C, walking gait 92% close to a human's (company claim).",
-      "sources": [],
-      "other_sources": [
-        "https://humanoidstore.co/robots/droidup-moya",
-        "https://humanoidstore.co/data",
-        "https://www.techradar.com/computing/the-worlds-first-biomimetic-ai-robot-just-strolled-in-from-the-uncanny-valley-and-yes-its-super-creepy",
-        "https://www.eweek.com/fr/news/china-biomimetic-ai-robot-launch/"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
         "safety-checklist"
       ],
       "last_checked": "2026-12-13",
@@ -2310,41 +2076,6 @@
       "guides": [
         "how-robots-learn",
         "walking-policy-sim-first",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "ok",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "hexagon-aeon",
-      "name": "AEON",
-      "maker": "Hexagon Robotics",
-      "country": "Switzerland",
-      "availability": "Enterprise",
-      "availability_note": "Launched June 2025; in pilots with industrial customers such as Schaeffler and Pilatus.",
-      "price_usd": null,
-      "price_note": "No public price.",
-      "height_cm": 163,
-      "weight_kg": 60,
-      "dof": 34,
-      "battery_hours": 4,
-      "payload_kg": 15,
-      "software": null,
-      "summary": "An industrial humanoid from measurement company Hexagon, for inspection and factory work.",
-      "spec_note": "Hexagon: 5 ft 4 in (about 163 cm), 132 lb (60 kg), up to 5.3 mph, hot-swappable batteries, NVIDIA Jetson Orin. Payload and DoF are from HumanoidStore open data.",
-      "sources": [
-        "https://hexagon.com/about/news-media/press-releases/2340225/hexagon-launches-aeon-a-humanoid-built-for-industry",
-        "https://robotics.hexagon.com/"
-      ],
-      "other_sources": [
-        "https://humanoidstore.co/robots/hexagon-aeon",
-        "https://humanoidstore.co/data",
-        "https://www.equipmentworld.com/technology/article/15749495/hexagons-aeon-humanoid-robot-set-to-tackle-labor-shortages"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
         "safety-checklist"
       ],
       "last_checked": "2026-12-13",
@@ -3144,40 +2875,6 @@
       "added": "2026-12-13"
     },
     {
-      "id": "sanctuary-phoenix",
-      "name": "Phoenix",
-      "maker": "Sanctuary AI",
-      "country": "Canada",
-      "availability": "Discontinued",
-      "availability_note": "In mid-2026 Sanctuary AI retired the Phoenix name and now sells its AI for industrial robot arms and hands; Phoenix is no longer offered.",
-      "price_usd": null,
-      "price_note": "No public price.",
-      "height_cm": 170,
-      "weight_kg": 70,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": 25,
-      "software": null,
-      "summary": "Sanctuary AI's general-purpose humanoid, no longer offered.",
-      "spec_note": "Phoenix (2023): 5 ft 7 in (170 cm), 155 lb (70 kg), lifted up to 55 lb (25 kg).",
-      "sources": [
-        "https://www.sanctuary.ai/"
-      ],
-      "other_sources": [
-        "https://humanoidstore.co/robots/sanctuary-phoenix",
-        "https://humanoidstore.co/data",
-        "https://techcrunch.com/2023/05/16/sanctuary-ais-new-humanoid-robot-stands-57-and-lifts-55-lbs"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "ok",
-      "added": "2026-12-13"
-    },
-    {
       "id": "kepler-forerunner-k2",
       "name": "Forerunner K2",
       "maker": "Shanghai Kepler Robotics",
@@ -3412,347 +3109,6 @@
       "price_max_usd": 2899
     },
     {
-      "id": "t-robotics-tr-works",
-      "name": "TR-WORKS",
-      "maker": "T-Robotics",
-      "country": "USA",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "No public price.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by T-Robotics from USA.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/humanoids"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "aia-orbis-aia",
-      "name": "AIA",
-      "maker": "AIA Orbis",
-      "country": null,
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "No public price.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by AIA Orbis.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/humanoids"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "star-dynamics-xingmai-a",
-      "name": "Xingmai Model A",
-      "maker": "Star Dynamics",
-      "country": "China",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "No public price.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Star Dynamics from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/humanoids"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "eir-skywalker-2",
-      "name": "SkyWalker 2",
-      "maker": "EIR Technology",
-      "country": "China",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 70,000 – 120,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by EIR Technology from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/humanoids"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "smart-haven-juji",
-      "name": "JUJI Humanoid",
-      "maker": "Smart Haven (Siam Robot)",
-      "country": "Thailand",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "No public price.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Smart Haven (Siam Robot) from Thailand.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/humanoids"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "unsupervized-copaei",
-      "name": "CoPAEI",
-      "maker": "Unsupervized",
-      "country": null,
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "No public price.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Unsupervized.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/humanoids"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "chengdu-honghu-2",
-      "name": "Honghu 2",
-      "maker": "Chengdu Humanoid Robot Innovation Center",
-      "country": "China",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "No public price.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Chengdu Humanoid Robot Innovation Center from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://humanoid.guide/humanoid-robots-database/"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "casbot-02",
-      "name": "CASBOT 02",
-      "maker": "CASBOT",
-      "country": "China",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "No public price.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by CASBOT from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/humanoids"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "xspecies-homie",
-      "name": "Homie",
-      "maker": "xSpecies AI",
-      "country": null,
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "No public price.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by xSpecies AI.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/humanoids"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "yobotics-e1",
-      "name": "E1",
-      "maker": "Shandong YOBOTICS",
-      "country": "China",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "No public price.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Shandong YOBOTICS from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://humanoid.guide/humanoid-robots-database/"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "yobotics-r2",
-      "name": "R2",
-      "maker": "Shandong YOBOTICS",
-      "country": "China",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "No public price.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Shandong YOBOTICS from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/humanoids"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
       "id": "ubtech-walker-s3",
       "name": "Walker S3",
       "maker": "UBTECH Robotics",
@@ -3773,99 +3129,6 @@
       "sources": [],
       "other_sources": [
         "https://humanoid.guide/humanoid-robots-database/"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "general-autonomy-taara",
-      "name": "Taara",
-      "maker": "General Autonomy",
-      "country": null,
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "No public price.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by General Autonomy.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/humanoids"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "jaka-pi",
-      "name": "JAKA Pi",
-      "maker": "JAKA Robotics",
-      "country": "China",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 15,000 – 35,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by JAKA Robotics from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/jaka-pi-jaka-robotics"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "ihub-karna",
-      "name": "Karna",
-      "maker": "iHub Robotics",
-      "country": "India",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "No public price.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by iHub Robotics from India.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/humanoids"
       ],
       "refresh": null,
       "guides": [
@@ -3908,254 +3171,6 @@
       "added": "2026-12-13"
     },
     {
-      "id": "vinmotion-minimotion",
-      "name": "MiniMotion",
-      "maker": "VinMotion",
-      "country": "Vietnam",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "No public price.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by VinMotion from Vietnam.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/humanoids"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "topstar-star",
-      "name": "Star",
-      "maker": "TOPSTAR Group",
-      "country": "China",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "No public price.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by TOPSTAR Group from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://humanoid.guide/humanoid-robots-database/"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "vbot-atom",
-      "name": "ATOM",
-      "maker": "Vbot",
-      "country": "China",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "No public price.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Vbot from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://humanoid.guide/humanoid-robots-database/"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "cyan-orca-1",
-      "name": "Orca I",
-      "maker": "Cyan Robotics",
-      "country": null,
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "No public price.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Cyan Robotics.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/humanoids"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "tlibot-tianzhen-z1",
-      "name": "Tianzhen Z1",
-      "maker": "TLIBOT",
-      "country": "China",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 35,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by TLIBOT from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/tianzhen-z1-tlibot"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "tlibot-tianling-l3",
-      "name": "Tianling L3",
-      "maker": "TLIBOT",
-      "country": "China",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 25,000 – 35,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by TLIBOT from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/tianling-l3-tlibot"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "glroad-laborer",
-      "name": "Laborer series (C1, M1)",
-      "maker": "Glroad",
-      "country": "China",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 70,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Glroad from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/laborer-c1-glroad"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "hecbot-lumen",
-      "name": "Lumen series (S1, H1)",
-      "maker": "Guanggu Dongzhi (HECbot)",
-      "country": "China",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 20,000 – 40,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Guanggu Dongzhi (HECbot) from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/lumen-h1-hecbot"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
       "id": "yuequan-x-bot",
       "name": "X-Bot",
       "maker": "Yue Quan Bionics",
@@ -4176,68 +3191,6 @@
       "sources": [],
       "other_sources": [
         "https://www.originofbots.com/robot/x-bot-yue-quan-bionics"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "genisom-ne01",
-      "name": "NE01",
-      "maker": "Genisom AI",
-      "country": "China",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 20,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Genisom AI from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/genisom-ne01-genisom-ai"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "jcbot-jingchu",
-      "name": "JingChu series (JingChu 1, Elf, Xiaochu)",
-      "maker": "Hubei Jingchu (JCBOT)",
-      "country": "China",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 8,000 – 35,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Hubei Jingchu (JCBOT) from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/jingchu-jcbot"
       ],
       "refresh": null,
       "guides": [
@@ -4311,37 +3264,6 @@
       "added": "2026-12-13"
     },
     {
-      "id": "tuesday-labs-voxel",
-      "name": "Voxel Series-1",
-      "maker": "Tuesday Labs",
-      "country": "USA",
-      "form": null,
-      "availability": "Pre-order",
-      "availability_note": "Open for orders or reservations, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 20,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Tuesday Labs from USA.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/voxel-series-1-tuesday-labs"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
       "id": "vinrobotics-vr-h3",
       "name": "VR-H3",
       "maker": "VinRobotics",
@@ -4362,37 +3284,6 @@
       "sources": [],
       "other_sources": [
         "https://www.originofbots.com/humanoids"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "vinrobotics-vr-m3",
-      "name": "VR-M3",
-      "maker": "VinRobotics",
-      "country": "Vietnam",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 75,000 – 100,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by VinRobotics from Vietnam.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/vr-m3-vinrobotics"
       ],
       "refresh": null,
       "guides": [
@@ -4466,68 +3357,6 @@
       "added": "2026-12-13"
     },
     {
-      "id": "syntheva-synthia",
-      "name": "Synthia",
-      "maker": "Syntheva Robotics",
-      "country": "Norway",
-      "form": null,
-      "availability": "Pre-order",
-      "availability_note": "Open for orders or reservations, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 6,490 – 8,990. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Syntheva Robotics from Norway.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/synthia-snt-01a-syntheva-robotics"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "sharpa-north",
-      "name": "North",
-      "maker": "Sharpa",
-      "country": "Singapore",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 150,000 – 300,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Sharpa from Singapore.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/humanoids"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
       "id": "leju-roban2",
       "name": "ROBAN2",
       "maker": "Leju Robotics",
@@ -4548,223 +3377,6 @@
       "sources": [],
       "other_sources": [
         "https://www.originofbots.com/robot/roban2-leju-robotics"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "hiro-origin",
-      "name": "Origin",
-      "maker": "HIRO Industries",
-      "country": "USA",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 25,000 – 60,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by HIRO Industries from USA.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/origin-hiro-industries"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "pink-robotics-p0",
-      "name": "P0",
-      "maker": "Pink Robotics",
-      "country": "Germany",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 60,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Pink Robotics from Germany.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/p0-pink-robotics"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "nineray-raynex-g3",
-      "name": "RayNex G3",
-      "maker": "NineRay Technology",
-      "country": "China",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 200,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by NineRay Technology from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/raynex-g3-nineray-technology"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "vesoma-1",
-      "name": "Vesoma 1",
-      "maker": "Vesoma",
-      "country": "Germany",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 80,000 – 150,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Vesoma from Germany.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/vesoma-1-vesoma"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "revel-genesis",
-      "name": "Genesis",
-      "maker": "REVEL Robotics",
-      "country": "Czech Republic",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 60,000 – 120,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by REVEL Robotics from Czech Republic.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/genesis-revel-robotics"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "primebot-t1",
-      "name": "Prime T1",
-      "maker": "PrimeBOT",
-      "country": "China",
-      "form": "Multi-form",
-      "availability": "For sale",
-      "availability_note": "Listed for sale by humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: CNY 19,999 – 29,999. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A transformable humanoid by PrimeBOT from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/t1-primebot"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "robotera-m7",
-      "name": "M7",
-      "maker": "RobotEra",
-      "country": "China",
-      "form": "Upper body",
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 70,000 – 100,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "An upper-body humanoid by RobotEra from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/m7-robot-era"
       ],
       "refresh": null,
       "guides": [
@@ -4807,37 +3419,6 @@
       "added": "2026-12-13"
     },
     {
-      "id": "uma-northstar",
-      "name": "Northstar",
-      "maker": "UMA",
-      "country": "France",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 2,000 – 4,000 per month. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by UMA from France.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/northstar-by-uma"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
       "id": "bxi-elf-3",
       "name": "Elf 3",
       "maker": "BXI Robotics",
@@ -4858,68 +3439,6 @@
       "sources": [],
       "other_sources": [
         "https://www.originofbots.com/robot/elf-3-by-bxi-robotics"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "light-origins-lightbot-0",
-      "name": "Lightbot-0",
-      "maker": "Light Origins",
-      "country": "Singapore",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 5,000 – 20,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Light Origins from Singapore.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/lightbot-0-by-light-origins"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "vanar-gen-1",
-      "name": "Vanar Gen 1",
-      "maker": "Vanar Robots",
-      "country": "India",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 30,000 – 60,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Vanar Robots from India.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/vanar-gen-1-by-vanar-robots"
       ],
       "refresh": null,
       "guides": [
@@ -4962,161 +3481,6 @@
       "added": "2026-12-13"
     },
     {
-      "id": "magiclab-magicbot-x1",
-      "name": "MagicBot X1",
-      "maker": "MagicLab",
-      "country": "China",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 60,000 – 120,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by MagicLab from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/magicbot-x1-by-magiclab"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "highlanders-hl-ninja",
-      "name": "HL Ninja",
-      "maker": "Highlanders Inc.",
-      "country": "Japan",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 30,000 – 70,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Highlanders Inc. from Japan.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/hl-ninja-by-highlanders-inc"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "keenon-xman-l1",
-      "name": "XMAN-L1",
-      "maker": "KEENON Robotics",
-      "country": "China",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 25,000 – 60,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by KEENON Robotics from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/xman-l1-by-keenon-robotics"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "vision-one-netrion",
-      "name": "NETRION (M, C)",
-      "maker": "VISION ONE",
-      "country": "USA",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 85,000 – 220,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by VISION ONE from USA.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/netrion-m-by-vision-one-details-specifications-rating"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "laser-robotics-hector-v2",
-      "name": "HECTOR V2",
-      "maker": "Laser Robotics",
-      "country": "USA",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 14,000 – 19,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Laser Robotics from USA.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/hector-v2-by-laser-robotics-details-specifications-rating"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
       "id": "lumos-lus2",
       "name": "LUS2",
       "maker": "Lumos Robotics",
@@ -5133,37 +3497,6 @@
       "payload_kg": null,
       "software": null,
       "summary": "A walking (bipedal) humanoid by Lumos Robotics from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/humanoids"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "lumos-nix",
-      "name": "NIX",
-      "maker": "Lumos Robotics",
-      "country": "China",
-      "form": null,
-      "availability": "For sale",
-      "availability_note": "Listed for sale by humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 8,850. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Lumos Robotics from China.",
       "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
       "sources": [],
       "other_sources": [
@@ -5210,130 +3543,6 @@
       "added": "2026-12-13"
     },
     {
-      "id": "rotaku-domo",
-      "name": "Domo",
-      "maker": "ROTAKU",
-      "country": "USA",
-      "form": null,
-      "availability": "Pre-order",
-      "availability_note": "Open for orders or reservations, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 2,999 – 9,899. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by ROTAKU from USA.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/domo-by-rotaku-details-specifications-rating"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "rokae-human-x",
-      "name": "Human.X",
-      "maker": "ROKAE",
-      "country": "China",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 150,000 – 200,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by ROKAE from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/humanx-by-rokae-details-specifications-rating"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "akinrobotics-akinci-5",
-      "name": "AKINCI-5",
-      "maker": "AKINROBOTICS",
-      "country": "Turkey",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 150,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by AKINROBOTICS from Turkey.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/akinci-5-by-akin-robotics-details-specifications-rating"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "donut-cinnamon-1",
-      "name": "Cinnamon 1",
-      "maker": "Donut Robotics",
-      "country": "Japan",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 15,000 – 30,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Donut Robotics from Japan.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/cinnamon-1-by-donut-robotics-details-specifications-rating"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
       "id": "zeroth-jupiter",
       "name": "Jupiter",
       "maker": "Zeroth Robotics",
@@ -5350,254 +3559,6 @@
       "payload_kg": null,
       "software": null,
       "summary": "A walking (bipedal) humanoid by Zeroth Robotics from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/humanoids"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "ubtech-walker-c",
-      "name": "Walker C",
-      "maker": "UBTECH Robotics",
-      "country": "China",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 41,200. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by UBTECH Robotics from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/humanoids"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "raydiculous-tp-01",
-      "name": "TP-01",
-      "maker": "Raydiculous",
-      "country": "China",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 15,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Raydiculous from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/tp-01-by-raydiculous"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "kinetix-kaibot",
-      "name": "KaiBot",
-      "maker": "Kinetix AI",
-      "country": "China",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 40,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Kinetix AI from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/kaibot-by-kinetix-ai-details-specifications-rating"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "robotis-ai-sapiens-k0",
-      "name": "AI Sapiens K0",
-      "maker": "ROBOTIS",
-      "country": "South Korea",
-      "form": null,
-      "availability": "For sale",
-      "availability_note": "Listed for sale by humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 8,000 – 12,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by ROBOTIS from South Korea.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/ai-sapiens-k0-by-robotis-details-specifications-rating"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "robot-com-r-top",
-      "name": "R Top",
-      "maker": "Robot.com",
-      "country": "USA",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 50,000 – 100,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Robot.com from USA.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/robot/r-top-by-robotcom-details-specifications-rating"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "westlake-titan-01",
-      "name": "Titan 01",
-      "maker": "WestLake Robotics",
-      "country": "China",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 50,000 – 150,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by WestLake Robotics from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/humanoids"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "engineered-arts-ameca",
-      "name": "Ameca",
-      "maker": "Engineered Arts",
-      "country": "United Kingdom",
-      "form": "Upper body",
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 250,000 – 500,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "An upper-body humanoid by Engineered Arts from United Kingdom.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/humanoids"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "hanson-sophia",
-      "name": "Sophia",
-      "maker": "Hanson Robotics",
-      "country": "China",
-      "form": "Upper body",
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 50,000 – 100,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "An upper-body humanoid by Hanson Robotics from China.",
       "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
       "sources": [],
       "other_sources": [
@@ -5660,161 +3621,6 @@
       "payload_kg": null,
       "software": null,
       "summary": "A walking (bipedal) humanoid by Noetix Robotics from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/humanoids"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "noetix-dora",
-      "name": "Dora",
-      "maker": "Noetix Robotics",
-      "country": "China",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "No public price.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Noetix Robotics from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://robozaps.com/humanoid-robots-for-sale"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "unix-ai-martian",
-      "name": "Martian",
-      "maker": "UniX AI",
-      "country": "China",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 100,000 – 150,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by UniX AI from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/humanoids"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "realbotix-f-series",
-      "name": "F-Series (Aria, David, Melody)",
-      "maker": "Realbotix",
-      "country": "USA",
-      "form": null,
-      "availability": "For sale",
-      "availability_note": "Listed for sale by humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 95,000 – 125,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Realbotix from USA.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/humanoids"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "aplux-ultra-magnus",
-      "name": "Ultra Magnus",
-      "maker": "APLUX",
-      "country": "China",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 50,000 – 100,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by APLUX from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/humanoids"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "phybot-m1",
-      "name": "Phybot M1 / C1",
-      "maker": "Phybot",
-      "country": "China",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 39,000 – 100,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Phybot from China.",
       "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
       "sources": [],
       "other_sources": [
@@ -5954,37 +3760,6 @@
       "added": "2026-12-13"
     },
     {
-      "id": "addverb-elixis",
-      "name": "Elixis / Elixis-W",
-      "maker": "Addverb Technologies",
-      "country": "India",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 45,000 – 50,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Addverb Technologies from India.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/humanoids"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
       "id": "generative-bionics-gene-01",
       "name": "GENE.01",
       "maker": "Generative Bionics",
@@ -6001,37 +3776,6 @@
       "payload_kg": null,
       "software": null,
       "summary": "A walking (bipedal) humanoid by Generative Bionics from Italy.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/humanoids"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "intbot-nylo",
-      "name": "Nylo",
-      "maker": "IntBot",
-      "country": "USA",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 50,000 – 75,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by IntBot from USA.",
       "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
       "sources": [],
       "other_sources": [
@@ -6109,37 +3853,6 @@
       "added": "2026-12-13"
     },
     {
-      "id": "wirobotics-allex",
-      "name": "ALLEX",
-      "maker": "WIRobotics",
-      "country": "South Korea",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 50,000 – 100,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by WIRobotics from South Korea.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/humanoids"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
       "id": "engineai-sa01",
       "name": "SA01",
       "maker": "EngineAI",
@@ -6171,57 +3884,28 @@
       "added": "2026-12-13"
     },
     {
-      "id": "tekntrash-alpha",
-      "name": "ALPHA",
-      "maker": "TeknTrash",
-      "country": "United Kingdom",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: About $65,600 lease. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by TeknTrash from United Kingdom.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://robozaps.com/humanoid-robots-for-sale"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "youibot-lever",
-      "name": "LEVER",
-      "maker": "Youibot Robotics",
+      "id": "droidup-moya",
+      "name": "Moya",
+      "maker": "DroidUp",
       "country": "China",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
+      "availability": "Not for sale",
+      "availability_note": "Unveiled in Shanghai in January 2026; DroidUp plans to start sales in late 2026.",
       "price_usd": null,
-      "price_note": "No public price.",
-      "height_cm": null,
-      "weight_kg": null,
+      "price_note": "Planned price about ¥1.2 million (about $173,000), per DroidUp.",
+      "height_cm": 165,
+      "weight_kg": 32,
       "dof": null,
       "battery_hours": null,
       "payload_kg": null,
       "software": null,
-      "summary": "A humanoid robot by Youibot Robotics from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
+      "summary": "A very lifelike Chinese humanoid with warm, soft skin, built as a social companion for care, education and public spaces.",
+      "spec_note": "DroidUp: 1.65 m and about 32 kg, skin kept at 32 to 36 °C, walking gait 92% close to a human's (company claim).",
       "sources": [],
       "other_sources": [
-        "https://humanoid.guide/humanoid-robots-database/"
+        "https://humanoidstore.co/robots/droidup-moya",
+        "https://humanoidstore.co/data",
+        "https://www.techradar.com/computing/the-worlds-first-biomimetic-ai-robot-just-strolled-in-from-the-uncanny-valley-and-yes-its-super-creepy",
+        "https://www.eweek.com/fr/news/china-biomimetic-ai-robot-launch/"
       ],
       "refresh": null,
       "guides": [
@@ -6229,253 +3913,45 @@
         "safety-checklist"
       ],
       "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "aimbo-anigon",
-      "name": "Anigon",
-      "maker": "Aimbo Robotics",
-      "country": null,
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "No public price.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Aimbo Robotics.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://humanoid.guide/humanoid-robots-database/"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "tau-robotics-humanoid",
-      "name": "Tau Humanoid",
-      "maker": "Tau Robotics",
-      "country": null,
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "No public price.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Tau Robotics.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://humanoid.guide/humanoid-robots-database/"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "ati-sherpa-mecha",
-      "name": "Sherpa Mecha",
-      "maker": "Ati Robotics",
-      "country": null,
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "No public price.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Ati Robotics.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://humanoid.guide/humanoid-robots-database/"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "almond-axol",
-      "name": "Axol",
-      "maker": "Almond AI",
-      "country": null,
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "No public price.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by Almond AI.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://humanoid.guide/humanoid-robots-database/"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "dobot-lumo",
-      "name": "LUMO",
-      "maker": "DOBOT",
-      "country": "China",
-      "form": null,
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 15,000 – 40,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid robot by DOBOT from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/humanoids"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
+      "status": "ok",
+      "added": "2026-12-13",
+      "form": "Bipedal"
     }
   ],
   "changelog": [
     {
       "date": "2026-12-13",
-      "robot": "t-robotics-tr-works",
-      "name": "TR-WORKS",
-      "maker": "T-Robotics",
-      "type": "added",
-      "text": "New robot added: TR-WORKS by T-Robotics."
+      "robot": "droidup-moya",
+      "name": "Moya",
+      "maker": "DroidUp",
+      "type": "changed",
+      "changes": [
+        {
+          "field": "Availability",
+          "from": "Enterprise",
+          "to": "Not for sale"
+        },
+        {
+          "field": "Weight",
+          "from": "30 kg",
+          "to": "32 kg"
+        }
+      ],
+      "updated": [
+        "Description",
+        "Availability note",
+        "Price details",
+        "Spec notes",
+        "Other sources"
+      ]
     },
     {
       "date": "2026-12-13",
-      "robot": "aia-orbis-aia",
-      "name": "AIA",
-      "maker": "AIA Orbis",
+      "robot": "droidup-moya",
+      "name": "Moya",
+      "maker": "DroidUp",
       "type": "added",
-      "text": "New robot added: AIA by AIA Orbis."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "star-dynamics-xingmai-a",
-      "name": "Xingmai Model A",
-      "maker": "Star Dynamics",
-      "type": "added",
-      "text": "New robot added: Xingmai Model A by Star Dynamics."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "eir-skywalker-2",
-      "name": "SkyWalker 2",
-      "maker": "EIR Technology",
-      "type": "added",
-      "text": "New robot added: SkyWalker 2 by EIR Technology."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "smart-haven-juji",
-      "name": "JUJI Humanoid",
-      "maker": "Smart Haven (Siam Robot)",
-      "type": "added",
-      "text": "New robot added: JUJI Humanoid by Smart Haven (Siam Robot)."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "unsupervized-copaei",
-      "name": "CoPAEI",
-      "maker": "Unsupervized",
-      "type": "added",
-      "text": "New robot added: CoPAEI by Unsupervized."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "chengdu-honghu-2",
-      "name": "Honghu 2",
-      "maker": "Chengdu Humanoid Robot Innovation Center",
-      "type": "added",
-      "text": "New robot added: Honghu 2 by Chengdu Humanoid Robot Innovation Center."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "casbot-02",
-      "name": "CASBOT 02",
-      "maker": "CASBOT",
-      "type": "added",
-      "text": "New robot added: CASBOT 02 by CASBOT."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "xspecies-homie",
-      "name": "Homie",
-      "maker": "xSpecies AI",
-      "type": "added",
-      "text": "New robot added: Homie by xSpecies AI."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "yobotics-e1",
-      "name": "E1",
-      "maker": "Shandong YOBOTICS",
-      "type": "added",
-      "text": "New robot added: E1 by Shandong YOBOTICS."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "yobotics-r2",
-      "name": "R2",
-      "maker": "Shandong YOBOTICS",
-      "type": "added",
-      "text": "New robot added: R2 by Shandong YOBOTICS."
+      "text": "New robot added: Moya by DroidUp."
     },
     {
       "date": "2026-12-13",
@@ -6487,30 +3963,6 @@
     },
     {
       "date": "2026-12-13",
-      "robot": "general-autonomy-taara",
-      "name": "Taara",
-      "maker": "General Autonomy",
-      "type": "added",
-      "text": "New robot added: Taara by General Autonomy."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "jaka-pi",
-      "name": "JAKA Pi",
-      "maker": "JAKA Robotics",
-      "type": "added",
-      "text": "New robot added: JAKA Pi by JAKA Robotics."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "ihub-karna",
-      "name": "Karna",
-      "maker": "iHub Robotics",
-      "type": "added",
-      "text": "New robot added: Karna by iHub Robotics."
-    },
-    {
-      "date": "2026-12-13",
       "robot": "vinmotion-motion-2",
       "name": "Motion 2",
       "maker": "VinMotion",
@@ -6519,91 +3971,11 @@
     },
     {
       "date": "2026-12-13",
-      "robot": "vinmotion-minimotion",
-      "name": "MiniMotion",
-      "maker": "VinMotion",
-      "type": "added",
-      "text": "New robot added: MiniMotion by VinMotion."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "topstar-star",
-      "name": "Star",
-      "maker": "TOPSTAR Group",
-      "type": "added",
-      "text": "New robot added: Star by TOPSTAR Group."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "vbot-atom",
-      "name": "ATOM",
-      "maker": "Vbot",
-      "type": "added",
-      "text": "New robot added: ATOM by Vbot."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "cyan-orca-1",
-      "name": "Orca I",
-      "maker": "Cyan Robotics",
-      "type": "added",
-      "text": "New robot added: Orca I by Cyan Robotics."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "tlibot-tianzhen-z1",
-      "name": "Tianzhen Z1",
-      "maker": "TLIBOT",
-      "type": "added",
-      "text": "New robot added: Tianzhen Z1 by TLIBOT."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "tlibot-tianling-l3",
-      "name": "Tianling L3",
-      "maker": "TLIBOT",
-      "type": "added",
-      "text": "New robot added: Tianling L3 by TLIBOT."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "glroad-laborer",
-      "name": "Laborer series (C1, M1)",
-      "maker": "Glroad",
-      "type": "added",
-      "text": "New robot added: Laborer series (C1, M1) by Glroad."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "hecbot-lumen",
-      "name": "Lumen series (S1, H1)",
-      "maker": "Guanggu Dongzhi (HECbot)",
-      "type": "added",
-      "text": "New robot added: Lumen series (S1, H1) by Guanggu Dongzhi (HECbot)."
-    },
-    {
-      "date": "2026-12-13",
       "robot": "yuequan-x-bot",
       "name": "X-Bot",
       "maker": "Yue Quan Bionics",
       "type": "added",
       "text": "New robot added: X-Bot by Yue Quan Bionics."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "genisom-ne01",
-      "name": "NE01",
-      "maker": "Genisom AI",
-      "type": "added",
-      "text": "New robot added: NE01 by Genisom AI."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "jcbot-jingchu",
-      "name": "JingChu series (JingChu 1, Elf, Xiaochu)",
-      "maker": "Hubei Jingchu (JCBOT)",
-      "type": "added",
-      "text": "New robot added: JingChu series (JingChu 1, Elf, Xiaochu) by Hubei Jingchu (JCBOT)."
     },
     {
       "date": "2026-12-13",
@@ -6623,27 +3995,11 @@
     },
     {
       "date": "2026-12-13",
-      "robot": "tuesday-labs-voxel",
-      "name": "Voxel Series-1",
-      "maker": "Tuesday Labs",
-      "type": "added",
-      "text": "New robot added: Voxel Series-1 by Tuesday Labs."
-    },
-    {
-      "date": "2026-12-13",
       "robot": "vinrobotics-vr-h3",
       "name": "VR-H3",
       "maker": "VinRobotics",
       "type": "added",
       "text": "New robot added: VR-H3 by VinRobotics."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "vinrobotics-vr-m3",
-      "name": "VR-M3",
-      "maker": "VinRobotics",
-      "type": "added",
-      "text": "New robot added: VR-M3 by VinRobotics."
     },
     {
       "date": "2026-12-13",
@@ -6663,83 +4019,11 @@
     },
     {
       "date": "2026-12-13",
-      "robot": "syntheva-synthia",
-      "name": "Synthia",
-      "maker": "Syntheva Robotics",
-      "type": "added",
-      "text": "New robot added: Synthia by Syntheva Robotics."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "sharpa-north",
-      "name": "North",
-      "maker": "Sharpa",
-      "type": "added",
-      "text": "New robot added: North by Sharpa."
-    },
-    {
-      "date": "2026-12-13",
       "robot": "leju-roban2",
       "name": "ROBAN2",
       "maker": "Leju Robotics",
       "type": "added",
       "text": "New robot added: ROBAN2 by Leju Robotics."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "hiro-origin",
-      "name": "Origin",
-      "maker": "HIRO Industries",
-      "type": "added",
-      "text": "New robot added: Origin by HIRO Industries."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "pink-robotics-p0",
-      "name": "P0",
-      "maker": "Pink Robotics",
-      "type": "added",
-      "text": "New robot added: P0 by Pink Robotics."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "nineray-raynex-g3",
-      "name": "RayNex G3",
-      "maker": "NineRay Technology",
-      "type": "added",
-      "text": "New robot added: RayNex G3 by NineRay Technology."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "vesoma-1",
-      "name": "Vesoma 1",
-      "maker": "Vesoma",
-      "type": "added",
-      "text": "New robot added: Vesoma 1 by Vesoma."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "revel-genesis",
-      "name": "Genesis",
-      "maker": "REVEL Robotics",
-      "type": "added",
-      "text": "New robot added: Genesis by REVEL Robotics."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "primebot-t1",
-      "name": "Prime T1",
-      "maker": "PrimeBOT",
-      "type": "added",
-      "text": "New robot added: Prime T1 by PrimeBOT."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "robotera-m7",
-      "name": "M7",
-      "maker": "RobotEra",
-      "type": "added",
-      "text": "New robot added: M7 by RobotEra."
     },
     {
       "date": "2026-12-13",
@@ -6751,35 +4035,11 @@
     },
     {
       "date": "2026-12-13",
-      "robot": "uma-northstar",
-      "name": "Northstar",
-      "maker": "UMA",
-      "type": "added",
-      "text": "New robot added: Northstar by UMA."
-    },
-    {
-      "date": "2026-12-13",
       "robot": "bxi-elf-3",
       "name": "Elf 3",
       "maker": "BXI Robotics",
       "type": "added",
       "text": "New robot added: Elf 3 by BXI Robotics."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "light-origins-lightbot-0",
-      "name": "Lightbot-0",
-      "maker": "Light Origins",
-      "type": "added",
-      "text": "New robot added: Lightbot-0 by Light Origins."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "vanar-gen-1",
-      "name": "Vanar Gen 1",
-      "maker": "Vanar Robots",
-      "type": "added",
-      "text": "New robot added: Vanar Gen 1 by Vanar Robots."
     },
     {
       "date": "2026-12-13",
@@ -6791,59 +4051,11 @@
     },
     {
       "date": "2026-12-13",
-      "robot": "magiclab-magicbot-x1",
-      "name": "MagicBot X1",
-      "maker": "MagicLab",
-      "type": "added",
-      "text": "New robot added: MagicBot X1 by MagicLab."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "highlanders-hl-ninja",
-      "name": "HL Ninja",
-      "maker": "Highlanders Inc.",
-      "type": "added",
-      "text": "New robot added: HL Ninja by Highlanders Inc.."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "keenon-xman-l1",
-      "name": "XMAN-L1",
-      "maker": "KEENON Robotics",
-      "type": "added",
-      "text": "New robot added: XMAN-L1 by KEENON Robotics."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "vision-one-netrion",
-      "name": "NETRION (M, C)",
-      "maker": "VISION ONE",
-      "type": "added",
-      "text": "New robot added: NETRION (M, C) by VISION ONE."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "laser-robotics-hector-v2",
-      "name": "HECTOR V2",
-      "maker": "Laser Robotics",
-      "type": "added",
-      "text": "New robot added: HECTOR V2 by Laser Robotics."
-    },
-    {
-      "date": "2026-12-13",
       "robot": "lumos-lus2",
       "name": "LUS2",
       "maker": "Lumos Robotics",
       "type": "added",
       "text": "New robot added: LUS2 by Lumos Robotics."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "lumos-nix",
-      "name": "NIX",
-      "maker": "Lumos Robotics",
-      "type": "added",
-      "text": "New robot added: NIX by Lumos Robotics."
     },
     {
       "date": "2026-12-13",
@@ -6855,107 +4067,11 @@
     },
     {
       "date": "2026-12-13",
-      "robot": "rotaku-domo",
-      "name": "Domo",
-      "maker": "ROTAKU",
-      "type": "added",
-      "text": "New robot added: Domo by ROTAKU."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "rokae-human-x",
-      "name": "Human.X",
-      "maker": "ROKAE",
-      "type": "added",
-      "text": "New robot added: Human.X by ROKAE."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "akinrobotics-akinci-5",
-      "name": "AKINCI-5",
-      "maker": "AKINROBOTICS",
-      "type": "added",
-      "text": "New robot added: AKINCI-5 by AKINROBOTICS."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "donut-cinnamon-1",
-      "name": "Cinnamon 1",
-      "maker": "Donut Robotics",
-      "type": "added",
-      "text": "New robot added: Cinnamon 1 by Donut Robotics."
-    },
-    {
-      "date": "2026-12-13",
       "robot": "zeroth-jupiter",
       "name": "Jupiter",
       "maker": "Zeroth Robotics",
       "type": "added",
       "text": "New robot added: Jupiter by Zeroth Robotics."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "ubtech-walker-c",
-      "name": "Walker C",
-      "maker": "UBTECH Robotics",
-      "type": "added",
-      "text": "New robot added: Walker C by UBTECH Robotics."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "raydiculous-tp-01",
-      "name": "TP-01",
-      "maker": "Raydiculous",
-      "type": "added",
-      "text": "New robot added: TP-01 by Raydiculous."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "kinetix-kaibot",
-      "name": "KaiBot",
-      "maker": "Kinetix AI",
-      "type": "added",
-      "text": "New robot added: KaiBot by Kinetix AI."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "robotis-ai-sapiens-k0",
-      "name": "AI Sapiens K0",
-      "maker": "ROBOTIS",
-      "type": "added",
-      "text": "New robot added: AI Sapiens K0 by ROBOTIS."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "robot-com-r-top",
-      "name": "R Top",
-      "maker": "Robot.com",
-      "type": "added",
-      "text": "New robot added: R Top by Robot.com."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "westlake-titan-01",
-      "name": "Titan 01",
-      "maker": "WestLake Robotics",
-      "type": "added",
-      "text": "New robot added: Titan 01 by WestLake Robotics."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "engineered-arts-ameca",
-      "name": "Ameca",
-      "maker": "Engineered Arts",
-      "type": "added",
-      "text": "New robot added: Ameca by Engineered Arts."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "hanson-sophia",
-      "name": "Sophia",
-      "maker": "Hanson Robotics",
-      "type": "added",
-      "text": "New robot added: Sophia by Hanson Robotics."
     },
     {
       "date": "2026-12-13",
@@ -6972,46 +4088,6 @@
       "maker": "Noetix Robotics",
       "type": "added",
       "text": "New robot added: E1 by Noetix Robotics."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "noetix-dora",
-      "name": "Dora",
-      "maker": "Noetix Robotics",
-      "type": "added",
-      "text": "New robot added: Dora by Noetix Robotics."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "unix-ai-martian",
-      "name": "Martian",
-      "maker": "UniX AI",
-      "type": "added",
-      "text": "New robot added: Martian by UniX AI."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "realbotix-f-series",
-      "name": "F-Series (Aria, David, Melody)",
-      "maker": "Realbotix",
-      "type": "added",
-      "text": "New robot added: F-Series (Aria, David, Melody) by Realbotix."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "aplux-ultra-magnus",
-      "name": "Ultra Magnus",
-      "maker": "APLUX",
-      "type": "added",
-      "text": "New robot added: Ultra Magnus by APLUX."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "phybot-m1",
-      "name": "Phybot M1 / C1",
-      "maker": "Phybot",
-      "type": "added",
-      "text": "New robot added: Phybot M1 / C1 by Phybot."
     },
     {
       "date": "2026-12-13",
@@ -7047,27 +4123,11 @@
     },
     {
       "date": "2026-12-13",
-      "robot": "addverb-elixis",
-      "name": "Elixis / Elixis-W",
-      "maker": "Addverb Technologies",
-      "type": "added",
-      "text": "New robot added: Elixis / Elixis-W by Addverb Technologies."
-    },
-    {
-      "date": "2026-12-13",
       "robot": "generative-bionics-gene-01",
       "name": "GENE.01",
       "maker": "Generative Bionics",
       "type": "added",
       "text": "New robot added: GENE.01 by Generative Bionics."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "intbot-nylo",
-      "name": "Nylo",
-      "maker": "IntBot",
-      "type": "added",
-      "text": "New robot added: Nylo by IntBot."
     },
     {
       "date": "2026-12-13",
@@ -7087,75 +4147,11 @@
     },
     {
       "date": "2026-12-13",
-      "robot": "wirobotics-allex",
-      "name": "ALLEX",
-      "maker": "WIRobotics",
-      "type": "added",
-      "text": "New robot added: ALLEX by WIRobotics."
-    },
-    {
-      "date": "2026-12-13",
       "robot": "engineai-sa01",
       "name": "SA01",
       "maker": "EngineAI",
       "type": "added",
       "text": "New robot added: SA01 by EngineAI."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "tekntrash-alpha",
-      "name": "ALPHA",
-      "maker": "TeknTrash",
-      "type": "added",
-      "text": "New robot added: ALPHA by TeknTrash."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "youibot-lever",
-      "name": "LEVER",
-      "maker": "Youibot Robotics",
-      "type": "added",
-      "text": "New robot added: LEVER by Youibot Robotics."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "aimbo-anigon",
-      "name": "Anigon",
-      "maker": "Aimbo Robotics",
-      "type": "added",
-      "text": "New robot added: Anigon by Aimbo Robotics."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "tau-robotics-humanoid",
-      "name": "Tau Humanoid",
-      "maker": "Tau Robotics",
-      "type": "added",
-      "text": "New robot added: Tau Humanoid by Tau Robotics."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "ati-sherpa-mecha",
-      "name": "Sherpa Mecha",
-      "maker": "Ati Robotics",
-      "type": "added",
-      "text": "New robot added: Sherpa Mecha by Ati Robotics."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "almond-axol",
-      "name": "Axol",
-      "maker": "Almond AI",
-      "type": "added",
-      "text": "New robot added: Axol by Almond AI."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "dobot-lumo",
-      "name": "LUMO",
-      "maker": "DOBOT",
-      "type": "added",
-      "text": "New robot added: LUMO by DOBOT."
     },
     {
       "date": "2026-12-13",
@@ -7239,44 +4235,6 @@
         "Availability note",
         "Spec notes",
         "Official sources",
-        "Other sources"
-      ]
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "agile-robots-agile-one-sn",
-      "name": "Agile ONE SN",
-      "maker": "Agile Robots",
-      "type": "changed",
-      "changes": [
-        {
-          "field": "Availability",
-          "from": "Not for sale",
-          "to": "Enterprise"
-        }
-      ],
-      "updated": [
-        "Description",
-        "Availability note",
-        "Spec notes",
-        "Other sources"
-      ]
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "aimoga-mobo",
-      "name": "Mobo",
-      "maker": "AiMOGA Robotics (Chery)",
-      "type": "changed",
-      "changes": [
-        {
-          "field": "Availability",
-          "from": "Not for sale",
-          "to": "Pre-order"
-        }
-      ],
-      "updated": [
-        "Availability note",
         "Other sources"
       ]
     },
@@ -7375,52 +4333,6 @@
       ],
       "updated": [
         "Availability note",
-        "Spec notes",
-        "Other sources"
-      ]
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "devanthro-robody",
-      "name": "Robody",
-      "maker": "Devanthro",
-      "type": "changed",
-      "changes": [
-        {
-          "field": "Availability",
-          "from": "Enterprise",
-          "to": "Not for sale"
-        }
-      ],
-      "updated": [
-        "Availability note",
-        "Price details",
-        "Spec notes",
-        "Official sources"
-      ]
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "droidup-moya",
-      "name": "Moya",
-      "maker": "DroidUp",
-      "type": "changed",
-      "changes": [
-        {
-          "field": "Availability",
-          "from": "Enterprise",
-          "to": "Not for sale"
-        },
-        {
-          "field": "Weight",
-          "from": "30 kg",
-          "to": "32 kg"
-        }
-      ],
-      "updated": [
-        "Description",
-        "Availability note",
-        "Price details",
         "Spec notes",
         "Other sources"
       ]
@@ -7584,26 +4496,6 @@
         "Availability note",
         "Spec notes",
         "Official sources"
-      ]
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "hexagon-aeon",
-      "name": "AEON",
-      "maker": "Hexagon Robotics",
-      "type": "changed",
-      "changes": [
-        {
-          "field": "Height",
-          "from": "165 cm",
-          "to": "163 cm"
-        }
-      ],
-      "updated": [
-        "Availability note",
-        "Spec notes",
-        "Official sources",
-        "Other sources"
       ]
     },
     {
@@ -8061,20 +4953,6 @@
     },
     {
       "date": "2026-12-13",
-      "robot": "sanctuary-phoenix",
-      "name": "Phoenix",
-      "maker": "Sanctuary AI",
-      "type": "changed",
-      "changes": [],
-      "updated": [
-        "Availability note",
-        "Spec notes",
-        "Official sources",
-        "Other sources"
-      ]
-    },
-    {
-      "date": "2026-12-13",
       "robot": "kepler-forerunner-k2",
       "name": "Forerunner K2",
       "maker": "Shanghai Kepler Robotics",
@@ -8473,17 +5351,6 @@
     },
     {
       "date": "2026-12-13",
-      "robot": "pndbotics-adam-u",
-      "name": "Adam-U",
-      "maker": "PNDbotics",
-      "type": "changed",
-      "changes": [],
-      "updated": [
-        "Other sources"
-      ]
-    },
-    {
-      "date": "2026-12-13",
       "robot": "unitree-h1",
       "name": "H1 / H1-2",
       "maker": "Unitree Robotics",
@@ -8704,22 +5571,6 @@
     },
     {
       "date": "2026-12-13",
-      "robot": "agile-robots-agile-one-sn",
-      "name": "Agile ONE SN",
-      "maker": "Agile Robots",
-      "type": "added",
-      "text": "New robot added: Agile ONE SN by Agile Robots."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "aimoga-mobo",
-      "name": "Mobo",
-      "maker": "AiMOGA Robotics (Chery)",
-      "type": "added",
-      "text": "New robot added: Mobo by AiMOGA Robotics (Chery)."
-    },
-    {
-      "date": "2026-12-13",
       "robot": "aldebaran-nao-6",
       "name": "NAO 6",
       "maker": "Aldebaran",
@@ -8749,22 +5600,6 @@
       "maker": "DEEP Robotics",
       "type": "added",
       "text": "New robot added: DR02 by DEEP Robotics."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "devanthro-robody",
-      "name": "Robody",
-      "maker": "Devanthro",
-      "type": "added",
-      "text": "New robot added: Robody by Devanthro."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "droidup-moya",
-      "name": "Moya",
-      "maker": "DroidUp",
-      "type": "added",
-      "text": "New robot added: Moya by DroidUp."
     },
     {
       "date": "2026-12-13",
@@ -8821,14 +5656,6 @@
       "maker": "Fourier",
       "type": "added",
       "text": "New robot added: GR-2 by Fourier."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "hexagon-aeon",
-      "name": "AEON",
-      "maker": "Hexagon Robotics",
-      "type": "added",
-      "text": "New robot added: AEON by Hexagon Robotics."
     },
     {
       "date": "2026-12-13",
@@ -9000,14 +5827,6 @@
     },
     {
       "date": "2026-12-13",
-      "robot": "sanctuary-phoenix",
-      "name": "Phoenix",
-      "maker": "Sanctuary AI",
-      "type": "added",
-      "text": "New robot added: Phoenix by Sanctuary AI."
-    },
-    {
-      "date": "2026-12-13",
       "robot": "kepler-forerunner-k2",
       "name": "Forerunner K2",
       "maker": "Shanghai Kepler Robotics",
@@ -9093,14 +5912,6 @@
       "maker": "Noetix Robotics",
       "type": "added",
       "text": "New robot added: N2 by Noetix Robotics."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "limx-tron-2",
-      "name": "TRON 2",
-      "maker": "LimX Dynamics",
-      "type": "added",
-      "text": "New robot added: TRON 2 by LimX Dynamics."
     },
     {
       "date": "2026-12-13",
@@ -9286,14 +6097,6 @@
     },
     {
       "date": "2026-12-13",
-      "robot": "pndbotics-adam-u",
-      "name": "Adam-U",
-      "maker": "PNDbotics",
-      "type": "added",
-      "text": "New robot added: Adam-U by PNDbotics."
-    },
-    {
-      "date": "2026-12-13",
       "robot": "agibot-a3-ultra",
       "name": "A3 Ultra",
       "maker": "AgiBot",
@@ -9375,14 +6178,6 @@
       "maker": "Galbot",
       "type": "added",
       "text": "New robot added: ET1 by Galbot."
-    },
-    {
-      "date": "2026-12-13",
-      "robot": "realbotix-echo-tabletop",
-      "name": "Echo Tabletop",
-      "maker": "Realbotix",
-      "type": "added",
-      "text": "New robot added: Echo Tabletop by Realbotix."
     },
     {
       "date": "2026-12-13",
