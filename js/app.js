@@ -53,17 +53,18 @@
   function updatesPage() {
     var log = DATA.changelog || [], byDay = {}, days = [];
     log.forEach(function (e) { if (!byDay[e.date]) { byDay[e.date] = []; days.push(e.date); } byDay[e.date].push(e); });
-    main.innerHTML = "<h1>What changed</h1><p class=\"lead\">We check every robot's sources each morning. Last check: " + esc(DATA.updated || "?") +
+    main.innerHTML = '<p class="crumb"><a href="#/robots">&larr; Back to all robots</a></p>' + "<h1>What changed</h1><p class=\"lead\">We check every robot's sources each morning. Last check: " + esc(DATA.updated || "?") +
       ". New robots, prices, specs and availability changes are listed here by day.</p>" +
-      (days.length ? days.map(function (d) {
+      (days.length ? days.map(function (d, di) {
         var list = byDay[d], added = list.filter(function (e) { return e.type === "added"; }), rest = list.filter(function (e) { return e.type !== "added"; });
-        return '<section class="chday"><h2>' + esc(d) + "</h2>" +
+        var counts = [added.length ? added.length + " new" : "", rest.length ? rest.length + " changed" : ""].filter(Boolean).join(" · ");
+        return '<details class="chday"' + (di === 0 ? " open" : "") + '><summary><span class="chdate">' + esc(d) + '</span><span class="chcount">' + esc(counts) + '</span><span class="chev" aria-hidden="true"></span></summary><div class="chbody">' +
           (added.length ? '<div class="chblock"><h3>New robots (' + added.length + ")</h3><div class=\"chips\">" + added.map(function (e) {
             return robot(e.robot) ? '<a class="tag new" href="#/robot/' + esc(e.robot) + '" title="' + esc(e.maker || "") + '">' + esc(e.name) + "</a>" : '<span class="tag">' + esc(e.name) + "</span>";
           }).join("") + "</div></div>" : "") +
           rest.map(function (e) {
             return '<div class="chblock"><h3>' + (robot(e.robot) ? '<a href="#/robot/' + esc(e.robot) + '">' + esc(e.name) + "</a>" : esc(e.name)) + ' <small class="meta">' + esc(e.maker || "") + "</small></h3><ul class=\"chlist\">" + changeLines(e) + "</ul></div>";
-          }).join("") + "</section>";
+          }).join("") + "</div></details>";
       }).join("") : '<div class="empty">No changes logged yet.</div>');
   }
   function availClass(a) { return a === "For sale" ? "y" : a === "Pre-order" ? "p" : a === "Discontinued" ? "w" : ""; }
