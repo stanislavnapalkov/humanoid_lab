@@ -1,7 +1,7 @@
 // Writes the "What changed" log. Run after any edit to data/robots.json:
 //   node scripts/changelog.mjs <copy of robots.json from before the edit> [--date=YYYY-MM-DD]
 // It compares the two versions robot by robot, adds one entry per robot that changed (which fields, old -> new),
-// marks new robots with "added", stamps "updated" with the check date, and keeps the newest 400 entries.
+// marks new robots with "added", stamps "updated" with the check date, and keeps the newest 3000 entries.
 // Nothing here is guessed: it only reports differences that are already in the data.
 import { readFile, writeFile } from "node:fs/promises";
 
@@ -50,7 +50,7 @@ for (const o of before.robots) {
 }
 
 db.updated = today;   // the date of the last check, shown in the footer and on the robots page
-db.changelog = entries.concat(db.changelog || []).slice(0, 400);
+db.changelog = entries.concat(db.changelog || []).slice(0, 3000);
 await writeFile(FILE, JSON.stringify(db, null, 2) + "\n");
 const added = entries.filter((e) => e.type === "added").length, changed = entries.filter((e) => e.type === "changed").length;
 console.log(`${today}: ${added} added, ${changed} changed, ${entries.length - added - changed} removed`);
