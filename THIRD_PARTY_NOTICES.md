@@ -63,6 +63,12 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
+## KAGE VN-1 3D model (our own)
+
+- Files: `teardown/kage.glb` (the model the page loads), built by `teardown/model/build_kage.py` with Blender's Python module (`pip install bpy`), textures in `teardown/model/tex/`.
+- Made for this site and covered by this repository's own MIT License. Blender is GPL software, but models you make with it are yours; the GPL does not apply to them.
+- The look follows the general mecha-anatomy style (black armour plates, chrome spine and ribs, white structural parts, cables). Every shape was modelled from scratch; no other artist's design, logo, lettering or image is copied or included. Reference pictures used as mood were not added to this repository.
+
 ## Figure AI
 
 KAGE VN-1 is an independent 3D model and is not affiliated with or endorsed by Figure AI. The numbers it is built to (height, weight, speed, battery, charging, sensors) come from Figure AI's published specs at https://www.figure.ai. "Figure" and "Figure 03" are names of Figure AI.

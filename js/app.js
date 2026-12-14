@@ -251,8 +251,12 @@
     try { location.hash = currentPath; } catch (err) { /* ignore */ }
     route();
   });
+  var lastRoute = null;   // the page last drawn, so the hashchange that follows our own navigation does not draw it again
   function route() {
     var h = (currentPath || location.hash).replace(/^#\/?/, "");
+    // coming back from GitHub / Google / an email link the address can still hold the sign-in tokens: that is the home page
+    if (/(^|&)(access_token|refresh_token|code|error|error_code|type)=/.test(h)) { h = ""; currentPath = "#/"; }
+    lastRoute = "#/" + h;
     var parts = h.split("/");
     var page = parts[0] || "home";
     var cur = "#/" + h;
@@ -299,7 +303,11 @@
     document.title = title;
     var m = document.querySelector('meta[name="description"]'); if (m) m.setAttribute("content", t[1]);
   }
-  window.addEventListener("hashchange", function () { currentPath = location.hash || null; route(); });
+  window.addEventListener("hashchange", function () {
+    var h = location.hash || "#/";
+    if (h === lastRoute || (h === "#" && lastRoute === "#/")) return;   // already drawn by the click or go() that set it
+    currentPath = location.hash || null; route();
+  });
 
   // ---- views
   var HERO = "Find your humanoid robot. Then train it.";
@@ -313,21 +321,37 @@
       '<h2>Newest guides</h2><div class="grid">' + DATA.guides.map(guideCard).join("") + "</div>" +
       // the KAGE VN-1 teardown's auto tour, under the guides, playing and repeating; the whole frame links to the full teardown
       '<h2>Live 3D teardown</h2><a class="hometour" href="teardown/kage-vn-1.html" aria-label="Open the KAGE VN-1 3D teardown">' +
-      '<span class="ht-frame"><iframe src="teardown/kage-vn-1.html#kiosk" title="KAGE VN-1 3D teardown, auto tour" tabindex="-1" loading="lazy" aria-hidden="true"></iframe></span>' +
-      '<span class="td-cta"><b>KAGE VN-1 &middot; open the full teardown &rarr;</b><small>Auto tour: walking, charging on the stand, gripping a glass, six assemblies opened. Independent humanoid model; spec source: Figure AI. On a phone it opens full screen.</small></span></a>' +
+      '<span class="ht-frame"><iframe data-src="teardown/kage-vn-1.html#kiosk" title="KAGE VN-1 3D teardown, auto tour" tabindex="-1" aria-hidden="true"></iframe></span>' +
+      '<span class="td-cta"><b>KAGE VN-1 &middot; open the full teardown &rarr;</b><small>KAGE VN-1 is HUMANOID//LAB&rsquo;s own robot: black armour over a chrome spine and white composite ribs, 1.73&nbsp;m and 61&nbsp;kg. Watch it walk, charge on its stand and pick up a glass, then open its head, torso, arm, hand, leg or foot. Performance numbers follow Figure&nbsp;03&rsquo;s published specs. On a phone it opens full screen.</small></span></a>' +
       // credit for the simulator code (MIT licence: the notice travels with it, see teardown/LICENSE-teardown.txt)
-      '<p class="htcredit">3D teardown built with <a href="https://github.com/elvarofficial/teardown" rel="noopener" target="_blank">teardown</a> by elvarofficial &amp; whaleyxbt, MIT License (<a href="teardown/LICENSE-teardown.txt">licence</a>), and <a href="https://threejs.org" rel="noopener" target="_blank">three.js</a>, MIT License (<a href="teardown/LICENSE-three.txt">licence</a>).</p>';
-    typeText(document.getElementById("typed"), HERO);
+      '<p class="htcredit">Built with <a href="https://github.com/elvarofficial/teardown" rel="noopener" target="_blank">teardown</a> and <a href="https://threejs.org" rel="noopener" target="_blank">three.js</a> &middot; <a href="#/about">MIT licenses</a></p>';
+    typeText(document.getElementById("typed"), HERO, startTour);
     document.getElementById("homeprog").onclick = function (e) { if (!(e.target.closest && e.target.closest("a"))) go("#/progress"); };
   }
 
-  function typeText(el, text) {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = text; return; }
-    var i = 0;
-    (function tick() {
-      el.textContent = text.slice(0, i++);
-      if (i <= text.length && document.body.contains(el)) setTimeout(tick, 28);
+  // The headline types once per visit. The letters follow the clock (not a chain of timers), so a busy moment just
+  // after sign-in cannot make it stutter or restart; if the home page is drawn again mid-way it carries on from there.
+  var typedAt = 0, typedDone = false;
+  function typeText(el, text, done) {
+    var MS = 34;
+    if (typedDone || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = text; typedDone = true; if (done) done(); return; }
+    if (!typedAt) typedAt = performance.now() + 120;   // a short beat while the page fades in
+    var shown = -1;
+    (function tick(now) {
+      if (!document.body.contains(el)) return;
+      var n = Math.max(0, Math.min(text.length, Math.floor(((now || performance.now()) - typedAt) / MS)));
+      if (n !== shown) { el.textContent = text.slice(0, n); shown = n; }
+      if (n < text.length) requestAnimationFrame(tick);
+      else { typedDone = true; if (done) done(); }
     })();
+  }
+  // The live 3D tour loads in a frame that shares this page's thread, so it starts once the headline is written and the
+  // browser is idle: nothing on the home page jumps while it boots
+  function startTour() {
+    var f = document.querySelector(".ht-frame iframe[data-src]");
+    if (!f) return;
+    var go2 = function () { if (document.body.contains(f) && !f.src) f.src = f.getAttribute("data-src"); };
+    setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(go2, { timeout: 1500 }); else go2(); }, 250);
   }
 
   function guideCard(g, i) {
@@ -1077,8 +1101,8 @@
       var p = up ? FB.signUp(f.email.value.trim(), f.password.value, f.username.value.trim(), hc.token) : FB.signIn(f.email.value.trim(), f.password.value, hc.token);
       p.then(function (res) {
         if (up && res.needsConfirm) { msg(ok, "Almost done. Check your email and click the confirmation link, then sign in.", "ok"); return; }
-        me = up ? res.user : res; renderAuth(); go("#/finder");
-        toast(up ? "Account created. Welcome, @" + me.username : "Signed in as @" + me.username, "ok", "Taking you to the robot finder.");
+        me = up ? res.user : res; renderAuth(); go(up ? "#/finder" : "#/");
+        toast(up ? "Account created. Welcome, @" + me.username : "Signed in as @" + me.username, "ok", up ? "Taking you to the robot finder." : undefined);
         syncProgress().then(function () { award({ label: "Account", mission: "account" }); });
       }).catch(function (er) { if (hc.reset) hc.reset(); msg(err, er.message); });
     });
