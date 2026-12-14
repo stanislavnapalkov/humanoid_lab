@@ -53,12 +53,12 @@
   function updatesPage() {
     var log = DATA.changelog || [], byDay = {}, days = [];
     log.forEach(function (e) { if (!byDay[e.date]) { byDay[e.date] = []; days.push(e.date); } byDay[e.date].push(e); });
-    main.innerHTML = '<p class="crumb"><a href="#/robots">&larr; Back to all robots</a></p>' + "<h1>What changed</h1><p class=\"lead\">We check every robot's sources each morning. Last check: " + esc(DATA.updated || "?") +
+    main.innerHTML = '<p class="crumb"><a href="#/robots" title="Back to all robots">&larr; Back</a></p>' + "<h1>What changed</h1><p class=\"lead\">We check every robot's sources each morning. Last check: " + esc(DATA.updated || "?") +
       ". New robots, prices, specs and availability changes are listed here by day.</p>" +
       (days.length ? days.map(function (d, di) {
         var list = byDay[d], added = list.filter(function (e) { return e.type === "added"; }), rest = list.filter(function (e) { return e.type !== "added"; });
         var counts = [added.length ? added.length + " new" : "", rest.length ? rest.length + " changed" : ""].filter(Boolean).join(" · ");
-        return '<details class="chday"' + (di === 0 ? " open" : "") + '><summary><span class="chdate">' + esc(d) + '</span><span class="chcount">' + esc(counts) + '</span><span class="chev" aria-hidden="true"></span></summary><div class="chbody">' +
+        return '<details class="chday"><summary><span class="chdate">' + esc(d) + '</span><span class="chcount">' + esc(counts) + '</span><span class="chev" aria-hidden="true"></span></summary><div class="chbody">' +
           (added.length ? '<div class="chblock"><h3>New robots (' + added.length + ")</h3><div class=\"chips\">" + added.map(function (e) {
             return robot(e.robot) ? '<a class="tag new" href="#/robot/' + esc(e.robot) + '" title="' + esc(e.maker || "") + '">' + esc(e.name) + "</a>" : '<span class="tag">' + esc(e.name) + "</span>";
           }).join("") + "</div></div>" : "") +
@@ -424,7 +424,7 @@
   }
 
   function guideCard(g, i) {
-    return '<article class="card" style="--i:' + i + '"><span class="maker">' + esc(g.level) + "</span>" +
+    return '<article class="card gcard" style="--i:' + i + '"><span class="maker">' + esc(g.level) + "</span>" +
       '<h3><a class="title" href="#/guide/' + esc(g.id) + '">' + esc(g.title) + "</a></h3><p>" + esc(g.summary) + "</p></article>";
   }
 
