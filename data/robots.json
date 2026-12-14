@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "note": "One entry per robot. 'sources' are the maker's own pages (or the maker's press releases). 'other_sources' are not official and are labeled that way on the site. null = not published or not yet verified; the site shows it as unverified. price_usd is the lowest listed price ('from'); price_max_usd, when present, is the top of the listed range. Chinese prices are converted at about 7.1 yuan to the dollar, euro prices at about 1.17 dollars.",
   "robots": [
     {
@@ -41,7 +41,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -74,7 +74,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -85,14 +85,14 @@
       "country": "China",
       "form": "Bipedal",
       "availability": "For sale",
-      "availability_note": "Three versions: R1 Air, R1 and R1 EDU. Sold by Unitree and dealers worldwide.",
+      "availability_note": "Three versions: R1 Air, R1 and R1 EDU. Sold by Unitree's online shop and dealers worldwide; R1 EDU is through sales. Unitree's shop showed R1 Air (white) as backordered in December 2026.",
       "price_usd": 4900,
       "price_max_usd": 5900,
       "price_note": "Maker lists R1 Air at $4,900 and R1 at $5,900 (tax and shipping excluded); R1 EDU is quoted. US dealers list EDU set-ups from about $15,950.",
       "height_cm": 123,
       "weight_kg": 29,
       "battery_hours": 1,
-      "payload_kg": 2,
+      "payload_kg": null,
       "dof": 26,
       "software": {
         "languages": [
@@ -104,9 +104,10 @@
         "notes": "Secondary development (SDK access) needs the EDU version."
       },
       "summary": "Unitree's lightest and cheapest walking humanoid, built to be customized, with a quick-swap battery.",
-      "spec_note": "R1 Air: about 25 kg, 20 DoF, one camera. R1: about 29 kg, 26 DoF, stereo camera. R1 EDU: 26 to 40 DoF. Payload is about 2 kg per arm.",
+      "spec_note": "From Unitree's R1 page: all versions 123 cm tall, about 1 hour battery. R1 Air: about 27 kg, 20 DoF. R1: about 29 kg, 26 DoF. R1 EDU: about 29 kg, 26 to 40 DoF. Unitree does not list a payload; it gives the arm joint's maximum load as about 3 to 5 kg and says this varies a lot with arm posture.",
       "sources": [
-        "https://www.unitree.com/R1"
+        "https://www.unitree.com/R1",
+        "https://shop.unitree.com/products/unitree-r1"
       ],
       "other_sources": [
         "https://www.robotlab.com/store/unitree-r1-humanoid-robot/",
@@ -123,7 +124,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -168,7 +169,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -179,12 +180,12 @@
       "country": "China",
       "form": "Bipedal",
       "availability": "For sale",
-      "availability_note": "Sold in China; some overseas resellers list it, often backordered.",
+      "availability_note": "Sold in China; pre-orders passed 500 units at launch. Overseas dealers such as RBTX in Germany list it (6 to 8 week delivery, by inquiry).",
       "price_usd": 5500,
-      "price_note": "¥39,900 in China (about $5,500). Overseas resellers list it from about $9,000 to $18,000.",
+      "price_note": "¥39,900 in China at launch (about $5,500), per TMTPost; the same article also mentions ¥59,900, so the China price is not fully clear. German dealer RBTX lists €22,715 (about $26,600) excluding VAT and shipping.",
       "height_cm": 118,
       "weight_kg": 30,
-      "battery_hours": 1.5,
+      "battery_hours": 2,
       "payload_kg": 5,
       "dof": 18,
       "software": {
@@ -192,14 +193,17 @@
           "Python",
           "C++"
         ],
-        "ros2": false,
+        "ros2": null,
         "sdk": null,
-        "notes": "Linux control stack (RK3588s, optional Jetson Orin) with ROS, Python and C++ support reported. ROS 2 is not confirmed."
+        "notes": "Dealer says it works with Python, C++, ROS and Linux, with APIs for high- and low-level motion control. ROS 2 is not confirmed."
       },
       "summary": "A 118 cm athletic biped known for flips and a half-marathon podium, at a low price.",
-      "spec_note": "Battery 1 to 2 hours (48 V, 7 Ah, swappable). Payload about 5 kg is from third-party listings.",
+      "spec_note": "118 cm (RBTX spec table; press says about 1.2 m), 30 kg, 18 DoF, 48 V quick-swap battery with up to 2 hours, max payload 5 kg, from dealer RBTX (igus). Noetix's own site could not be found or checked.",
       "sources": [],
       "other_sources": [
+        "https://tmtpost.com/7497178.html",
+        "https://rbtx.de/en-GB/components/humanoid/noetix-robotics-n2",
+        "https://e.vnexpress.net/news/tech/tech-news/chinese-robotics-company-unveils-humanoid-priced-like-a-smartphone-4955407.html",
         "https://aiwiki.ai/wiki/noetix_robotics_n2",
         "https://robozaps.com/products/n2",
         "https://humanoidstore.co/robots/noetix-n2",
@@ -211,8 +215,8 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
+      "last_checked": "2026-12-14",
+      "status": "ok",
       "added": "2026-12-13"
     },
     {
@@ -246,7 +250,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -282,7 +286,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -311,7 +315,7 @@
         "notes": "Secondary development is on the EDU version."
       },
       "summary": "The affordable small humanoid for labs, schools, and serious hobbyists.",
-      "spec_note": "Price, weight, and battery are from Unitree's page. One Unitree page lists height as 1270 mm and another as 1320 mm. Payload, DoF, and SDK details come from a reseller and third-party docs.",
+      "spec_note": "From Unitree's G1 page (Dec 2026): 1320 mm tall, about 35 kg, 23 DoF (EDU 23 to 43), about 2 hours battery, arm max payload about 2 kg (EDU about 3 kg). Price from $13.5K for the base model; EDU is through sales. SDK details come from third-party docs.",
       "sources": [
         "https://www.unitree.com/g1"
       ],
@@ -332,7 +336,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok"
     },
     {
@@ -375,7 +379,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -412,7 +416,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -448,7 +452,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -492,7 +496,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -536,7 +540,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -572,7 +576,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -617,7 +621,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -654,7 +658,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -690,7 +694,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -735,7 +739,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -770,7 +774,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -806,7 +810,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -841,7 +845,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -875,7 +879,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok"
     },
     {
@@ -914,7 +918,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -949,7 +953,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -994,7 +998,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok"
     },
     {
@@ -1027,7 +1031,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1068,7 +1072,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1101,7 +1105,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1139,7 +1143,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok"
     },
     {
@@ -1182,7 +1186,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1225,7 +1229,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1236,23 +1240,25 @@
       "country": "Germany",
       "form": "Bipedal",
       "availability": "Pre-order",
-      "availability_note": "Gen 3.5 pre-orders opened at CES 2026 with a €100 deposit; deliveries planned from late 2026.",
+      "availability_note": "NEURA's 4NE1 page has a 'Reserve 4NE1' link. Gen 3.5 pre-orders opened in January 2026 with a €100 deposit and shipping planned by end of 2026. Gen 4 was unveiled in October 2026 and is being prepared for series production; no Gen 4 delivery date yet. NEURA also offers versions on wheels.",
       "price_usd": 114600,
-      "price_note": "€98,000 (about $114,600) for 1 to 19 units; €60,000 at fleet scale.",
+      "price_note": "€98,000 (about $114,600) was the online pre-order price for 4NE1 Gen 3.5 (January 2026), with a €100 deposit. No separate Gen 4 price has been published.",
       "height_cm": 180,
       "weight_kg": 80,
-      "battery_hours": 6,
-      "payload_kg": 15,
+      "battery_hours": null,
+      "payload_kg": 20,
       "dof": 55,
       "software": null,
       "summary": "German humanoid, 20% lighter than the previous generation, powered by NEURA's Neuron AI.",
-      "spec_note": "About 180 cm and 80 kg (third-party lists). 15 kg sustained payload; joints can lift up to 100 kg. Dual hot-swap batteries, 2.5 kWh. From HumanoidStore open data (CC BY 4.0), not yet confirmed by the maker: DOF, battery.",
+      "spec_note": "NEURA's 4NE1 page gives 180 cm, 80 kg, 10 to 20 kg payload and 5 km/h. Gen 4 is said to be 20% lighter than the previous generation, so 80 kg may be the older figure. 55 DoF is from Humanoid Press and HumanoidStore, not the maker. Battery runtime for Gen 4 is not published (about 6 hours was quoted for earlier generations).",
       "sources": [
         "https://neura-robotics.com/products/4ne1/",
         "https://neura-robotics.com/tum-robogym-munich-4ne1-gen4-launch/"
       ],
       "other_sources": [
         "https://mikekalil.com/blog/neura-robotics-4ne1-sales/",
+        "https://www.humanoid.press/database/neura-4ne1-gen-4/",
+        "https://interestingengineering.com/ai-robotics/neuras-lighter-humanoid-unveiled",
         "https://humanoidstore.co/robots/neura-4ne1",
         "https://humanoidstore.co/data"
       ],
@@ -1261,8 +1267,8 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review"
+      "last_checked": "2026-12-14",
+      "status": "ok"
     },
     {
       "id": "agility-digit-5",
@@ -1299,7 +1305,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok"
     },
     {
@@ -1343,7 +1349,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok"
     },
     {
@@ -1378,7 +1384,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok"
     },
     {
@@ -1419,7 +1425,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok"
     },
     {
@@ -1429,7 +1435,7 @@
       "country": "France",
       "form": "Bipedal",
       "availability": "Enterprise",
-      "availability_note": "Wandercraft reports 12 customers and use on a Renault production line.",
+      "availability_note": "Wandercraft reports 12 customers (September 2026). Its Calvin-40 page says first series deliveries are expected in the first half of 2027. Renault plans about ten robots in its plants by end of 2026 and 350 by end of 2027.",
       "price_usd": null,
       "price_note": "No public price.",
       "height_cm": null,
@@ -1439,12 +1445,15 @@
       "dof": null,
       "software": null,
       "summary": "French industrial humanoid built for heavy loads, made with Renault.",
-      "spec_note": "The pages checked give no numeric specs. The maker says it is designed for 8 to 22 hours of operation a day. From HumanoidStore open data (CC BY 4.0), not yet confirmed by the maker: payload.",
+      "spec_note": "Height, weight, DoF and battery are not published. Renault's article says Calvin is a walking robot with legs and carries 40 to 50 kg (in tests it lifts two tires, about 30 kg, at once). The maker says it is designed for 8 to 22 hours of operation a day.",
       "sources": [
         "https://www.wandercraft.eu/calvin",
         "https://en.wandercraft.eu/calvin-40"
       ],
       "other_sources": [
+        "https://www.renaultgroup.com/en/magazine/technology/calvin-a-new-generation-robot-is-born/",
+        "https://www.wandercraft.eu/articles/wandercraft-secures-12-calvin-40-customers-as-it-accelerates-commercial-dominance-in-industrial-humanoids",
+        "https://www.therobotreport.com/wandercraft-unveils-new-industrial-humanoid-renault/",
         "https://humanoidstore.co/robots/wandercraft-calvin-40",
         "https://humanoidstore.co/data"
       ],
@@ -1452,7 +1461,7 @@
       "guides": [
         "how-robots-learn"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-14",
       "status": "needs_review"
     },
     {
@@ -1486,7 +1495,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1528,7 +1537,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok"
     },
     {
@@ -1538,13 +1547,13 @@
       "country": "USA",
       "form": "Bipedal",
       "availability": "Not for sale",
-      "availability_note": "Used inside Tesla. Optimus V3 had still not been shown publicly as of December 2026. Musk says public sales should start by the end of 2027.",
+      "availability_note": "Used inside Tesla. Optimus V3 had still not been shown publicly as of early December 2026, and Tesla has not opened reservations. Musk expects useful robots at scale around late 2027.",
       "price_usd": null,
       "price_note": "No list price. Musk's long-term target is under $20,000 to $30,000 at scale (estimate).",
-      "height_cm": 173,
-      "weight_kg": 57,
+      "height_cm": null,
+      "weight_kg": null,
       "battery_hours": null,
-      "payload_kg": 20,
+      "payload_kg": null,
       "dof": null,
       "software": {
         "languages": [],
@@ -1553,22 +1562,23 @@
         "notes": "Closed system (Tesla FSD-derived AI). No public SDK."
       },
       "summary": "Tesla's mass-production humanoid, aimed at factory work first and homes later.",
-      "spec_note": "Tesla's own site does not publish a spec sheet. Height, weight, and payload come from non-official reports and should be treated as unconfirmed.",
+      "spec_note": "Tesla has not published Gen 3 specs and has not shown the robot. The only figure Musk has given is 22 DoF per hand. Earlier height, weight and payload figures were for older versions or unofficial, so they were removed.",
       "sources": [
         "https://www.tesla.com/master-plan-part-4",
         "https://www.tesla.com/we-robot"
       ],
       "other_sources": [
+        "https://teslanorth.com/2026/12/04/tesla-optimus-gen-3-humanoids-summit/",
+        "https://www.tikr.com/blog/musk-says-optimus-will-have-a-great-hand-no-demo-robot-has-optimus-v3-is-already-8-months-late",
         "https://humanoid.press/database/humanoid-press-database-tesla-optimus-3/",
-        "https://aiwiki.ai/wiki/tesla_optimus_gen_3",
-        "https://teslanorth.com/2026/12/04/tesla-optimus-gen-3-humanoids-summit/"
+        "https://aiwiki.ai/wiki/tesla_optimus_gen_3"
       ],
       "refresh": null,
       "guides": [
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "needs_review"
     },
     {
@@ -1600,7 +1610,7 @@
       "guides": [
         "how-robots-learn"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-14",
       "status": "ok"
     },
     {
@@ -1634,7 +1644,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1669,7 +1679,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13",
       "form": "Bipedal"
@@ -1714,7 +1724,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1749,43 +1759,8 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "clone-alpha",
-      "name": "Clone Alpha (Protoclone)",
-      "maker": "Clone Robotics",
-      "country": "Poland / USA",
-      "form": "Bipedal",
-      "availability": "Pre-order",
-      "availability_note": "Pre-orders for a first run of 279 units. Clone has not yet shown a fully working Clone Alpha.",
-      "price_usd": null,
-      "price_note": "No public price.",
-      "height_cm": 183,
-      "weight_kg": 60,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A humanoid moved by artificial muscles instead of motors, announced with very high joint counts.",
-      "spec_note": "Clone says its Protoclone prototype has over 200 DoF, over 1,000 artificial muscles and 206 polymer bones, and is about 6 ft tall. Weight is from HumanoidStore open data.",
-      "sources": [],
-      "other_sources": [
-        "https://humanoidstore.co/robots/clone-robotics-clone-alpha-protoclone",
-        "https://humanoidstore.co/data",
-        "https://www.maginative.com/article/meet-clone-alpha-a-humanoid-robot-built-with-synthetic-organs-and-artificial-muscles/",
-        "https://newatlas.com/robotics/clone-robotics-video-humanoid-robot"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "walking-policy-sim-first",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
       "added": "2026-12-13"
     },
     {
@@ -1819,7 +1794,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1834,20 +1809,21 @@
       "price_usd": null,
       "price_note": "No public price.",
       "height_cm": 170,
-      "weight_kg": 30,
-      "dof": 20,
-      "battery_hours": 3,
-      "payload_kg": 2,
+      "weight_kg": null,
+      "dof": null,
+      "battery_hours": null,
+      "payload_kg": null,
       "software": null,
       "summary": "A light full-size Chinese humanoid sold to businesses.",
-      "spec_note": "About 170 cm and 30-32 kg, with bionic tendon drive; walks up to about 9 km/h. Took bronze at the 2025 Beijing robot half-marathon. DoF is from HumanoidStore open data.",
+      "spec_note": "About 170 cm tall (all trackers agree). Weight is given as 30 kg (HumanoidStore) or 32 kg (humanoid.guide, Origin of Bots). DoF is given as 20 (HumanoidStore) or 30 (humanoid.guide). Runtime is given as 3 hours or 6 hours. Payload is not confirmed. Walks up to about 9 km/h. Took bronze at the April 2025 Beijing robot half-marathon. DroidUp's own site could not be checked.",
       "sources": [
         "https://www.droidup.com/"
       ],
       "other_sources": [
         "https://humanoidstore.co/robots/droidup-xingzhe-2",
         "https://humanoidstore.co/data",
-        "https://humanoid.guide/product/walker-2/"
+        "https://humanoid.guide/product/walker-2/",
+        "https://www.originofbots.com/news/walker-2-bronze-medal-drives-droidups-walker-3-evolution"
       ],
       "refresh": null,
       "guides": [
@@ -1855,7 +1831,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "needs_review",
       "added": "2026-12-13"
     },
@@ -1890,7 +1866,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13",
       "price_max_usd": 28000
@@ -1926,7 +1902,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1970,7 +1946,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1981,24 +1957,26 @@
       "country": "USA",
       "form": "Bipedal",
       "availability": "Not for sale",
-      "availability_note": "Unveiled November 2026 for heavy industry and defense; Foundation plans to lease it and scale production in 2027.",
+      "availability_note": "Unveiled November 2026 for heavy industry and defense. Foundation plans early production in the San Francisco Bay Area in early 2027 (several hundred units at first) and will lease it.",
       "price_usd": null,
-      "price_note": "Lease only; reported target about $75,000 a year.",
+      "price_note": "Lease only; expected about $75,000 per robot per year with a 100-unit minimum (reported, not yet shipping).",
       "height_cm": 183,
-      "weight_kg": 91,
+      "weight_kg": null,
       "dof": 29,
-      "battery_hours": null,
-      "payload_kg": 30,
+      "battery_hours": 6,
+      "payload_kg": 91,
       "software": null,
       "summary": "Foundation's announced next Phantom, with a higher payload.",
-      "spec_note": "About 6 ft and 200 lb with a sealed aluminum shell against dust and water (press). Payload and DoF are from HumanoidStore open data.",
+      "spec_note": "Interesting Engineering and Fast Company report a 200 lb (91 kg) walking payload and up to 6 hours of battery (less with heavy loads). About 6 ft tall per Origin of Bots (citing SF Standard). Robot weight is unclear: some reports call it a 200 lb machine, which may mix it up with the payload. DoF 29 is from HumanoidStore only.",
       "sources": [
         "https://foundation.bot/phantom"
       ],
       "other_sources": [
+        "https://interestingengineering.com/ai-robotics/us-foundation-phantom-mkii-humanoid-robot",
+        "https://fastcompany.com/91643258/foundation-future-industries-humanoid-robot-war",
+        "https://www.originofbots.com/news/foundations-phantom-mk-2-is-a-200-pound-aluminum-humanoid-hardened-for-factories-and-battlefields-with-a-lower-expected-lease-than-its-predecessor",
         "https://humanoidstore.co/robots/foundation-phantom-mk2",
-        "https://humanoidstore.co/data",
-        "https://fastcompany.com/91643258/foundation-future-industries-humanoid-robot-war"
+        "https://humanoidstore.co/data"
       ],
       "refresh": null,
       "guides": [
@@ -2006,7 +1984,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "needs_review",
       "added": "2026-12-13"
     },
@@ -2042,7 +2020,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2078,7 +2056,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2122,7 +2100,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2166,7 +2144,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2201,7 +2179,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2238,7 +2216,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2248,19 +2226,24 @@
       "maker": "KEENON Robotics",
       "country": "China",
       "availability": "Enterprise",
-      "availability_note": "Shown at WAIC in July 2025 working alongside KEENON's delivery robots; sold to service businesses.",
+      "availability_note": "Unveiled at WAIC in July 2025. KEENON has run pilot deployments with Shangri-La Hotels and Walmart; no general sale or price has been announced.",
       "price_usd": null,
       "price_note": "No public price.",
-      "height_cm": 175,
+      "height_cm": null,
       "weight_kg": 68,
       "dof": 43,
       "battery_hours": null,
       "payload_kg": null,
       "software": null,
       "summary": "A service humanoid from restaurant-robot maker KEENON.",
-      "spec_note": "KEENON has not published full specs; height, weight and DoF are from HumanoidStore open data.",
-      "sources": [],
+      "spec_note": "KEENON confirms it is bipedal but has not published specs. Height is given as 175 cm (HumanoidStore) or 170 cm (Grab a Robot). Weight 68 kg and 43 DoF are from trackers (they agree). Press says each arm has 7 DoF.",
+      "sources": [
+        "https://www.keenon.com/en/news/ksigpsreale2"
+      ],
       "other_sources": [
+        "https://www.aap.com.au/aapreleases/cision20250726ae35973",
+        "https://technode.com/2025/10/31/keenon-robotics-drives-intelligent-transformation-of-service-robot-technology/",
+        "https://www.grabarobot.com/robots/humanoid-robot/products/xman-f1/",
         "https://humanoidstore.co/robots/keenon-xman-f1",
         "https://humanoidstore.co/data",
         "https://www.prnewswire.com/in/news-releases/keenon-debuts-first-bipedal-humanoid-service-robot-at-waic-showcasing-role-specific-embodied-ai-solutions-302514419.html",
@@ -2271,7 +2254,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "needs_review",
       "added": "2026-12-13",
       "form": "Bipedal"
@@ -2284,21 +2267,23 @@
       "form": "Bipedal",
       "availability": "Enterprise",
       "availability_note": "Launched late October 2025 in a walking version and a wheeled version (Kuavo 5-W); Leju has delivered over 100 full-size humanoids.",
-      "price_usd": 42500,
-      "price_note": "No public price; trackers estimate about $38,000 to $42,500.",
-      "height_cm": 173,
-      "weight_kg": 63.5,
-      "dof": 41,
-      "battery_hours": 2,
+      "price_usd": null,
+      "price_note": "No public price. Tracker estimate: about $38,000 to $42,500.",
+      "height_cm": null,
+      "weight_kg": null,
+      "dof": null,
+      "battery_hours": 8,
       "payload_kg": 20,
       "software": null,
       "summary": "A full-size Chinese humanoid sold to businesses and labs.",
-      "spec_note": "Leju has not published a full spec sheet; height, weight and DoF are from HumanoidStore open data.",
+      "spec_note": "Leju says (via press) it runs more than 8 hours per charge and carries 20 kg (10 kg with both arms of the upper body). Height and weight differ between trackers: 173 cm and 63.5 kg (HumanoidStore, Origin of Bots) vs 168 cm and 55 kg (Humanoid Press); Leju says height is adjustable. DoF is given as 41 or 40. A wheeled version, Kuavo 5-W, also exists. Leju's own site was not checked.",
       "sources": [],
       "other_sources": [
+        "https://mikekalil.com/blog/leju-kuavo-5-humanoid-robot/",
+        "https://www.originofbots.com/news/leju-robotics-positions-kuavo-5-as-a-teleoperation-first-humanoid-for-factories-and-service-spaces",
+        "https://humanoid.press/database/www-humanoid-press-database-leju-kuavo-5-industrial-humanoid-robot/",
         "https://humanoidstore.co/robots/leju-kuavo-5",
         "https://humanoidstore.co/data",
-        "https://mikekalil.com/blog/leju-kuavo-5-humanoid-robot/",
         "https://aiwiki.ai/wiki/leju_robotics_kuavo_5"
       ],
       "refresh": null,
@@ -2307,7 +2292,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "needs_review",
       "added": "2026-12-13"
     },
@@ -2343,7 +2328,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2378,7 +2363,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13",
       "price_max_usd": 72000
@@ -2416,7 +2401,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2427,7 +2412,7 @@
       "country": "Israel",
       "form": "Bipedal",
       "availability": "Not for sale",
-      "availability_note": "Mobileye bought Mentee Robotics in February 2026; MenteeBot V3 is a development platform, not yet sold.",
+      "availability_note": "Mobileye agreed to buy Mentee Robotics in January 2026. MenteeBot V3 is not sold yet: first on-site proof-of-concept deployments with customers are planned for 2026, with series production and sales targeted for 2028.",
       "price_usd": null,
       "price_note": "No public price.",
       "height_cm": 175,
@@ -2437,11 +2422,14 @@
       "payload_kg": 25,
       "software": null,
       "summary": "An Israeli humanoid for homes and warehouses, announced.",
-      "spec_note": "Third-party lists give 175 cm, 70 kg, 40 DoF, 25 kg payload and 3 to 4 hours on hot-swap batteries; Mobileye has not published a spec sheet.",
+      "spec_note": "175 cm, 70 kg and 25 kg payload are from Israeli press (Ynet, Globes) based on Mentee's launch. Press counts 31 joints across the four limbs; 40 DoF (with hands) and 3 to 4 hours per hot-swap battery are from trackers only. Mobileye's product page gives no numbers.",
       "sources": [
-        "https://www.mobileye.com/products/mentee/"
+        "https://www.mobileye.com/products/mentee/",
+        "https://mobileye.com/news/mobileye-to-acquire-mentee-robotics-to-accelerate-physical-ai-leadership/"
       ],
       "other_sources": [
+        "https://www.ynetnews.com/tech-and-digital/article/hkwyqhezbg",
+        "https://en.globes.co.il/en/article-1001501983",
         "https://humanoidstore.co/robots/mentee-menteebot",
         "https://humanoidstore.co/data",
         "https://umatechnology.org/menteebot-v3-0-explained-specs-strong-grip-hands-ai-and-availability/"
@@ -2452,8 +2440,8 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
+      "last_checked": "2026-12-14",
+      "status": "ok",
       "added": "2026-12-13"
     },
     {
@@ -2487,7 +2475,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13",
       "form": "Bipedal"
@@ -2525,7 +2513,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2536,22 +2524,29 @@
       "country": "Spain",
       "form": "Bipedal",
       "availability": "For sale",
-      "availability_note": "Status from HumanoidStore open data.",
+      "availability_note": "Sold to research labs by quote ('Request a quote' on PAL's page). Configurable with different arm and torso options; a legs-only version is also offered.",
       "price_usd": null,
       "price_note": "Price on request from PAL Robotics.",
       "height_cm": 160,
-      "weight_kg": 55,
-      "dof": 28,
-      "battery_hours": 3,
-      "payload_kg": 5,
-      "software": null,
+      "weight_kg": 50,
+      "dof": 40,
+      "battery_hours": 4,
+      "payload_kg": 7,
+      "software": {
+        "languages": [],
+        "ros2": true,
+        "sdk": "ROS 2 (ros2_control), PAL OS",
+        "notes": "Runs Ubuntu LTS with ROS 2 LTS and PAL OS. Works with Isaac Lab, MuJoCo and Gazebo simulators."
+      },
       "summary": "PAL's light, agile walking robot for research.",
-      "spec_note": "PAL has not published a full spec sheet we could confirm; height, weight and DoF are from HumanoidStore open data. Runs Linux with ROS 2.",
-      "sources": [],
+      "spec_note": "From PAL's Kangaroo page: 1.60 m, 50 to 65 kg, 14 to 40 DoF depending on configuration, 6 DoF per leg, arm payload 3 to 7 kg each (25 to 30 kg with both arms), 976 Wh battery. PAL's 2025 datasheet for the legs-only versions gives 152 to 158 cm, 38 to 45 kg and up to 4 hours of battery.",
+      "sources": [
+        "https://pal-robotics.com/robot/kangaroo/",
+        "https://pal-robotics.com/wp-content/uploads/2025/07/2025-Datasheet_ENG_KANGAROO.pdf"
+      ],
       "other_sources": [
         "https://humanoidstore.co/robots/pal-kangaroo",
-        "https://humanoidstore.co/data",
-        "https://pal-robotics.com/robot/reem-c"
+        "https://humanoidstore.co/data"
       ],
       "refresh": null,
       "guides": [
@@ -2559,8 +2554,8 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
+      "last_checked": "2026-12-14",
+      "status": "ok",
       "added": "2026-12-13"
     },
     {
@@ -2602,7 +2597,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2646,7 +2641,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2657,19 +2652,27 @@
       "country": "China",
       "form": "Bipedal",
       "availability": "Enterprise",
-      "availability_note": "Sold to businesses only. Status from HumanoidStore open data.",
-      "price_usd": 100000,
-      "price_note": "No public price; trackers list about $100,000 (Adam SP) to $120,000 (Adam Lite).",
+      "availability_note": "Sold to businesses and labs. In July 2026 PNDbotics said it is speeding up mass production and deliveries, with hubs in Ningbo and Tianjin.",
+      "price_usd": null,
+      "price_note": "No public price from PNDbotics. Tracker estimate: about $100,000 (Adam SP) to $120,000 (Adam Lite).",
       "height_cm": 167,
       "weight_kg": 62,
       "dof": 41,
       "battery_hours": 2,
       "payload_kg": 5,
-      "software": null,
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": "PNDbotics SDK (PDS, PMC)",
+        "notes": "Maker material lists an SDK with low-level control, PDS and PMC software, and reinforcement learning with NVIDIA Isaac Gym."
+      },
       "summary": "PNDbotics' full-size walking humanoid.",
-      "spec_note": "167 cm, about 60 to 62 kg, up to 41 DoF with hands, walks with reinforcement-learning control (third-party lists).",
-      "sources": [],
+      "spec_note": "From PNDbotics' product material (World Robot Conference 2025): 167 cm, 60 or 62 kg, 25, 29 or 41 DoF by version (Lite, Standard, SP), 1188 Wh battery, SDK with low-level access. Press at WAIC 2026 quoted 43 DoF. Battery hours (2 h) and payload (5 kg) are from trackers only.",
+      "sources": [
+        "https://www.worldrobotconference.com/profile/robot/download/2025/06/26/宣传手册_20250626145500A209.pdf"
+      ],
       "other_sources": [
+        "https://autonews.gasgoo.com/articles/news/waic-2026-pndbotics-unveils-stair-climbing-robot-in-first-public-debut-2079203963885813760",
         "https://humanoidstore.co/robots/pndbotics-adam",
         "https://humanoidstore.co/data",
         "https://www.originofbots.com/robot/adam-sp-pndbotics",
@@ -2681,10 +2684,10 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
+      "last_checked": "2026-12-14",
+      "status": "ok",
       "added": "2026-12-13",
-      "price_max_usd": 120000
+      "price_max_usd": null
     },
     {
       "id": "pudu-d9",
@@ -2718,7 +2721,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2753,7 +2756,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2789,7 +2792,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13",
       "price_max_usd": 120000
@@ -2834,7 +2837,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2870,7 +2873,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2905,7 +2908,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13",
       "price_max_usd": 34000
@@ -2949,7 +2952,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2985,7 +2988,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -3028,7 +3031,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -3065,7 +3068,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13",
       "form": "Bipedal"
@@ -3103,7 +3106,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13",
       "price_max_usd": 2899
@@ -3115,19 +3118,27 @@
       "country": "China",
       "form": "Bipedal",
       "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
+      "availability_note": "UBTECH sells its Walker S robots to factories. For the S3, no order or delivery dates were announced at launch (Interesting Engineering: no wide deployment announced yet).",
       "price_usd": null,
       "price_note": "No public price.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
+      "height_cm": 174,
+      "weight_kg": 59.3,
+      "dof": 51,
+      "battery_hours": 8,
       "payload_kg": null,
-      "software": null,
-      "summary": "A walking (bipedal) humanoid by UBTECH Robotics from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": null,
+        "notes": "Runs a vision-language-action model, a self-improvement system called Thinker-RSI, and Co-Agent 3.0 so several robots can share tasks. 2,070 TOPS onboard computing."
+      },
+      "summary": "UBTECH's newest factory humanoid, shown on 29 November 2026. It walks on two legs at up to 2 m/s, and its batteries swap in about 30 seconds for up to 8 hours of work.",
+      "spec_note": "Height, weight, DOF and the 8-hour runtime come from launch coverage (Humanoids Daily, TechNode, Interesting Engineering) that quotes UBTECH. UBTECH's own product page did not list the S3 when checked (it shows S2, S1, S). Payload and price are not published.",
       "sources": [],
       "other_sources": [
+        "https://www.humanoidsdaily.com/news/ubtech-unveils-walker-s3-industrial-humanoid",
+        "https://technode.com/2026/11/30/ubtech-unveils-walker-s3-humanoid-with-eight-hour-battery-life/",
+        "https://interestingengineering.com/ai-robotics/ubtechs-walker-s3-humanoid",
         "https://humanoid.guide/humanoid-robots-database/"
       ],
       "refresh": null,
@@ -3135,7 +3146,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "needs_review",
       "added": "2026-12-13"
     },
@@ -3146,19 +3157,28 @@
       "country": "Vietnam",
       "form": "Bipedal",
       "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
+      "availability_note": "Sales are not confirmed. Trackers describe industrial testing, and humanoid.guide lists it as a prototype. If it is not being sold, it may need to come off the site.",
       "price_usd": null,
-      "price_note": "Tracker estimate: USD 75,000 – 100,000. Not a price from the maker.",
+      "price_note": "No public price. Tracker estimate: USD 75,000 (humanoid.guide).",
       "height_cm": null,
       "weight_kg": null,
       "dof": null,
       "battery_hours": null,
       "payload_kg": null,
-      "software": null,
-      "summary": "A walking (bipedal) humanoid by VinMotion from Vietnam.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": null,
+        "notes": "Trackers say it has on-device AI for motion planning, speaks Vietnamese and English, and uses a Qualcomm Dragonwing IQ10 processor. Not confirmed by the maker."
+      },
+      "summary": "Second-generation humanoid from VinMotion, part of Vietnam's Vingroup, shown at CES 2026. It walks on two legs, and in a promo video it lifted 40 kg.",
+      "spec_note": "Trackers disagree on size: Origin of Bots lists 165 cm and 75 kg, humanoid.guide lists about 160–165 cm and 60–75 kg. Payload is 40 kg in humanoid.press, but Origin of Bots says 40 kg per arm, and Mike Kalil calls the 40 kg lift a video demo, not a rated payload. So these are left empty. The maker site vinmotion.net could not be checked (fetch blocked). Sales are not confirmed: humanoid.guide lists it as a prototype, and Origin of Bots says it is in industrial testing.",
       "sources": [],
       "other_sources": [
+        "https://mikekalil.com/blog/vietnam-vinmotion-motion2-humanoid-robot/",
+        "https://humanoid.press/database/database-vinmotion-motion-2/",
+        "https://www.originofbots.com/news/vietnams-motion-2-robot-conquers-ces-with-autonomous-battery-swapping",
+        "https://humanoid.guide/product/motion-2/",
         "https://www.originofbots.com/humanoids"
       ],
       "refresh": null,
@@ -3166,7 +3186,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "needs_review",
       "added": "2026-12-13"
     },
@@ -3177,27 +3197,34 @@
       "country": "China",
       "form": "Bipedal",
       "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
+      "availability_note": "Trackers say it is sold on request (humanoid.guide: 'In production').",
       "price_usd": null,
-      "price_note": "Tracker estimate: USD 47,000. Not a price from the maker.",
+      "price_note": "No price from the maker. Tracker estimate: USD 47,000 (Origin of Bots, humanoid.guide).",
       "height_cm": null,
       "weight_kg": null,
       "dof": null,
       "battery_hours": null,
       "payload_kg": null,
-      "software": null,
-      "summary": "A walking (bipedal) humanoid by Yue Quan Bionics from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": null,
+        "notes": "Trackers list an NVIDIA Jetson Orin NX 16GB for AI and vision, and an Intel NUC12 i7 for motion control. No OS or SDK is named."
+      },
+      "summary": "A full-size two-legged humanoid from Yue Quan Bionics in China. Trackers list it at about 167 cm and 60 kg with 51 degrees of freedom.",
+      "spec_note": "Only trackers give specs (Origin of Bots, humanoid.guide, GrabaRobot): 167 cm, 60 kg, 51 DOF, 20 kg payload with both arms, about 2 h runtime. They agree with each other, but none cite a maker page, so the fields are left empty. The maker site yqbionics.com could not be checked (fetch blocked), and no reliable press was found.",
       "sources": [],
       "other_sources": [
-        "https://www.originofbots.com/robot/x-bot-yue-quan-bionics"
+        "https://www.originofbots.com/robot/x-bot-yue-quan-bionics",
+        "https://humanoid.guide/?p=19860",
+        "https://www.grabarobot.com/robots/humanoid-robot/products/x-bot/"
       ],
       "refresh": null,
       "guides": [
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "needs_review",
       "added": "2026-12-13"
     },
@@ -3208,27 +3235,34 @@
       "country": "USA",
       "form": "Bipedal",
       "availability": "Pre-order",
-      "availability_note": "Open for orders or reservations, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 9,999. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
+      "availability_note": "Trackers say it is open for reservations with a USD 200 deposit.",
+      "price_usd": 9999,
+      "price_note": "Starting price of USD 9,999 reported by The Gadgeteer, with a USD 200 deposit to reserve (per Origin of Bots). Not checked on the maker's site.",
+      "height_cm": 152,
+      "weight_kg": 34,
+      "dof": 23,
       "battery_hours": null,
       "payload_kg": null,
-      "software": null,
-      "summary": "A walking (bipedal) humanoid by StarBot Robotics from USA.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": null,
+        "notes": "Built for research. Supports NVIDIA Isaac simulation for sim-to-real and reinforcement learning. humanoid.guide says Linux/ROS-based on Jetson Orin, but the maker has not confirmed this."
+      },
+      "summary": "A 5-foot (about 152 cm) two-legged research humanoid from US startup StarBot, aimed at universities and R&D teams, starting at USD 9,999. StarBot also makes the smaller Spark and a separate wheeled robot, Nova.",
+      "spec_note": "The Gadgeteer (press) gives 5 ft, 23 DOF and USD 9,999. Weight (34 kg / 75 lb) comes from Origin of Bots and humanoid.guide. Runtime is unclear: Origin of Bots says 2–5 h, humanoid.guide says 5 h. Payload is not published. The maker site starbotusa.com could not be checked (fetch blocked).",
       "sources": [],
       "other_sources": [
-        "https://www.originofbots.com/robot/starbot-astra-starbot"
+        "https://the-gadgeteer.com/2026-11-07/starbot-spark-is-a-three-foot-humanoid-robot-built-in-the-us-for-7999/",
+        "https://www.originofbots.com/robot/starbot-astra-starbot",
+        "https://humanoid.guide/product/starbot-astra/"
       ],
       "refresh": null,
       "guides": [
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "needs_review",
       "added": "2026-12-13"
     },
@@ -3239,27 +3273,33 @@
       "country": "China",
       "form": "Bipedal",
       "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
+      "availability_note": "Trackers say it is available to buy from the maker ('In production').",
       "price_usd": null,
-      "price_note": "Tracker estimate: USD 70,000. Not a price from the maker.",
+      "price_note": "No price from the maker. Tracker estimate: USD 70,000 (Origin of Bots, humanoid.guide).",
       "height_cm": null,
       "weight_kg": null,
       "dof": null,
       "battery_hours": null,
       "payload_kg": null,
-      "software": null,
-      "summary": "A walking (bipedal) humanoid by Cyborg Robotics from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": null,
+        "notes": "Trackers list Cyborg's OMCI whole-body control system, a large-model chat hub, and a 275 TOPS perception computer. Not confirmed by the maker."
+      },
+      "summary": "A full-size two-legged humanoid from Cyborg Robotics in China. Trackers list it at about 180 cm with 62 degrees of freedom, including 16-DOF hands.",
+      "spec_note": "Only trackers give specs: 180 cm, 75 kg (SE) / 80 kg (PRO), 62 DOF, more than 20 kg payload with both arms, about 2 h runtime, hot-swap batteries. Origin of Bots and humanoid.guide agree, but there is no maker page or press confirmation, so the fields are left empty. The maker site is cyb-org.cn (not checked). humanoid.guide spells the name 'RO1'. Cyborg also makes the W01 (check that it is not a wheeled sister model before adding it).",
       "sources": [],
       "other_sources": [
-        "https://www.originofbots.com/robot/cyborg-r01-cyborg-robotics"
+        "https://www.originofbots.com/robot/cyborg-r01-cyborg-robotics",
+        "https://humanoid.guide/?p=19406"
       ],
       "refresh": null,
       "guides": [
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "needs_review",
       "added": "2026-12-13"
     },
@@ -3270,27 +3310,37 @@
       "country": "Vietnam",
       "form": "Bipedal",
       "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
+      "availability_note": "Sales are not confirmed. The maker presents it for industrial work, and humanoid.press calls it 'near-commercial'. If it is not being sold, it may need to be set to Not for sale or removed.",
       "price_usd": null,
-      "price_note": "Tracker estimate: USD 150,000 – 300,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
+      "price_note": "No public price.",
+      "height_cm": 178,
+      "weight_kg": 85,
       "dof": null,
       "battery_hours": null,
       "payload_kg": null,
-      "software": null,
-      "summary": "A walking (bipedal) humanoid by VinRobotics from Vietnam.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": null,
+        "notes": "VinRobotics built its own whole-body AI control, using reinforcement-learning walking, two onboard edge computers, and VR-headset teleoperation. Some of the base technology is to be open-sourced. humanoid.press mentions ROS2 and a Python/C++ SDK, but the maker has not confirmed this."
+      },
+      "summary": "VinRobotics' third-generation humanoid from Vietnam (Vingroup), shown at ICRA and COMPUTEX in June 2026. It stands 178 cm, walks on two legs with reinforcement-learning control, and handles loads of 6–8 kg.",
+      "spec_note": "Height and weight come from VinRobotics' own blog. The 6–8 kg load and 'more than 31 actuators' come from the Vingroup press release (via Interesting Engineering and Thomasnet). Exact DOF is not published. humanoid.press guesses 40–50 DOF and 2–4 h runtime, which is not confirmed. Two legs: the maker's blog is about its walking gait and walking speed, and humanoid.press says bipedal. Sales are not confirmed.",
+      "sources": [
+        "https://vinrobotics.net/blog/vin-robotics-humanoid-robots-reaching-human-level-walking-speed",
+        "https://vingroup.net/en/news/detail/6949/vinrobotics-lan-dau-trinh-dien-nguoi-may-make-in-vietnam-tai-loat-su-kien-cong-nghe-quoc-te"
+      ],
       "other_sources": [
-        "https://www.originofbots.com/humanoids"
+        "https://interestingengineering.com/ai-robotics/vietnam-vr-h3-humanoid-robot-industrial-grade",
+        "https://www.thomasnet.com/insights/vinrobotics-vr-h3-humanoid-robot/",
+        "https://humanoid.press/database/humanoid-press-database-vr-h3/"
       ],
       "refresh": null,
       "guides": [
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "needs_review",
       "added": "2026-12-13"
     },
@@ -3301,19 +3351,29 @@
       "country": "China",
       "form": "Bipedal",
       "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
+      "availability_note": "Mass production was planned for Q4 2026 (Interesting Engineering). Price and shipping dates were not confirmed when checked.",
       "price_usd": null,
-      "price_note": "Tracker estimate: USD 12,000 – 25,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
+      "price_note": "No price confirmed yet. Tracker estimate: USD 12,000 – 25,000.",
+      "height_cm": 135,
+      "weight_kg": 39,
+      "dof": 24,
+      "battery_hours": 3,
       "payload_kg": null,
-      "software": null,
-      "summary": "A walking (bipedal) humanoid by Shanghai RoboParty from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
+      "software": {
+        "languages": [
+          "Python",
+          "C++"
+        ],
+        "ros2": true,
+        "sdk": "Open-source stack on GitHub (RP1_firmware, roboparty_deploy, RP1_description, roboparty_train)",
+        "notes": "Runs PartyOS with the UFO reinforcement-learning framework. Uses ROS 2 for deployment and Isaac Lab or MuJoCo for training. Most of it is open source, but the actuator firmware is not."
+      },
+      "summary": "An open-source two-legged humanoid from Shanghai RoboParty, 135 cm tall and about 39 kg. A Pro version with 30 DOF weighs about 41 kg.",
+      "spec_note": "Specs come from CNX Software, which cites the maker's product page and docs: 1.35 m, about 39 kg (Pro about 41 kg), 24 DOF (Pro 30, not counting hands), 10Ah hot-swap batteries, up to 3 h runtime. Payload is not published. Price and shipping were not confirmed at the time. The maker page roboparty.com/products/RP1 could not be checked (fetch blocked). RP1 follows RoboParty's earlier open-source ROBOTO ORIGIN.",
       "sources": [],
       "other_sources": [
+        "https://www.cnx-software.com/2026/10/23/roboparty-rp1-roboto-01-a-full-stack-open-source-humanoid-robot-with-up-to-30-degrees-of-freedom/",
+        "https://interestingengineering.com/ai-robotics/robopartys-rp1-open-source-humanoid-robotics",
         "https://www.originofbots.com/robot/rp1-roboparty"
       ],
       "refresh": null,
@@ -3321,7 +3381,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "needs_review",
       "added": "2026-12-13"
     },
@@ -3331,20 +3391,32 @@
       "maker": "Shanghai RoboParty",
       "country": "China",
       "form": "Bipedal",
-      "availability": "For sale",
-      "availability_note": "Listed for sale by humanoid robot trackers. Not yet confirmed on the maker's own site.",
+      "availability": "Pre-order",
+      "availability_note": "Open-source design you can build yourself. Press reports about 100 development-kit pre-orders and small-scale sales to education and research planned for 2026. No official sale price.",
       "price_usd": null,
-      "price_note": "Tracker estimate: USD 7,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
+      "price_note": "About USD 7,000 to build from parts (AlphaSignal, likely the parts cost). This is not a sale price.",
+      "height_cm": 125,
+      "weight_kg": 34,
+      "dof": 23,
       "battery_hours": null,
       "payload_kg": null,
-      "software": null,
-      "summary": "A walking (bipedal) humanoid by Shanghai RoboParty from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
+      "software": {
+        "languages": [
+          "Python",
+          "C++"
+        ],
+        "ros2": true,
+        "sdk": "Open source on GitHub (Roboparty/roboto_origin, GPLv3)",
+        "notes": "The whole stack is open: CAD, firmware, reinforcement-learning training in IsaacLab and MuJoCo, ROS 2 deployment, and an AMP-based running gait."
+      },
+      "summary": "RoboParty's open-source two-legged humanoid, 125 cm tall and 34 kg, released in January 2026. It can run at about 3 m/s but has no hands for picking things up. It is a research prototype that you build yourself.",
+      "spec_note": "Height and weight come from Humanoid Robotics Technology and AlphaSignal. The 23 DOF figure comes from AlphaSignal only. The press calls it a prototype, 'not an industrial-grade product'. About 100 development kits were pre-ordered. The newer RP1 replaces it, so it might be better to mention it inside the RP1 card than to keep a separate card.",
+      "sources": [
+        "https://github.com/Roboparty/roboto_origin"
+      ],
       "other_sources": [
+        "https://humanoidroboticstechnology.com/industry-news/roboparty-launches-origin-a-full-stack-open-source-bipedal-humanoid-robot/",
+        "https://alphasignal.ai/news/roboparty-s-roboto-origin-lets-anyone-build-a-running-humanoid-for-7-000.md",
         "https://www.originofbots.com/robot/robohead-roboparty"
       ],
       "refresh": null,
@@ -3352,7 +3424,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "needs_review",
       "added": "2026-12-13"
     },
@@ -3363,27 +3435,29 @@
       "country": "China",
       "form": "Bipedal",
       "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
+      "availability_note": "Origin of Bots lists it as available to buy, but humanoid.guide lists it as a prototype.",
       "price_usd": null,
-      "price_note": "Tracker estimate: USD 20,000 – 30,000. Not a price from the maker.",
+      "price_note": "No public price. Tracker estimate: USD 20,000 – 30,000.",
       "height_cm": null,
       "weight_kg": null,
       "dof": null,
       "battery_hours": null,
       "payload_kg": null,
       "software": null,
-      "summary": "A walking (bipedal) humanoid by Leju Robotics from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
+      "summary": "A two-legged humanoid from Leju Robotics in China, mainly for education and research.",
+      "spec_note": "Trackers disagree a lot. Origin of Bots: about 145 cm, 30–35 kg, 23–45 DOF depending on version. humanoid.guide: 145 cm, 40 kg, 40 DOF, listed as a prototype. humanoid.press: 22 DOF, about 6 kg shipping weight, runs on an AC adapter with ROS Kinetic (which sounds like a small older model). All say bipedal. The maker site lejurobot.com could not be checked (fetch blocked), so all fields are left empty.",
       "sources": [],
       "other_sources": [
-        "https://www.originofbots.com/robot/roban2-leju-robotics"
+        "https://www.originofbots.com/robot/roban2-leju-robotics",
+        "https://humanoid.guide/product/roban-2/",
+        "https://www.humanoid.press/database/humanoid-press-database-roban2/"
       ],
       "refresh": null,
       "guides": [
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "needs_review",
       "added": "2026-12-13"
     },
@@ -3394,19 +3468,27 @@
       "country": "China",
       "form": "Bipedal",
       "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
+      "availability_note": "Sales are not confirmed. RobotEra quotes on request, but trackers describe it as a research or demo platform with no published sales timeline.",
       "price_usd": null,
-      "price_note": "Tracker estimate: USD 50,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
+      "price_note": "No public price (quoted on request). Tracker estimate: USD 50,000.",
+      "height_cm": 171,
+      "weight_kg": 65,
       "dof": null,
       "battery_hours": null,
       "payload_kg": null,
-      "software": null,
-      "summary": "A walking (bipedal) humanoid by RobotEra from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": null,
+        "notes": "Uses RobotEra's own closed AI stack (ERA-42 model) and supports reinforcement and imitation learning. Live Science quotes 275 TOPS of computing from RobotEra's site."
+      },
+      "summary": "A full-size two-legged humanoid from Beijing's RobotEra. It became known for running at about 3.6 m/s (just over 8 mph) across the Gobi Desert wearing sneakers.",
+      "spec_note": "171 cm and 65 kg are from Live Science and match the trackers. DOF is unclear: trackers say 55 (including 12 per hand), while Live Science says 12. Payload (20 kg, Robozaps) and runtime (about 2 h, humanoid.press) come only from trackers. Robozaps calls it a demo and research platform, and humanoid.press says no commercial timeline has been published. The maker site robotera.com was not checked.",
       "sources": [],
       "other_sources": [
+        "https://www.livescience.com/technology/robotics/chinese-scientists-build-fastest-humanoid-robot-in-the-world-watch-it-run-across-the-gobi-desert",
+        "https://www.humanoid.press/database/humanoid-press-database-star1/",
+        "https://robozaps.com/products/star-1",
         "https://www.originofbots.com/humanoids"
       ],
       "refresh": null,
@@ -3414,7 +3496,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "needs_review",
       "added": "2026-12-13"
     },
@@ -3425,18 +3507,25 @@
       "country": "China",
       "form": "Bipedal",
       "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
+      "availability_note": "BXI's HKTDC trade listing offers it for sale, with custom/ODM versions and a production lead time of 30+ days.",
       "price_usd": null,
-      "price_note": "Tracker estimate: USD 40,000 – 60,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
+      "price_note": "No public price (quoted on request). Tracker estimate: USD 40,000 – 60,000 (research edition).",
+      "height_cm": 145,
+      "weight_kg": 37,
       "dof": null,
       "battery_hours": null,
       "payload_kg": null,
-      "software": null,
-      "summary": "A walking (bipedal) humanoid by BXI Robotics from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
+      "software": {
+        "languages": [],
+        "ros2": true,
+        "sdk": "Development kits for the robot, dexterous hand and teleoperation",
+        "notes": "The maker lists perception and walking algorithms and x86/ARM computing. Origin of Bots mentions an open ROS 2 and MuJoCo SDK."
+      },
+      "summary": "A 145 cm, 37 kg two-legged humanoid from BXI Robotics in China that can run, jump and do parkour. It was shown at the Hong Kong Electronics Fair, and custom builds are offered.",
+      "spec_note": "Height and weight come from BXI's own listing on HKTDC (145 cm, 37 kg, 60 joints controlled at 1000 Hz). Origin of Bots gives about 38 kg, 31 DOF without hands, 5 kg per arm and about 1 h of walking, but these are not confirmed by the maker. Total DOF is not stated by the maker.",
+      "sources": [
+        "https://www.hktdc.com/event/hkelectronicsfairse/en/product/1Z03P72ES"
+      ],
       "other_sources": [
         "https://www.originofbots.com/robot/elf-3-by-bxi-robotics"
       ],
@@ -3445,8 +3534,8 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
+      "last_checked": "2026-12-14",
+      "status": "ok",
       "added": "2026-12-13"
     },
     {
@@ -3456,28 +3545,36 @@
       "country": "China",
       "form": "Bipedal",
       "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
+      "availability_note": "Sold to businesses on request through the 'Purchase' contact on MagicLab's site.",
       "price_usd": null,
-      "price_note": "Tracker estimate: USD 110,000 – 150,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A walking (bipedal) humanoid by MagicLab from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
+      "price_note": "No public price. The maker's 'Purchase' button goes to a contact form. Tracker estimate: USD 110,000 – 150,000.",
+      "height_cm": 174,
+      "weight_kg": 70,
+      "dof": 42,
+      "battery_hours": 3,
+      "payload_kg": 7.5,
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": "MagicBot-Gen1_SDK",
+        "notes": "The maker supports custom development and over-the-air updates. No ROS 2 support is stated for this model."
+      },
+      "summary": "A 174 cm, 70 kg two-legged humanoid from MagicLab in China, built for factory work. It has 42 degrees of freedom and runs 3–5 hours on a charge.",
+      "spec_note": "All figures come from MagicLab's own page: 1740 mm, about 70 kg, 42 active DOF, 7.5 kg per arm (40 kg whole-body static load), 25 Ah / 1.35 kWh battery, 3–5 h runtime (3 h used as the low end), 3 h charging. Price is not published.",
+      "sources": [
+        "https://www.magiclab.top/en/human"
+      ],
       "other_sources": [
-        "https://www.originofbots.com/humanoids"
+        "https://www.originofbots.com/robot/magicbot-gen1-by-magiclab-details-specifications-rating",
+        "https://humanoid.guide/product/magicbot-gen1/"
       ],
       "refresh": null,
       "guides": [
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
+      "last_checked": "2026-12-14",
+      "status": "ok",
       "added": "2026-12-13"
     },
     {
@@ -3487,19 +3584,31 @@
       "country": "China",
       "form": "Bipedal",
       "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
+      "availability_note": "Sold through the RBTX marketplace with a usual delivery time of 3 weeks. The price is quoted on request.",
       "price_usd": null,
-      "price_note": "Tracker estimate: USD 99,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
+      "price_note": "No public price (quote on request from distributor RBTX). Tracker estimate: USD 99,000.",
+      "height_cm": 160,
+      "weight_kg": 57,
+      "dof": 28,
       "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A walking (bipedal) humanoid by Lumos Robotics from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
+      "payload_kg": 10,
+      "software": {
+        "languages": [
+          "Python",
+          "C++"
+        ],
+        "ros2": true,
+        "sdk": "Python and C++ SDKs, open APIs",
+        "notes": "Per RBTX: ROS/ROS2 support, NVIDIA Orin AGX (275 TOPS) onboard."
+      },
+      "summary": "A full-size two-legged humanoid from Lumos Robotics in China, 160 cm tall and 57 kg with 28 degrees of freedom. It is sold in Europe through the RBTX (igus) marketplace.",
+      "spec_note": "160 cm, 57 kg and 28 DOF come from Lumos's own model page (lumosrobot.github.io). The 10 kg payload, 2 m/s speed, ROS2 and SDKs come from the RBTX distributor listing. Neither page says legs or wheels, but humanoid.press describes full two-legged walking and running. Battery runtime is not published.",
+      "sources": [
+        "https://lumosrobot.github.io/lumosrobotics.github.io/contents/models.html"
+      ],
       "other_sources": [
+        "https://rbtx.de/en-GB/components/humanoid/lumos-lus2-humanoid-robot-28-dof",
+        "https://humanoid.press/database/humanoid-press-database-lus-2/",
         "https://www.originofbots.com/humanoids"
       ],
       "refresh": null,
@@ -3507,8 +3616,8 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
+      "last_checked": "2026-12-14",
+      "status": "ok",
       "added": "2026-12-13"
     },
     {
@@ -3518,19 +3627,26 @@
       "country": "USA",
       "form": "Bipedal",
       "availability": "For sale",
-      "availability_note": "Listed for sale by humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 19,990. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A walking (bipedal) humanoid by Faraday Future from USA.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
+      "availability_note": "Faraday Future opened orders at launch in February 2026 with first deliveries planned soon after, according to CleanTechnica. Current stock status not checked on the maker's site.",
+      "price_usd": 19990,
+      "price_note": "Starting price USD 19,990 as announced at launch (reported by CleanTechnica); an optional ecosystem skills package costs USD 3,000.",
+      "height_cm": 131,
+      "weight_kg": 39,
+      "dof": 30,
+      "battery_hours": 2,
+      "payload_kg": 9,
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": null,
+        "notes": "Dialogue AI said to support 50 languages, over-the-air updates, teleoperation by phone app and VR, add-on skill packages. Compute listed by a tracker as NVIDIA Jetson Orin NX."
+      },
+      "summary": "FF Master is a mid-size walking humanoid from car maker Faraday Future, pitched as an athletic companion robot. It was launched in February 2026 alongside the larger FF Futurist and the small FF Nova.",
+      "spec_note": "Price and open order book come from CleanTechnica's launch report. Height, weight, DoF, payload and runtime come only from the humanoid.press database; the maker's page (robotics.ff.com/us/ff-master/) could not be loaded, so these are unconfirmed. A smaller 'Master Mini' (95 cm, 19.5 kg, 22 DoF) is sold by retailer Wellbots; its link to FF Master is not confirmed.",
       "sources": [],
       "other_sources": [
+        "https://cleantechnica.com/2026/02/04/faraday-future-pushes-into-the-ai-future-with-three-new-robots/",
+        "https://humanoid.press/database/database-ff-master/",
         "https://www.originofbots.com/robot/ff-master-by-faraday-future-details-specifications-rating"
       ],
       "refresh": null,
@@ -3538,40 +3654,10 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "zeroth-jupiter",
-      "name": "Jupiter",
-      "maker": "Zeroth Robotics",
-      "country": "China",
-      "form": "Bipedal",
-      "availability": "Pre-order",
-      "availability_note": "Open for orders or reservations, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 89,999. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A walking (bipedal) humanoid by Zeroth Robotics from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/humanoids"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
+      "added": "2026-12-13",
+      "price_max_usd": null
     },
     {
       "id": "x-humanoid-tien-kung",
@@ -3580,27 +3666,38 @@
       "country": "China",
       "form": "Bipedal",
       "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
+      "availability_note": "Aimed at industrial and research customers as an open platform, but no sales terms or price were found from the maker.",
       "price_usd": null,
-      "price_note": "Tracker estimate: USD 41,000 – 125,000. Not a price from the maker.",
+      "price_note": "Tracker estimate: USD 41,000 (2.0) to 125,000 (3.0) from humanoid.guide. Not a price from the maker.",
       "height_cm": null,
       "weight_kg": null,
       "dof": null,
       "battery_hours": null,
       "payload_kg": null,
-      "software": null,
-      "summary": "A walking (bipedal) humanoid by X-Humanoid (Beijing Humanoid Robot Innovation Center) from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
+      "software": {
+        "languages": [],
+        "ros2": true,
+        "sdk": "Wise KaiWu (Huisi Kaiwu) platform",
+        "notes": "Built on the Wise KaiWu embodied AI platform with documentation, toolchains and a low-code environment; supports ROS2, MQTT and TCP/IP. X-Humanoid has open-sourced the robot body design, motion control framework, models, the RoboMIND dataset and ArtVIP simulation assets."
+      },
+      "summary": "Tien Kung is the full-size walking humanoid from Beijing's X-Humanoid innovation center; a Tien Kung Ultra version won a 2025 humanoid half-marathon. Version 3.0, launched in February 2026, adds touch-reactive whole-body control and more open hardware and software interfaces for industry use.",
+      "spec_note": "Software details come from X-Humanoid's 3.0 press release. No official size figures were found: humanoid.guide lists 3.0 at 169 cm, 62 kg, 43 DoF, 1.5-2 h, and 2.0 at 170 cm, 70-90 kg, 20 DoF, while humanoid.press says 3.0 specs are not published. These are left empty until the maker confirms them. UBTECH sells a related 'Walker TienKung' (172 cm, 61-73 kg, 21 or 42 DoF, ROS2) but its brochure does not mention X-Humanoid. The maker's site (x-humanoid.com) could not be loaded.",
+      "sources": [
+        "https://www.roboticstomorrow.com/content.php?post=26148"
+      ],
       "other_sources": [
-        "https://www.originofbots.com/humanoids"
+        "https://english.beijing.gov.cn/beijinginfo/sci/latesttrends/202602/t20260212_4511437.html",
+        "https://interestingengineering.com/ai-robotics/x-humanoid-robot-with-touch-motion-control",
+        "https://humanoid.guide/product/tien-kung-3-0/",
+        "https://humanoid.guide/product/tien-kung-2-0/",
+        "https://www.humanoid.press/database/humanoid-press-database-tiangong-3-0/"
       ],
       "refresh": null,
       "guides": [
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "needs_review",
       "added": "2026-12-13"
     },
@@ -3611,29 +3708,38 @@
       "country": "China",
       "form": "Bipedal",
       "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 20,500 – 21,000. Not a price from the maker.",
-      "height_cm": null,
+      "availability_note": "Sold through retailers (roboticscenter.ai lists it at USD 20,500 on backorder, 4-6 weeks) and by sales quote.",
+      "price_usd": 20500,
+      "price_note": "USD 20,500 retail listing at roboticscenter.ai (backorder). Origin of Bots lists USD 5,570-10,000. No price from the maker.",
+      "height_cm": 136,
       "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
+      "dof": 21,
+      "battery_hours": 1.5,
       "payload_kg": null,
-      "software": null,
-      "summary": "A walking (bipedal) humanoid by Noetix Robotics from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": null,
+        "notes": "Multimodal AI for speech, facial expression and movement with multilingual interaction; open interfaces for programming mentioned by trackers; no SDK or ROS2 details published."
+      },
+      "summary": "E1 is a 1.36 m walking humanoid from Beijing's Noetix Robotics with 21 degrees of freedom, a flexible waist and optional dexterous hands. It is aimed at reception, guiding and demo work and has won medals at humanoid robot games.",
+      "spec_note": "Height 136 cm, 21 DoF and 1-2 h runtime come from Noetix's own press release (battery_hours set to the 1.5 h midpoint). Weight is unclear: Origin of Bots says 36 kg, a retailer lists 36 kg total and 40 kg net, so it is left empty. Payload (5 kg per arm) is from trackers only. The maker's site (en.noetixrobotics.com) could not be loaded.",
+      "sources": [
+        "https://www.roboticstomorrow.com/content.php?post=25436"
+      ],
       "other_sources": [
-        "https://www.originofbots.com/humanoids"
+        "https://www.roboticscenter.ai/store/product/noetix-e1-robot/",
+        "https://www.originofbots.com/robot/e1-by-noetix-robotics-details-specifications-rating"
       ],
       "refresh": null,
       "guides": [
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "needs_review",
-      "added": "2026-12-13"
+      "added": "2026-12-13",
+      "price_max_usd": null
     },
     {
       "id": "westwood-bruce",
@@ -3642,29 +3748,39 @@
       "country": "USA",
       "form": "Bipedal",
       "availability": "For sale",
-      "availability_note": "Listed for sale by humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 8,890 – 15,290. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
+      "availability_note": "Sold by Westwood Robotics to labs and schools by sales quote; Origin of Bots notes the online store item showed out of stock.",
+      "price_usd": 14890,
+      "price_note": "USD 14,890 per unit at launch (TechEBlog), limited first batch of 10 units. Tracker range: USD 8,890-15,290.",
+      "height_cm": 70,
+      "weight_kg": 4.8,
+      "dof": 16,
+      "battery_hours": 0.33,
       "payload_kg": null,
-      "software": null,
-      "summary": "A walking (bipedal) humanoid by Westwood Robotics from USA.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
+      "software": {
+        "languages": [
+          "Python",
+          "C++"
+        ],
+        "ros2": true,
+        "sdk": null,
+        "notes": "Open-source research platform; Linux based, ROS2 compatible with Python/C++ per Origin of Bots. Not confirmed on the maker's page."
+      },
+      "summary": "BRUCE is a small 70 cm open-source bipedal humanoid from Westwood Robotics, built with compliant BEAR actuators for research and education. It can walk, run and jump and is meant as an affordable lab platform.",
+      "spec_note": "Height, 4.8 kg (10.6 lb), 3000 mAh battery with about 20 minutes of dynamic motion and launch price from TechEBlog. 16 DoF (5 per leg, 3 per arm) and ROS2/Python/C++ from Origin of Bots. The maker's page and spec sheet (westwoodrobotics.io) could not be loaded.",
       "sources": [],
       "other_sources": [
-        "https://www.originofbots.com/humanoids"
+        "https://www.techeblog.com/bruce-bipedal-robot-humanoid/",
+        "https://www.originofbots.com/robot/bruce-by-westwood-robotics-details-specifications-rating"
       ],
       "refresh": null,
       "guides": [
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "needs_review",
-      "added": "2026-12-13"
+      "added": "2026-12-13",
+      "price_max_usd": null
     },
     {
       "id": "westwood-themis",
@@ -3673,28 +3789,36 @@
       "country": "USA",
       "form": "Bipedal",
       "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
+      "availability_note": "Can be ordered from Westwood Robotics' website; price on request (TechEBlog, Robotics Summit).",
       "price_usd": null,
-      "price_note": "Tracker estimate: USD 150,000 – 250,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
+      "price_note": "Price on request from Westwood Robotics. Tracker estimate: USD 69,890 (humanoid.guide).",
+      "height_cm": 160,
+      "weight_kg": 36,
+      "dof": 40,
+      "battery_hours": 3,
       "payload_kg": null,
-      "software": null,
-      "summary": "A walking (bipedal) humanoid by Westwood Robotics from USA.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
+      "software": {
+        "languages": [],
+        "ros2": true,
+        "sdk": "AI-Augmented Humanoid OS (AOS)",
+        "notes": "Westwood's AOS handles whole-body control, navigation and vision-action planning, and supports control through LLMs, pseudo code and AI-assisted teleoperation; built on ROS per Humanoids Daily."
+      },
+      "summary": "THEMIS is a full-size general-purpose humanoid from Westwood Robotics in Los Angeles, built on its BEAR proprioceptive actuators with liquid cooling. It is aimed at research and industrial work and can walk while handling objects.",
+      "spec_note": "Height 160 cm, 36 kg, 40 DoF and up to 3 h on hot-swappable dual batteries come from Humanoids Daily (V2). humanoid.guide lists 32 kg and 15 kg payload, which are not confirmed. A newer Gen 2.5 has 7-DoF arms carrying over 5 kg each (TechEBlog). The maker's site could not be checked.",
       "sources": [],
       "other_sources": [
-        "https://www.originofbots.com/humanoids"
+        "https://www.humanoidsdaily.com/news/westwood-robotics-details-agile-themis-v2-humanoid-with-advanced-manipulation",
+        "https://www.techeblog.com/westwood-robotics-themis-gen-2-5-humanoid/",
+        "https://www.roboticssummit.com/westwood-robotics-debuting-next-gen-themis-humanoid/",
+        "https://humanoid.guide/product/themis-v2/"
       ],
       "refresh": null,
       "guides": [
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
+      "last_checked": "2026-12-14",
+      "status": "ok",
       "added": "2026-12-13"
     },
     {
@@ -3703,30 +3827,37 @@
       "maker": "MirrorMe Technology",
       "country": "China",
       "form": "Bipedal",
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 50,000 – 150,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
+      "availability": "Pre-order",
+      "availability_note": "Offered for pre-order by European retailer OpenELAB.",
+      "price_usd": 245700,
+      "price_note": "Retail listing at OpenELAB: EUR 209,998.95 incl. VAT (about USD 245,700). No price from the maker.",
+      "height_cm": 175,
+      "weight_kg": 75,
       "dof": null,
       "battery_hours": null,
       "payload_kg": null,
-      "software": null,
-      "summary": "A walking (bipedal) humanoid by MirrorMe Technology from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": "Open SDK",
+        "notes": "Retailer says it ships with an open SDK plus URDF and CAD files; not confirmed by the maker."
+      },
+      "summary": "Bolt is a full-size running humanoid from MirrorMe Technology (JingShi) and Zhejiang University, named after Usain Bolt. It set a speed record of 10 m/s for a full-size humanoid in early 2026.",
+      "spec_note": "Height 175 cm, 75 kg and 10 m/s top speed come from Shanghai government news. DoF, battery and payload are unconfirmed; the retailer lists 21-DoF hands and a 50 kg load, and gives speed as both 10 and 11 m/s. The maker's own site was not found.",
       "sources": [],
       "other_sources": [
-        "https://www.originofbots.com/humanoids"
+        "https://english.shanghai.gov.cn/en-Strength-Scitechcenter/20260205/c4515da210144576a026d17459953caf.html",
+        "https://openelab.io/products/mirrorme-bolt-full-size-humanoid-robot"
       ],
       "refresh": null,
       "guides": [
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "needs_review",
-      "added": "2026-12-13"
+      "added": "2026-12-13",
+      "price_max_usd": null
     },
     {
       "id": "matrix-robotics-matrix-3",
@@ -3735,60 +3866,38 @@
       "country": "China",
       "form": "Bipedal",
       "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 81,000 – 99,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
+      "availability_note": "Sold to businesses through an early access and partner program; about 1,000 orders reported and pilot deployments started in mid-2026.",
+      "price_usd": 81700,
+      "price_note": "From RMB 580,000 per unit (about USD 81,700), per Matrix Robotics' WAIC 2026 press release.",
+      "height_cm": 170,
+      "weight_kg": 65,
       "dof": null,
-      "battery_hours": null,
+      "battery_hours": 4,
       "payload_kg": null,
-      "software": null,
-      "summary": "A walking (bipedal) humanoid by Matrix Robotics (Matrix Hyperintelligence) from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": null,
+        "notes": "Proprietary neural network architecture and a general motion model trained on human motion capture; WAVE physical-world foundation model. No public SDK details."
+      },
+      "summary": "MATRIX-3 is the third-generation full-size walking humanoid from Shanghai's Matrix Robotics, with 27-DoF tendon-driven hands and full-body tactile skin. The company reports about 1,000 orders and began partner pilot deployments in mid-2026.",
+      "spec_note": "Height 170 cm, 65 kg, up to 4 h per session, 27-DoF hands and RMB 580,000 price come from the maker's WAIC 2026 press release. Whole-body DoF and payload are not published. Two-leg gait confirmed by Interesting Engineering.",
+      "sources": [
+        "https://www.malaymail.com/amp/news/money/mediaoutreach/2026/07/20/matrix-robotics-showcases-matrix-3-at-waic-2026-announces-wave-physical-world-foundation-model-upgrade-and-launches-global-partner-program/476898"
+      ],
       "other_sources": [
-        "https://www.originofbots.com/humanoids"
+        "https://interestingengineering.com/ai-robotics/china-humanoid-robot-moves-human-style",
+        "https://humanoidroboticstechnology.com/industry-news/matrix-robotics-launches-third-generation-humanoid-robot-matrix-3/"
       ],
       "refresh": null,
       "guides": [
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "generative-bionics-gene-01",
-      "name": "GENE.01",
-      "maker": "Generative Bionics",
-      "country": "Italy",
-      "form": "Bipedal",
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 90,000 – 150,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A walking (bipedal) humanoid by Generative Bionics from Italy.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/humanoids"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
+      "last_checked": "2026-12-14",
+      "status": "ok",
+      "added": "2026-12-13",
+      "price_max_usd": null
     },
     {
       "id": "naviai-navigator-2",
@@ -3797,28 +3906,34 @@
       "country": "China",
       "form": "Bipedal",
       "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
+      "availability_note": "Deployed with business users in smart retail and manufacturing; the center opened a factory in Ningbo to build hundreds of units (China Daily). No public price.",
       "price_usd": null,
-      "price_note": "Tracker estimate: USD 150,000 – 200,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A walking (bipedal) humanoid by Zhejiang Humanoid Robot Innovation Center from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
+      "price_note": "Tracker estimate: USD 150,000-200,000. Not a price from the maker.",
+      "height_cm": 165,
+      "weight_kg": 60,
+      "dof": 41,
+      "battery_hours": 2,
+      "payload_kg": 5,
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": null,
+        "notes": "275 TOPS onboard AI computing. humanoid.press describes a closed-source software stack."
+      },
+      "summary": "Navigator 2 is a 1.65 m walking humanoid from the Zhejiang Humanoid Robot Innovation Center in Ningbo, with 7-DoF arms and 275 TOPS of onboard AI. It is already used in retail and factories for sorting goods and applying coatings.",
+      "spec_note": "Height 165 cm, 60 kg, 7-DoF arms and 275 TOPS come from China Daily. Total 41 DoF, 5 kg arm payload and about 2 h runtime come only from humanoid.press and are unconfirmed. The maker's own site was not found.",
       "sources": [],
       "other_sources": [
-        "https://www.originofbots.com/humanoids"
+        "https://ningbo.chinadaily.com.cn/2025-08/13/c_1116619.htm",
+        "https://humanoid.press/database/robots-naviai-navigator-2/"
       ],
       "refresh": null,
       "guides": [
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
+      "last_checked": "2026-12-14",
+      "status": "ok",
       "added": "2026-12-13"
     },
     {
@@ -3827,59 +3942,37 @@
       "maker": "DEEP Robotics",
       "country": "China",
       "form": "Bipedal",
-      "availability": "Enterprise",
-      "availability_note": "Sold to businesses, according to humanoid robot trackers. Not yet confirmed on the maker's own site.",
+      "availability": "Discontinued",
+      "availability_note": "No public way to buy DR01; the maker now offers the DR02 instead.",
       "price_usd": null,
-      "price_note": "Tracker estimate: USD 150,000 – 200,000. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
+      "price_note": "No price published. Tracker estimate: USD 150,000-200,000. The successor DR02 is listed at RobotShop for USD 92,400.",
+      "height_cm": 170,
+      "weight_kg": 80,
       "dof": null,
       "battery_hours": null,
       "payload_kg": null,
-      "software": null,
-      "summary": "A walking (bipedal) humanoid by DEEP Robotics from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": null,
+        "notes": "AI-driven autonomous learning; no SDK details published."
+      },
+      "summary": "DR01 was the first walking humanoid from Hangzhou's DEEP Robotics, best known for quadruped robots, shown at the World Robot Conference in Beijing. It uses the company's own J60 and J100 joint motors.",
+      "spec_note": "Height 170 cm and 80 kg come only from Origin of Bots (unconfirmed). Robotics 24/7 confirms the debut but gives no figures. DR01 is no longer on DEEP Robotics' humanoid page, which now lists only the all-weather DR02 (IP66, 21 DoF, sold via RobotShop at USD 92,400).",
+      "sources": [
+        "https://deeprobotics.cn/en/wap/humanoid.html"
+      ],
       "other_sources": [
-        "https://www.originofbots.com/humanoids"
+        "https://www.robotics247.com/article/deep_robotics_unveils_first_humanoid_robot_at_world_robot_conference_in_beijing",
+        "https://www.originofbots.com/robot/dr01-by-deep-robotics-details-specifications-rating",
+        "https://www.robotshop.com/products/deep-robotics-dr02-industrial-all-weather-humanoid-robot"
       ],
       "refresh": null,
       "guides": [
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
-      "status": "needs_review",
-      "added": "2026-12-13"
-    },
-    {
-      "id": "engineai-sa01",
-      "name": "SA01",
-      "maker": "EngineAI",
-      "country": "China",
-      "form": "Bipedal",
-      "availability": "For sale",
-      "availability_note": "Listed for sale by humanoid robot trackers. Not yet confirmed on the maker's own site.",
-      "price_usd": null,
-      "price_note": "Tracker estimate: USD 5,295 – 5,400. Not a price from the maker.",
-      "height_cm": null,
-      "weight_kg": null,
-      "dof": null,
-      "battery_hours": null,
-      "payload_kg": null,
-      "software": null,
-      "summary": "A walking (bipedal) humanoid by EngineAI from China.",
-      "spec_note": "Found in humanoid robot trackers. Specs are not filled in yet: they are added once the maker's own page or reliable press confirms them.",
-      "sources": [],
-      "other_sources": [
-        "https://www.originofbots.com/humanoids"
-      ],
-      "refresh": null,
-      "guides": [
-        "how-robots-learn",
-        "safety-checklist"
-      ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "needs_review",
       "added": "2026-12-13"
     },
@@ -3912,13 +4005,2017 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-13",
+      "last_checked": "2026-12-14",
       "status": "ok",
       "added": "2026-12-13",
       "form": "Bipedal"
+    },
+    {
+      "id": "aimoga-mobo",
+      "name": "Mobo",
+      "maker": "AiMOGA Robotics (Chery)",
+      "country": "China",
+      "form": "Bipedal",
+      "availability": "Pre-order",
+      "availability_note": "Global pre-orders opened at the Oct 21, 2026 launch in Wuhu. No price or ship date yet. Mass production was planned for the end of 2026.",
+      "price_usd": null,
+      "price_max_usd": null,
+      "price_note": "No price announced. Tracker estimate: USD 3,000-8,000 (Origin of Bots).",
+      "height_cm": 90,
+      "weight_kg": null,
+      "dof": 22,
+      "payload_kg": null,
+      "battery_hours": null,
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": null,
+        "notes": "Runs AiMOGA's own MoAgent AI system (voice chat, object recognition, long-term memory). No developer SDK published."
+      },
+      "summary": "A 90 cm family companion humanoid from Chery's robot arm AiMOGA, with voice chat and memory of household members.",
+      "spec_note": "Height 0.9 m and 22 DoF are from launch press (Kosmo, KrASIA). Origin of Bots lists it as bipedal and about 18 kg, but press does not say outright that it walks on legs, so weight is left out. Battery and payload are not published.",
+      "sources": [],
+      "other_sources": [
+        "https://kr-asia.com/chery-moves-beyond-cars-as-aimoga-opens-global-preorders-for-home-humanoid-robot",
+        "https://www.kosmo.com.my/2026/10/23/aimoga-launches-global-robot-innovation-mobo-debuts-from-wuhu-empowering-homes-and-businesses/",
+        "https://cnnindonesia.com/otomotif/20260904172408-579-1400159/chery-bikin-robot-mobo-apa-saja-keahliannya",
+        "https://www.originofbots.com/robot/mobo-aimoga-robotics"
+      ],
+      "refresh": null,
+      "guides": [
+        "how-robots-learn",
+        "safety-checklist"
+      ],
+      "last_checked": "2026-12-14",
+      "status": "needs_review",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "smart-haven-juji",
+      "name": "JUJI Humanoid",
+      "maker": "Smart Haven (Siam Robot)",
+      "country": "Thailand",
+      "form": "Bipedal",
+      "availability": "For sale",
+      "availability_note": "Launched in Thailand in early December 2026. Sold through the siam robot online shop and TikTok Shop, per Origin of Bots. Not yet confirmed on the maker's own site.",
+      "price_usd": null,
+      "price_max_usd": null,
+      "price_note": "Kit prices listed by Origin of Bots (not checked on the maker site): Developer Base THB 45,000 (about $1,320, 12 DoF, legs only), Education Standard THB 150,000 (about $4,420, 18 DoF), Education Flagship THB 300,000 (about $8,840, 21 DoF).",
+      "height_cm": 52,
+      "weight_kg": 3.5,
+      "dof": 21,
+      "payload_kg": null,
+      "battery_hours": null,
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": null,
+        "notes": "Runs on an RDK X5, Orange Pi or Raspberry Pi board (NVIDIA Jetson optional). Origin of Bots says the software is on GitHub."
+      },
+      "summary": "A 52 cm walking education humanoid from Thailand, sold as kits from legs-only up to an AI-voice model with a camera.",
+      "spec_note": "Height 52 cm and weight 3.5 kg are marked confirmed by Origin of Bots, citing siamrobot.org. DoF 21 is the top Education Flagship kit. Battery is 12 V / 3 Ah; runtime is not published. The maker site and the ThaiPR launch release could not be fetched.",
+      "sources": [],
+      "other_sources": [
+        "https://www.originofbots.com/robot/juji-humanoid-smart-haven",
+        "https://www.originofbots.com/companies/models/smart-haven"
+      ],
+      "refresh": null,
+      "guides": [
+        "how-robots-learn",
+        "safety-checklist"
+      ],
+      "last_checked": "2026-12-14",
+      "status": "needs_review",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "casbot-02",
+      "name": "CASBOT 02",
+      "maker": "CASBOT",
+      "country": "China",
+      "form": "Bipedal",
+      "availability": "For sale",
+      "availability_note": "On sale on JD.com in China since June 2025. Also listed by RobotShop as an order-on-demand item.",
+      "price_usd": 46310,
+      "price_max_usd": null,
+      "price_note": "JD.com launch price 328,800 yuan (about $46,300). RobotShop lists $132,000 (reseller price; options may differ).",
+      "height_cm": 163,
+      "weight_kg": 50,
+      "dof": null,
+      "payload_kg": 1.5,
+      "battery_hours": 1.5,
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": null,
+        "notes": "275 TOPS onboard compute (Orin AGX control unit plus RK3588). Supports over-the-air updates, LLM voice chat, a preset action library and optional VR teleoperation. ROS 2 support not stated."
+      },
+      "summary": "A 1.63 m walking humanoid from Beijing-based CASBOT, the cheaper successor to CASBOT 01, sold online in China.",
+      "spec_note": "Height 163 cm, weight about 50 kg, 1.5 kg payload per arm and about 1.5 h battery are from the RobotShop listing. DoF differs: RobotShop says 29, humanoid.guide says 25, so it is left empty. Not yet checked on casbot.tech.",
+      "sources": [],
+      "other_sources": [
+        "https://en.tmtpost.com/post/7608182",
+        "https://www.robotshop.com/products/casbot-02-humanoid-robot",
+        "https://humanoid.guide/product/casbot-02/"
+      ],
+      "refresh": null,
+      "guides": [
+        "how-robots-learn",
+        "safety-checklist"
+      ],
+      "last_checked": "2026-12-14",
+      "status": "ok",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "yobotics-e1",
+      "name": "E1",
+      "maker": "Shandong YOBOTICS",
+      "country": "China",
+      "form": "Bipedal",
+      "availability": "Enterprise",
+      "availability_note": "Sold in China to universities, research institutes and developers, and also rented for events, per trackers. Not yet confirmed on the maker's own site.",
+      "price_usd": null,
+      "price_max_usd": null,
+      "price_note": "No official price. Tracker estimate: about USD 25,000 (humanoid.guide).",
+      "height_cm": 143,
+      "weight_kg": 44,
+      "dof": 21,
+      "payload_kg": null,
+      "battery_hours": null,
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": null,
+        "notes": "Offered as an open platform for research and development. Livox MID-360 lidar and RealSense D435i depth camera. SDK details not published."
+      },
+      "summary": "A 1.43 m running and stair-climbing humanoid from Shandong YOBOTICS, sold mainly to research and education buyers in China.",
+      "spec_note": "Height 143 cm, weight 44 kg and 21 DoF are from Origin of Bots and humanoid.guide. Top speed about 4 m/s, 30 cm steps and 20° slopes are confirmed by QQ News for the same 'Xingzhe Taishan' line. The maker site yobotics.cn could not be fetched.",
+      "sources": [],
+      "other_sources": [
+        "https://www.originofbots.com/robot/yobotics-e1-yobotics",
+        "https://humanoid.guide/product/yobotics-e1/",
+        "https://news.qq.com/rain/a/20260419A0519200"
+      ],
+      "refresh": null,
+      "guides": [
+        "how-robots-learn",
+        "safety-checklist"
+      ],
+      "last_checked": "2026-12-14",
+      "status": "needs_review",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "jaka-pi",
+      "name": "JAKA Pi",
+      "maker": "JAKA Robotics",
+      "country": "China",
+      "form": "Bipedal",
+      "availability": "Enterprise",
+      "availability_note": "Unveiled in China in June 2026. Sold by quote, per trackers; reportedly being readied for global markets. Not yet confirmed on the maker's own site.",
+      "price_usd": null,
+      "price_max_usd": null,
+      "price_note": "Price on request. Tracker estimates: about USD 25,000 (humanoid.guide); USD 15,000-35,000 (Origin of Bots).",
+      "height_cm": 122,
+      "weight_kg": 42,
+      "dof": 27,
+      "payload_kg": 3,
+      "battery_hours": null,
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": "Open SDK",
+        "notes": "Open SDK with full secondary-development access, app and remote control. Intel Core Ultra 7 'Fusion Brain' with EtherCAT motion control. ROS 2 support not stated."
+      },
+      "summary": "A 1.22 m walking humanoid from Chinese cobot maker JAKA, sold with an open SDK for research and development.",
+      "spec_note": "Height 122 cm, weight 42 kg, 27 DoF and 3 kg per arm are from trackers (humanoid.guide, Humanoid Press, Origin of Bots). Battery figures conflict (1.5-2 h vs 90-120 min), so they are left out. The maker site jaka.com was not checked.",
+      "sources": [],
+      "other_sources": [
+        "https://humanoid.guide/product/jaka-%CF%80",
+        "https://www.humanoid.press/database/database-jaka-pi/",
+        "https://www.originofbots.com/robot/jaka-pi-jaka-robotics"
+      ],
+      "refresh": null,
+      "guides": [
+        "how-robots-learn",
+        "safety-checklist"
+      ],
+      "last_checked": "2026-12-14",
+      "status": "needs_review",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "vbot-atom",
+      "name": "ATOM",
+      "maker": "Vbot",
+      "country": "China",
+      "form": "Bipedal",
+      "availability": "Pre-order",
+      "availability_note": "Opened for pre-orders at the World Robot Conference on Aug 21, 2026. humanoid.guide says deliveries were expected from the end of 2026.",
+      "price_usd": null,
+      "price_max_usd": null,
+      "price_note": "No ATOM price announced. (The 49,988 yuan price in the same Xinhua story is for Vbot's wheel-legged EDU-W model, not ATOM.) Tracker estimate: about USD 25,000 (humanoid.guide).",
+      "height_cm": 160,
+      "weight_kg": null,
+      "dof": 31,
+      "payload_kg": null,
+      "battery_hours": null,
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": null,
+        "notes": "Uses a D-Robotics (Digua) RDK S100P chip. Vbot ships over-the-air updates. No developer SDK published."
+      },
+      "summary": "A 1.6 m home and companion humanoid from Beijing's Vbot that walks on two legs, open for pre-order in China.",
+      "spec_note": "Height 160 cm, 180 cm arm span, 95 cm legs and 31 body DoF are from Xinhua. humanoid.guide lists 50 kg, but this is not confirmed by press, so it is left out. Battery and payload are not published.",
+      "sources": [],
+      "other_sources": [
+        "https://www.xinhuanet.com/auto/20260822/552eab20bbfb45aab48880b1878f7938/c.html",
+        "https://i.ifeng.com/c/8vnLwP4C2wE",
+        "https://humanoid.guide/product/vbot-atom/"
+      ],
+      "refresh": null,
+      "guides": [
+        "how-robots-learn",
+        "safety-checklist"
+      ],
+      "last_checked": "2026-12-14",
+      "status": "ok",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "cyan-orca-1",
+      "name": "Orca I",
+      "maker": "Cyan Robotics",
+      "country": "China",
+      "form": "Bipedal",
+      "availability": "For sale",
+      "availability_note": "Sold on JD.com in China, per tech press (Mike Kalil). Trackers showed it on backorder in early 2026. Not yet confirmed on the maker's own site.",
+      "price_usd": null,
+      "price_max_usd": null,
+      "price_note": "Reported JD.com price about USD 40,000-50,000 (Mike Kalil). Some trackers list $34,000.",
+      "height_cm": null,
+      "weight_kg": null,
+      "dof": null,
+      "payload_kg": null,
+      "battery_hours": null,
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": null,
+        "notes": "Uses an 'emotional gait' model for human-like walking. No SDK details published."
+      },
+      "summary": "A full-size walking humanoid from Shanghai Cyan Robotics, known for its human-like straight-knee gait, sold on JD.com.",
+      "spec_note": "Size data conflicts between trackers (145 cm / 42 kg / 28 DoF vs 160 cm / 50 kg / 40 DoF), so all are left empty. The maker is Shanghai Qingxin Yichuang Technology (Cyan), China.",
+      "sources": [],
+      "other_sources": [
+        "https://mikekalil.com/blog/cyans-orca-humanoid-robot-boasts-emotional-walking-gait/",
+        "https://aiwiki.ai/wiki/cyan_robotics_orca",
+        "https://humanoid.guide/product/orca/"
+      ],
+      "refresh": null,
+      "guides": [
+        "how-robots-learn",
+        "safety-checklist"
+      ],
+      "last_checked": "2026-12-14",
+      "status": "needs_review",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "glroad-laborer",
+      "name": "Laborer series (C1, M1)",
+      "maker": "Glroad",
+      "country": "China",
+      "form": "Bipedal",
+      "availability": "Enterprise",
+      "availability_note": "Laborer C1 is in production and has been used in shops, schools and on a Wuhan cruise ship; buyers contact the maker for procurement (trackers). The heavy-duty M1 was made in limited numbers for testing. Not yet confirmed on the maker's own site.",
+      "price_usd": null,
+      "price_max_usd": null,
+      "price_note": "No official price. Tracker estimate: C1 about USD 70,000 (humanoid.guide).",
+      "height_cm": 137,
+      "weight_kg": 38,
+      "dof": 21,
+      "payload_kg": null,
+      "battery_hours": 2,
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": null,
+        "notes": "C1 uses NVIDIA Orin NX compute. SDK and ROS 2 support not published."
+      },
+      "summary": "Wuhan Glroad's walking humanoids: the compact 1.37 m C1 for service work and the 1.87 m heavy-lifting M1.",
+      "spec_note": "Figures are for the C1 from trackers (Origin of Bots: 137.1 cm, 38 kg, 21 DoF, about 2 h per battery; humanoid.guide gives 138 cm). M1: about 187 cm and 86 kg, 50 kg two-arm carry (Origin of Bots); Mike Kalil reported an earlier Laborer at 1.8 m, 95 kg, 31 DoF. The maker site glroad.com could not be fetched.",
+      "sources": [],
+      "other_sources": [
+        "https://www.originofbots.com/companies/models/glroad",
+        "https://humanoid.guide/product/laborer-c1/",
+        "https://mikekalil.com/blog/wuhan-laborer-humanoid-robot/"
+      ],
+      "refresh": null,
+      "guides": [
+        "how-robots-learn",
+        "safety-checklist"
+      ],
+      "last_checked": "2026-12-14",
+      "status": "needs_review",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "hecbot-lumen",
+      "name": "Lumen series (S1, H1)",
+      "maker": "Guanggu Dongzhi (HECbot)",
+      "country": "China",
+      "form": "Bipedal",
+      "availability": "Enterprise",
+      "availability_note": "More than 100 Lumen robots delivered since early 2025 for research, education, guided tours and entertainment (Gasgoo). H1 is sold to organizations with prices on request.",
+      "price_usd": null,
+      "price_max_usd": null,
+      "price_note": "Price on request. Tracker estimate: H1 about USD 40,000 (humanoid.guide).",
+      "height_cm": 169,
+      "weight_kg": 69,
+      "dof": null,
+      "payload_kg": 2,
+      "battery_hours": 2,
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": null,
+        "notes": "Lidar and RGB-D obstacle avoidance. SDK and ROS 2 support not published."
+      },
+      "summary": "Wuhan HECbot's walking humanoids: the full-size 1.69 m H1 and the smaller 1.3 m S1 for care homes and exhibitions.",
+      "spec_note": "H1 figures (169 cm, about 69 kg, 40+ DoF, 2 kg payload, 700 Wh battery for about 2 h) are from Origin of Bots and humanoid.guide. S1 (Gasgoo press): 1.3 m, 35 kg, 40+ DoF, 1.8 m/s walking, 500 Wh battery for 2+ hours. Neither source gives an exact DoF.",
+      "sources": [],
+      "other_sources": [
+        "https://autonews.gasgoo.com/articles/market-industry/guang-gu-dong-zhi-unveils-photon-robot-lumen-s1-2020008232704008192",
+        "https://www.originofbots.com/robot/lumen-h1-hecbot",
+        "https://humanoid.guide/product/lumen-h1/"
+      ],
+      "refresh": null,
+      "guides": [
+        "how-robots-learn",
+        "safety-checklist"
+      ],
+      "last_checked": "2026-12-14",
+      "status": "needs_review",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "jcbot-jingchu",
+      "name": "JingChu 1",
+      "maker": "Hubei Jingchu (JCBOT)",
+      "country": "China",
+      "form": "Bipedal",
+      "availability": "Enterprise",
+      "availability_note": "In mass production since June 2025; buyers contact the maker for commercial procurement (trackers). Not yet confirmed on the maker's own site.",
+      "price_usd": null,
+      "price_max_usd": null,
+      "price_note": "No official price. Tracker estimate: about USD 35,000 (humanoid.guide).",
+      "height_cm": 170,
+      "weight_kg": 65,
+      "dof": 26,
+      "payload_kg": null,
+      "battery_hours": null,
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": null,
+        "notes": "Lidar, depth cameras and LLM voice chat. SDK and ROS 2 support not published."
+      },
+      "summary": "A 1.7 m walking humanoid from Wuhan's JCBOT, made in volume since mid-2025.",
+      "spec_note": "170 cm, 65 kg and 26 body DoF (plus 6-DoF hands) are from Origin of Bots and humanoid.guide. Battery is listed as both about 8 h and 2 h, so it is left out. JCBOT's Elf (165 cm) and Xiaochu (110 cm) are wheeled models and are not covered by this card. Maker site jingchurobot.cn was not checked.",
+      "sources": [],
+      "other_sources": [
+        "https://www.originofbots.com/companies/models/jcbot",
+        "https://humanoid.guide/product/jingchu/"
+      ],
+      "refresh": null,
+      "guides": [
+        "how-robots-learn",
+        "safety-checklist"
+      ],
+      "last_checked": "2026-12-14",
+      "status": "needs_review",
+      "added": "2026-12-14"
+    },
+    {
+      "form": "Bipedal",
+      "refresh": null,
+      "guides": [
+        "how-robots-learn",
+        "safety-checklist"
+      ],
+      "last_checked": "2026-12-14",
+      "id": "magiclab-magicbot-x1",
+      "name": "MagicBot X1",
+      "maker": "MagicLab",
+      "country": "China",
+      "availability": "Enterprise",
+      "availability_note": "Maker page has a Purchase button that leads to a sales contact form. No public price or delivery date.",
+      "price_usd": null,
+      "price_max_usd": null,
+      "price_note": "No official price. Tracker estimate: about $75,000 (humanoid.guide).",
+      "height_cm": 180,
+      "weight_kg": 70,
+      "dof": 31,
+      "payload_kg": null,
+      "battery_hours": null,
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": null,
+        "notes": "MagicLab's own full-stack software; no public SDK or ROS 2 details found."
+      },
+      "summary": "MagicBot X1 is MagicLab's full-size walking humanoid, about 180 cm tall. It is aimed at factory and public-space work and has hot-swappable batteries.",
+      "spec_note": "Height, weight, 31 DoF (head 2, arms 7 each, waist 3, legs 6 each) and dual 18Ah hot-swap battery from the maker page. humanoid.guide lists different figures (170 cm, 65 kg, 42 DoF incl. hands, 20 kg strength, ~4 h) which are not used. Payload and runtime not published by maker.",
+      "sources": [
+        "https://www.magiclab.top/en/x1"
+      ],
+      "other_sources": [
+        "https://autonews.gasgoo.com/articles/news/waic-2026-magiclab-launches-three-new-robot-products-embodied-intelligence-accelerates-entry-into-factories-and-public-scenarios-2079099620004175873",
+        "https://humanoid.guide/product/magicbot-x1/"
+      ],
+      "status": "ok",
+      "added": "2026-12-14"
+    },
+    {
+      "form": "Bipedal",
+      "refresh": null,
+      "guides": [
+        "how-robots-learn",
+        "safety-checklist"
+      ],
+      "last_checked": "2026-12-14",
+      "id": "keenon-xman-l1",
+      "name": "XMAN-L1",
+      "maker": "KEENON Robotics",
+      "country": "China",
+      "availability": "Enterprise",
+      "availability_note": "Press says KEENON moved it into commercial deployment for retail and hospitality. Sold through KEENON sales channels; no public price. Not yet confirmed on the maker's own site.",
+      "price_usd": null,
+      "price_max_usd": null,
+      "price_note": "No official price. Tracker estimate: $25,000-60,000 (Origin of Bots).",
+      "height_cm": 136,
+      "weight_kg": null,
+      "dof": 42,
+      "payload_kg": null,
+      "battery_hours": null,
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": null,
+        "notes": "Uses Doubao and Tencent language models for talking with people; 100 TOPS on-board compute."
+      },
+      "summary": "XMAN-L1 is a compact 136 cm walking humanoid from service-robot maker KEENON. It is made for greeting, guiding and talking with visitors in shops, hotels and public spaces.",
+      "spec_note": "Height, 42 DoF, 132 Nm knee torque and 100 TOPS from press (Gasgoo, ForkLog). Weight 38 kg appears only on Origin of Bots, so left null. Two-leg walking is implied by press (knee, per-leg power) and stated by Origin of Bots; maker page not read.",
+      "sources": [],
+      "other_sources": [
+        "https://autonews.gasgoo.com/articles/news/keenon-robotics-unveils-compact-humanoid-robot-xman-l1-2059600298526695424",
+        "https://forklog.com/en/keenon-unveils-xman-l1-service-robot/",
+        "https://aiweekly.co/alerts/keenon-xman-l1-delivers-42-dof-humanoid-to-market",
+        "https://www.originofbots.com/robot/xman-l1-by-keenon-robotics"
+      ],
+      "status": "needs_review",
+      "added": "2026-12-14"
+    },
+    {
+      "form": "Bipedal",
+      "refresh": null,
+      "guides": [
+        "how-robots-learn",
+        "safety-checklist"
+      ],
+      "last_checked": "2026-12-14",
+      "id": "lumos-nix",
+      "name": "NIX",
+      "maker": "Lumos Robotics",
+      "country": "China",
+      "availability": "For sale",
+      "availability_note": "Listed with Add to cart at a reseller (AIFitLab). Lumos also granted 100 free units to developers through Project EDGE in 2026. Not yet confirmed on the maker's own site.",
+      "price_usd": 20650,
+      "price_max_usd": null,
+      "price_note": "Reseller price (AIFitLab), not an official maker price.",
+      "height_cm": 89,
+      "weight_kg": 18,
+      "dof": 21,
+      "payload_kg": null,
+      "battery_hours": 2,
+      "software": {
+        "languages": [
+          "C++",
+          "Python"
+        ],
+        "ros2": null,
+        "sdk": "Lumos open SDK",
+        "notes": "Full-stack open SDK with C++ and Python (Humanoids Daily). RK3588 on board (~6 TOPS); bigger models run on external compute over Ethernet."
+      },
+      "summary": "NIX is a small, about 89 cm, bipedal humanoid from Lumos Robotics built for dynamic whole-body motion like dancing. It is aimed at developers and researchers.",
+      "spec_note": "Height 0.886 m, weight 18 kg and 21 DoF from Lumos's model page. Reseller lists 89 cm, 20 kg (without hands), 21 DoF, 331 Wh battery, about 2 h. Payload not published.",
+      "sources": [
+        "https://lumosrobot.github.io/lumosrobotics.github.io/contents/models.html"
+      ],
+      "other_sources": [
+        "https://aifitlab.com/collections/robot/products/lumos-nix-robot",
+        "https://www.humanoidsdaily.com/news/lumos-robotics-launches-project-edge-offering-100-free-humanoids-to-developers"
+      ],
+      "status": "needs_review",
+      "added": "2026-12-14"
+    },
+    {
+      "form": "Bipedal",
+      "refresh": null,
+      "guides": [
+        "how-robots-learn",
+        "safety-checklist"
+      ],
+      "last_checked": "2026-12-14",
+      "id": "rotaku-domo",
+      "name": "Domo",
+      "maker": "ROTAKU",
+      "country": "USA",
+      "availability": "Pre-order",
+      "availability_note": "Reservations open on Rotaku's site ($99 deposit); first production batches being prepared. Variants: Domo Basic, Domo Developer, Domo Plus Developer (130 cm, 35 kg, 25 DoF, $9,899).",
+      "price_usd": 2999,
+      "price_max_usd": 9899,
+      "price_note": "Basic $2,999, Developer $3,998, Plus Developer $9,899 (press).",
+      "height_cm": 90,
+      "weight_kg": 20,
+      "dof": 23,
+      "payload_kg": null,
+      "battery_hours": 2,
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": "Domo Developer SDK",
+        "notes": "Developer tier adds SDK, URDF files, simulation workflows and whole-body policy training tools; teleoperation kits optional."
+      },
+      "summary": "Domo is a low-cost, about 90 cm bipedal humanoid for developers and labs, starting at $2,999. A larger Plus version stands about 130 cm.",
+      "spec_note": "Height, weight, DoF, battery (~2 h, hot-swap) and prices from Robotics & Automation News and New Atlas; bipedal from Mike Kalil. Payload not published. Maker site rotaku.ai not read.",
+      "sources": [],
+      "other_sources": [
+        "https://roboticsandautomationnews.com/2026/05/26/rotaku-launches-domo-humanoid-robot-platform-starting-at-2999-for-developers/101878/",
+        "https://newatlas.com/ai-humanoids/rotaku-domo-affordable-humanoid-robot/",
+        "https://mikekalil.com/blog/rotaku-domo-humanoid-robot/"
+      ],
+      "status": "ok",
+      "added": "2026-12-14"
+    },
+    {
+      "form": "Bipedal",
+      "refresh": null,
+      "guides": [
+        "how-robots-learn",
+        "safety-checklist"
+      ],
+      "last_checked": "2026-12-14",
+      "id": "ubtech-walker-c",
+      "name": "Walker C",
+      "maker": "UBTECH Robotics",
+      "country": "China",
+      "availability": "Enterprise",
+      "availability_note": "Sold to businesses by quote: contact form on UBTECH's page; also listed on igus RBTX with fixed-price offer after a call.",
+      "price_usd": null,
+      "price_max_usd": null,
+      "price_note": "No public price.",
+      "height_cm": 163,
+      "weight_kg": 43,
+      "dof": 20,
+      "payload_kg": 5,
+      "battery_hours": 2,
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": null,
+        "notes": "Open APIs for enterprise integration and U-SLAM navigation (RBTX listing)."
+      },
+      "summary": "Walker C is UBTECH's 163 cm walking service humanoid for reception, guiding and exhibition work. It walks at up to 6 km/h and uses depth cameras for navigation.",
+      "spec_note": "Height, weight, 20 DoF, 48V 15Ah battery, about 2 h walking / 4 h standing and 5 kg per arm from UBTECH's page. Payload 5 kg is per arm.",
+      "sources": [
+        "https://www.ubtrobot.com/en/humanoid/products/walker-c"
+      ],
+      "other_sources": [
+        "https://rbtx.de/en-GB/components/humanoid/ubtech-walker-c-humanoid-robot-20-dof"
+      ],
+      "status": "ok",
+      "added": "2026-12-14"
+    },
+    {
+      "form": "Bipedal",
+      "refresh": null,
+      "guides": [
+        "how-robots-learn",
+        "safety-checklist"
+      ],
+      "last_checked": "2026-12-14",
+      "id": "noetix-dora",
+      "name": "Dora",
+      "maker": "Noetix Robotics",
+      "country": "China",
+      "availability": "Enterprise",
+      "availability_note": "Price on request. A reseller lists it in stock (subject to availability); humanoid.guide still calls it a prototype with purchase enquiries open. Not yet confirmed on the maker's own site.",
+      "price_usd": null,
+      "price_max_usd": null,
+      "price_note": "Price on request. Tracker estimate: about $10,000 (humanoid.guide).",
+      "height_cm": 100,
+      "weight_kg": 20,
+      "dof": 20,
+      "payload_kg": 5,
+      "battery_hours": null,
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": null,
+        "notes": "NVIDIA Jetson Orin on board; SDK details not published."
+      },
+      "summary": "Dora is a compact, about 1 m tall bipedal humanoid from Noetix Robotics. It has optional dexterous hands and is aimed at research and service use.",
+      "spec_note": "Height ~100 cm, 20 kg, 20 DoF (up to 26 with hands), 5 kg payload from reseller and trackers, not the maker site (en.noetixrobotics.com could not be read). Sales status conflicts between reseller (in stock) and humanoid.guide (prototype).",
+      "sources": [],
+      "other_sources": [
+        "https://www.americansatellite.us/Noetix-DORA-DORA-Universal-Humanoid-Robot.htm",
+        "https://humanoid.guide/product/dora",
+        "https://www.robozaps.com/products/dora"
+      ],
+      "status": "needs_review",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "superdroid-rocky",
+      "name": "Rocky",
+      "maker": "SuperDroid Robots",
+      "country": "USA",
+      "form": "Bipedal",
+      "availability": "For sale",
+      "availability_note": "Built to order in production batches from SuperDroid's web shop (Rocky and the cheaper sheet-metal Rocky Lite). A batch slot is charged when that batch goes into production; the quote tool shows the current lead time.",
+      "price_usd": null,
+      "price_max_usd": null,
+      "price_note": "The product page shows no dollar figure ('Buy - batch price' and a quote tool). An older SuperDroid humanoid landing page listed a $19,800 pre-order price ($75,000 MSRP, $4,980 deposit), but it describes a different set-up (multiple bases, 64 DOF), so it is not used here.",
+      "height_cm": 158,
+      "weight_kg": 45,
+      "dof": 22,
+      "payload_kg": null,
+      "battery_hours": null,
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": null,
+        "notes": "Raspberry Pi CM5 computer, CAN joint bus, open torque and position interfaces, bring-up support included. The buyer supplies the walking/control stack (RL or model-based). The page says ROS 2 users will find bring-up familiar but does not say ROS 2 ships with it. SuperDroid's own walking work is shown in a browser MuJoCo simulation."
+      },
+      "summary": "Rocky is a full-size two-legged robot platform built in West Chicago for walking, control and research work. It comes as hardware with quasi-direct-drive joints, and the buyer brings their own walking software.",
+      "spec_note": "Height (about 158 cm standing), mass class (about 45 kg) and 22 actuated joints (12 legs, 8 arms, 2 waist) are from SuperDroid's product page. Battery is a 48 V lithium pack with no runtime given; no payload rating. An older SuperDroid spec sheet (8+ h runtime, 15 lb payload, 64 DOF) seems to cover an earlier multi-base design and was not used. Price not published.",
+      "sources": [
+        "https://www.superdroidrobots.com/product/humanoid-robot-biped"
+      ],
+      "other_sources": [
+        "https://www.superdroidrobots.com/humanoid-biped-robot",
+        "https://superdroidrobots.com/product/rocky-specs.pdf"
+      ],
+      "refresh": null,
+      "guides": [
+        "how-robots-learn",
+        "safety-checklist"
+      ],
+      "last_checked": "2026-12-14",
+      "status": "ok",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "fourier-gr-1",
+      "name": "GR-1",
+      "maker": "Fourier",
+      "country": "China",
+      "form": "Bipedal",
+      "availability": "For sale",
+      "availability_note": "Listed on the RBTX (igus) marketplace with price on request and a usual delivery time of about 3 weeks. Fourier launched the production version in late 2023. Not yet confirmed on the maker's own site; Fourier may now treat GR-1 as replaced by GR-2/GR-3.",
+      "price_usd": null,
+      "price_max_usd": null,
+      "price_note": "Price on request (RBTX). No official price published.",
+      "height_cm": 165,
+      "weight_kg": 52,
+      "dof": 44,
+      "payload_kg": null,
+      "battery_hours": 1,
+      "software": {
+        "languages": [],
+        "ros2": true,
+        "sdk": null,
+        "notes": "Host PC runs Ubuntu 20.04 with ROS 2 (Fourier support docs). RBTX lists ROS2 and open APIs on an Intel i7 platform."
+      },
+      "summary": "GR-1 is Fourier's first full-size two-legged humanoid, launched in a production version in 2023. It is still offered through the RBTX marketplace for research and development.",
+      "spec_note": "Size 1650 mm, about 52 kg net, up to 44 DOF, 483 Wh battery for about 60 min (45 min walking) come from Fourier's support docs. RBTX and The Robot Report give 55 kg. Fourier docs give about 3 kg per hand; The Robot Report says it can carry up to 50 kg, so payload_kg is left empty.",
+      "sources": [
+        "https://support.fftai.com/en/docs/GR-X-Humanoid-Robot/GR1/GR-1_Introduction/"
+      ],
+      "other_sources": [
+        "https://rbtx.de/en-GB/components/humanoid/fourier-gr1-humanoid-robot-44-dof",
+        "https://www.therobotreport.com/fourier-intelligence-launches-production-version-of-gr-1-humanoid-robot/"
+      ],
+      "refresh": null,
+      "guides": [
+        "how-robots-learn",
+        "safety-checklist"
+      ],
+      "last_checked": "2026-12-14",
+      "status": "needs_review",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "zerith-z1",
+      "name": "Z1",
+      "maker": "Zerith Robotics",
+      "country": "China",
+      "form": "Bipedal",
+      "availability": "For sale",
+      "availability_note": "Sold through the RBTX (igus) marketplace, price on request, usual delivery about 3 weeks. Not yet confirmed on the maker's own site.",
+      "price_usd": null,
+      "price_max_usd": null,
+      "price_note": "Price on request (RBTX). Tracker estimate: $120,000 (humanoid.guide).",
+      "height_cm": 145,
+      "weight_kg": 33,
+      "dof": 21,
+      "payload_kg": null,
+      "battery_hours": null,
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": null,
+        "notes": "No software details on the RBTX listing. humanoid.guide guesses Linux/ROS compatibility (not confirmed)."
+      },
+      "summary": "Z1 is a 145 cm two-legged humanoid platform from Zerith Robotics, a Chinese company founded in 2025 that also makes the wheeled H1 hotel robot. It is sold to businesses and labs through RBTX.",
+      "spec_note": "Height 145 cm, 33 kg and 21 DOF are from the RBTX listing; RBTX partner page confirms it walks on two legs. humanoid.guide lists 27 DOF, 8 kg payload and about 2 h runtime (not confirmed). RBTX gives both 3 kg max payload and 1.5 kg per arm, so payload is left empty. Maker site (zerith.com) not read.",
+      "sources": [],
+      "other_sources": [
+        "https://rbtx.de/en-GB/components/humanoid/zerith-z1-humanoid-robot-21-dof",
+        "https://rbtx.de/en-GB/partners/zerith-robotics",
+        "https://humanoid.guide/product/zerith-z1/",
+        "https://humanoid.guide/welcome-zerith-z1-humanoid-robot/"
+      ],
+      "refresh": null,
+      "guides": [
+        "how-robots-learn",
+        "safety-checklist"
+      ],
+      "last_checked": "2026-12-14",
+      "status": "needs_review",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "ti5robot-t170a",
+      "name": "T170A",
+      "maker": "Ti5ROBOT (Titanium Tiger Robot Technology)",
+      "country": "China",
+      "form": "Bipedal",
+      "availability": "For sale",
+      "availability_note": "Offered by resellers (AIFITLAB with add-to-cart; Robotics Center on backorder with request-a-quote). Ti5 sells it as a 'humanoid robot reference solution' for integrators. Not yet confirmed on the maker's own site.",
+      "price_usd": null,
+      "price_max_usd": null,
+      "price_note": "Reseller AIFITLAB lists $120,000; Robotics Center asks for a quote. No official price.",
+      "height_cm": 170,
+      "weight_kg": 48,
+      "dof": 44,
+      "payload_kg": null,
+      "battery_hours": null,
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": null,
+        "notes": "Jetson Orin Nano 8G (upgradeable to AGX Orin 64G), CAN bus joints, URDF files included (reseller listing). humanoid.press calls the control stack closed-source."
+      },
+      "summary": "T170A is a 170 cm two-legged humanoid from Shanghai-based Ti5ROBOT, a maker of robot joints and drive systems. It debuted at Hannover Messe 2025 and is sold through resellers as a reference platform.",
+      "spec_note": "170 cm, 48 kg, 44 DOF (6 per leg, 7 per arm), 36 V 7.5 Ah battery come from reseller listings; humanoid.press also calls it a full biped (48-50 kg). Payload: 3 kg per arm (reseller) vs 5 kg (humanoid.press), left empty. Runtime not published. A newer T170V2.1 (175 cm, 58 kg, 42 DOF) was shown at Hannover Messe; its locomotion is not stated. Maker site ti5robot.com could not be read.",
+      "sources": [],
+      "other_sources": [
+        "https://aifitlab.com/products/ti5-robot-t170a-robot",
+        "https://www.roboticscenter.ai/ar/store/product/ti5-robot-t170a-robot",
+        "https://humanoid.press/database/humanoid-press-database-t170a/",
+        "https://manilatimes.net/2025/04/02/tmt-newswire/globenewswire/ti5robot-to-debut-new-humanoids-in-hannover-messe-2025/2084897",
+        "https://www.hannovermesse.de/produkt/t170v2-1/504979/N1566352"
+      ],
+      "refresh": null,
+      "guides": [
+        "how-robots-learn",
+        "safety-checklist"
+      ],
+      "last_checked": "2026-12-14",
+      "status": "needs_review",
+      "added": "2026-12-14"
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-14",
+      "robot": "unitree-r1",
+      "name": "R1",
+      "maker": "Unitree Robotics",
+      "type": "changed",
+      "changes": [
+        {
+          "field": "Payload",
+          "from": "2 kg",
+          "to": "?"
+        }
+      ],
+      "updated": [
+        "Availability note",
+        "Spec notes",
+        "Official sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "noetix-n2",
+      "name": "N2",
+      "maker": "Noetix Robotics",
+      "type": "changed",
+      "changes": [
+        {
+          "field": "Battery",
+          "from": "1.5 h",
+          "to": "2 h"
+        }
+      ],
+      "updated": [
+        "Availability note",
+        "Price details",
+        "Spec notes",
+        "Software",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "unitree-g1",
+      "name": "G1",
+      "maker": "Unitree Robotics",
+      "type": "changed",
+      "changes": [],
+      "updated": [
+        "Spec notes"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "neura-4ne1",
+      "name": "4NE1 Gen 4",
+      "maker": "NEURA Robotics",
+      "type": "changed",
+      "changes": [
+        {
+          "field": "Battery",
+          "from": "6 h",
+          "to": "?"
+        },
+        {
+          "field": "Payload",
+          "from": "15 kg",
+          "to": "20 kg"
+        }
+      ],
+      "updated": [
+        "Availability note",
+        "Price details",
+        "Spec notes",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "wandercraft-calvin-40",
+      "name": "Calvin-40",
+      "maker": "Wandercraft",
+      "type": "changed",
+      "changes": [],
+      "updated": [
+        "Availability note",
+        "Spec notes",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "tesla-optimus-gen3",
+      "name": "Optimus Gen 3",
+      "maker": "Tesla",
+      "type": "changed",
+      "changes": [
+        {
+          "field": "Height",
+          "from": "173 cm",
+          "to": "?"
+        },
+        {
+          "field": "Weight",
+          "from": "57 kg",
+          "to": "?"
+        },
+        {
+          "field": "Payload",
+          "from": "20 kg",
+          "to": "?"
+        }
+      ],
+      "updated": [
+        "Availability note",
+        "Spec notes",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "droidup-xingzhe-2",
+      "name": "Walker II (Xingzhe 2)",
+      "maker": "DroidUp",
+      "type": "changed",
+      "changes": [
+        {
+          "field": "Weight",
+          "from": "30 kg",
+          "to": "?"
+        },
+        {
+          "field": "Battery",
+          "from": "3 h",
+          "to": "?"
+        },
+        {
+          "field": "Payload",
+          "from": "2 kg",
+          "to": "?"
+        },
+        {
+          "field": "DOF",
+          "from": "20",
+          "to": "?"
+        }
+      ],
+      "updated": [
+        "Spec notes",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "foundation-phantom-mk2",
+      "name": "Phantom MK-2",
+      "maker": "Foundation",
+      "type": "changed",
+      "changes": [
+        {
+          "field": "Weight",
+          "from": "91 kg",
+          "to": "?"
+        },
+        {
+          "field": "Battery",
+          "from": "?",
+          "to": "6 h"
+        },
+        {
+          "field": "Payload",
+          "from": "30 kg",
+          "to": "91 kg"
+        }
+      ],
+      "updated": [
+        "Availability note",
+        "Price details",
+        "Spec notes",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "keenon-xman-f1",
+      "name": "XMAN-F1",
+      "maker": "KEENON Robotics",
+      "type": "changed",
+      "changes": [
+        {
+          "field": "Height",
+          "from": "175 cm",
+          "to": "?"
+        }
+      ],
+      "updated": [
+        "Availability note",
+        "Spec notes",
+        "Official sources",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "leju-kuavo-5",
+      "name": "Kuavo 5",
+      "maker": "Leju Robotics",
+      "type": "changed",
+      "changes": [
+        {
+          "field": "Price",
+          "from": "$42,500",
+          "to": "?"
+        },
+        {
+          "field": "Height",
+          "from": "173 cm",
+          "to": "?"
+        },
+        {
+          "field": "Weight",
+          "from": "63.5 kg",
+          "to": "?"
+        },
+        {
+          "field": "Battery",
+          "from": "2 h",
+          "to": "8 h"
+        },
+        {
+          "field": "DOF",
+          "from": "41",
+          "to": "?"
+        }
+      ],
+      "updated": [
+        "Price details",
+        "Spec notes",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "mentee-menteebot",
+      "name": "MenteeBot V3",
+      "maker": "Mentee Robotics (Mobileye)",
+      "type": "changed",
+      "changes": [],
+      "updated": [
+        "Availability note",
+        "Spec notes",
+        "Official sources",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "pal-kangaroo",
+      "name": "Kangaroo",
+      "maker": "PAL Robotics",
+      "type": "changed",
+      "changes": [
+        {
+          "field": "Weight",
+          "from": "55 kg",
+          "to": "50 kg"
+        },
+        {
+          "field": "Battery",
+          "from": "3 h",
+          "to": "4 h"
+        },
+        {
+          "field": "Payload",
+          "from": "5 kg",
+          "to": "7 kg"
+        },
+        {
+          "field": "DOF",
+          "from": "28",
+          "to": "40"
+        }
+      ],
+      "updated": [
+        "Availability note",
+        "Spec notes",
+        "Software",
+        "Official sources",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "pndbotics-adam",
+      "name": "Adam",
+      "maker": "PNDbotics",
+      "type": "changed",
+      "changes": [
+        {
+          "field": "Price",
+          "from": "$100,000",
+          "to": "?"
+        },
+        {
+          "field": "Top price",
+          "from": "$120,000",
+          "to": "?"
+        }
+      ],
+      "updated": [
+        "Availability note",
+        "Price details",
+        "Spec notes",
+        "Software",
+        "Official sources",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "ubtech-walker-s3",
+      "name": "Walker S3",
+      "maker": "UBTECH Robotics",
+      "type": "changed",
+      "changes": [
+        {
+          "field": "Height",
+          "from": "?",
+          "to": "174 cm"
+        },
+        {
+          "field": "Weight",
+          "from": "?",
+          "to": "59.3 kg"
+        },
+        {
+          "field": "Battery",
+          "from": "?",
+          "to": "8 h"
+        },
+        {
+          "field": "DOF",
+          "from": "?",
+          "to": "51"
+        }
+      ],
+      "updated": [
+        "Description",
+        "Availability note",
+        "Spec notes",
+        "Software",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "vinmotion-motion-2",
+      "name": "Motion 2",
+      "maker": "VinMotion",
+      "type": "changed",
+      "changes": [],
+      "updated": [
+        "Description",
+        "Availability note",
+        "Price details",
+        "Spec notes",
+        "Software",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "yuequan-x-bot",
+      "name": "X-Bot",
+      "maker": "Yue Quan Bionics",
+      "type": "changed",
+      "changes": [],
+      "updated": [
+        "Description",
+        "Availability note",
+        "Price details",
+        "Spec notes",
+        "Software",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "starbot-astra",
+      "name": "Astra",
+      "maker": "StarBot Robotics",
+      "type": "changed",
+      "changes": [
+        {
+          "field": "Price",
+          "from": "?",
+          "to": "$9,999"
+        },
+        {
+          "field": "Height",
+          "from": "?",
+          "to": "152 cm"
+        },
+        {
+          "field": "Weight",
+          "from": "?",
+          "to": "34 kg"
+        },
+        {
+          "field": "DOF",
+          "from": "?",
+          "to": "23"
+        }
+      ],
+      "updated": [
+        "Description",
+        "Availability note",
+        "Price details",
+        "Spec notes",
+        "Software",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "cyborg-r01",
+      "name": "CYBORG R01",
+      "maker": "Cyborg Robotics",
+      "type": "changed",
+      "changes": [],
+      "updated": [
+        "Description",
+        "Availability note",
+        "Price details",
+        "Spec notes",
+        "Software",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "vinrobotics-vr-h3",
+      "name": "VR-H3",
+      "maker": "VinRobotics",
+      "type": "changed",
+      "changes": [
+        {
+          "field": "Height",
+          "from": "?",
+          "to": "178 cm"
+        },
+        {
+          "field": "Weight",
+          "from": "?",
+          "to": "85 kg"
+        }
+      ],
+      "updated": [
+        "Description",
+        "Availability note",
+        "Price details",
+        "Spec notes",
+        "Software",
+        "Official sources",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "roboparty-rp1",
+      "name": "RP1",
+      "maker": "Shanghai RoboParty",
+      "type": "changed",
+      "changes": [
+        {
+          "field": "Height",
+          "from": "?",
+          "to": "135 cm"
+        },
+        {
+          "field": "Weight",
+          "from": "?",
+          "to": "39 kg"
+        },
+        {
+          "field": "Battery",
+          "from": "?",
+          "to": "3 h"
+        },
+        {
+          "field": "DOF",
+          "from": "?",
+          "to": "24"
+        }
+      ],
+      "updated": [
+        "Description",
+        "Availability note",
+        "Price details",
+        "Spec notes",
+        "Software",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "roboparty-roboto-origin",
+      "name": "ROBOTO ORIGIN",
+      "maker": "Shanghai RoboParty",
+      "type": "changed",
+      "changes": [
+        {
+          "field": "Availability",
+          "from": "For sale",
+          "to": "Pre-order"
+        },
+        {
+          "field": "Height",
+          "from": "?",
+          "to": "125 cm"
+        },
+        {
+          "field": "Weight",
+          "from": "?",
+          "to": "34 kg"
+        },
+        {
+          "field": "DOF",
+          "from": "?",
+          "to": "23"
+        }
+      ],
+      "updated": [
+        "Description",
+        "Availability note",
+        "Price details",
+        "Spec notes",
+        "Software",
+        "Official sources",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "leju-roban2",
+      "name": "ROBAN2",
+      "maker": "Leju Robotics",
+      "type": "changed",
+      "changes": [],
+      "updated": [
+        "Description",
+        "Availability note",
+        "Price details",
+        "Spec notes",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "robotera-star1",
+      "name": "STAR1",
+      "maker": "RobotEra",
+      "type": "changed",
+      "changes": [
+        {
+          "field": "Height",
+          "from": "?",
+          "to": "171 cm"
+        },
+        {
+          "field": "Weight",
+          "from": "?",
+          "to": "65 kg"
+        }
+      ],
+      "updated": [
+        "Description",
+        "Availability note",
+        "Price details",
+        "Spec notes",
+        "Software",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "bxi-elf-3",
+      "name": "Elf 3",
+      "maker": "BXI Robotics",
+      "type": "changed",
+      "changes": [
+        {
+          "field": "Height",
+          "from": "?",
+          "to": "145 cm"
+        },
+        {
+          "field": "Weight",
+          "from": "?",
+          "to": "37 kg"
+        }
+      ],
+      "updated": [
+        "Description",
+        "Availability note",
+        "Price details",
+        "Spec notes",
+        "Software",
+        "Official sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "magiclab-magicbot-gen1",
+      "name": "MagicBot Gen1",
+      "maker": "MagicLab",
+      "type": "changed",
+      "changes": [
+        {
+          "field": "Height",
+          "from": "?",
+          "to": "174 cm"
+        },
+        {
+          "field": "Weight",
+          "from": "?",
+          "to": "70 kg"
+        },
+        {
+          "field": "Battery",
+          "from": "?",
+          "to": "3 h"
+        },
+        {
+          "field": "Payload",
+          "from": "?",
+          "to": "7.5 kg"
+        },
+        {
+          "field": "DOF",
+          "from": "?",
+          "to": "42"
+        }
+      ],
+      "updated": [
+        "Description",
+        "Availability note",
+        "Price details",
+        "Spec notes",
+        "Software",
+        "Official sources",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "lumos-lus2",
+      "name": "LUS2",
+      "maker": "Lumos Robotics",
+      "type": "changed",
+      "changes": [
+        {
+          "field": "Height",
+          "from": "?",
+          "to": "160 cm"
+        },
+        {
+          "field": "Weight",
+          "from": "?",
+          "to": "57 kg"
+        },
+        {
+          "field": "Payload",
+          "from": "?",
+          "to": "10 kg"
+        },
+        {
+          "field": "DOF",
+          "from": "?",
+          "to": "28"
+        }
+      ],
+      "updated": [
+        "Description",
+        "Availability note",
+        "Price details",
+        "Spec notes",
+        "Software",
+        "Official sources",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "ff-master",
+      "name": "FF Master",
+      "maker": "Faraday Future",
+      "type": "changed",
+      "changes": [
+        {
+          "field": "Price",
+          "from": "?",
+          "to": "$19,990"
+        },
+        {
+          "field": "Height",
+          "from": "?",
+          "to": "131 cm"
+        },
+        {
+          "field": "Weight",
+          "from": "?",
+          "to": "39 kg"
+        },
+        {
+          "field": "Battery",
+          "from": "?",
+          "to": "2 h"
+        },
+        {
+          "field": "Payload",
+          "from": "?",
+          "to": "9 kg"
+        },
+        {
+          "field": "DOF",
+          "from": "?",
+          "to": "30"
+        }
+      ],
+      "updated": [
+        "Description",
+        "Availability note",
+        "Price details",
+        "Spec notes",
+        "Software",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "x-humanoid-tien-kung",
+      "name": "Embodied Tien Kung 2.0 / 3.0",
+      "maker": "X-Humanoid (Beijing Humanoid Robot Innovation Center)",
+      "type": "changed",
+      "changes": [],
+      "updated": [
+        "Description",
+        "Availability note",
+        "Price details",
+        "Spec notes",
+        "Software",
+        "Official sources",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "noetix-e1",
+      "name": "E1",
+      "maker": "Noetix Robotics",
+      "type": "changed",
+      "changes": [
+        {
+          "field": "Price",
+          "from": "?",
+          "to": "$20,500"
+        },
+        {
+          "field": "Height",
+          "from": "?",
+          "to": "136 cm"
+        },
+        {
+          "field": "Battery",
+          "from": "?",
+          "to": "1.5 h"
+        },
+        {
+          "field": "DOF",
+          "from": "?",
+          "to": "21"
+        }
+      ],
+      "updated": [
+        "Description",
+        "Availability note",
+        "Price details",
+        "Spec notes",
+        "Software",
+        "Official sources",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "westwood-bruce",
+      "name": "BRUCE",
+      "maker": "Westwood Robotics",
+      "type": "changed",
+      "changes": [
+        {
+          "field": "Price",
+          "from": "?",
+          "to": "$14,890"
+        },
+        {
+          "field": "Height",
+          "from": "?",
+          "to": "70 cm"
+        },
+        {
+          "field": "Weight",
+          "from": "?",
+          "to": "4.8 kg"
+        },
+        {
+          "field": "Battery",
+          "from": "?",
+          "to": "0.33 h"
+        },
+        {
+          "field": "DOF",
+          "from": "?",
+          "to": "16"
+        }
+      ],
+      "updated": [
+        "Description",
+        "Availability note",
+        "Price details",
+        "Spec notes",
+        "Software",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "westwood-themis",
+      "name": "THEMIS V2",
+      "maker": "Westwood Robotics",
+      "type": "changed",
+      "changes": [
+        {
+          "field": "Height",
+          "from": "?",
+          "to": "160 cm"
+        },
+        {
+          "field": "Weight",
+          "from": "?",
+          "to": "36 kg"
+        },
+        {
+          "field": "Battery",
+          "from": "?",
+          "to": "3 h"
+        },
+        {
+          "field": "DOF",
+          "from": "?",
+          "to": "40"
+        }
+      ],
+      "updated": [
+        "Description",
+        "Availability note",
+        "Price details",
+        "Spec notes",
+        "Software",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "mirrorme-bolt",
+      "name": "Bolt",
+      "maker": "MirrorMe Technology",
+      "type": "changed",
+      "changes": [
+        {
+          "field": "Availability",
+          "from": "Enterprise",
+          "to": "Pre-order"
+        },
+        {
+          "field": "Price",
+          "from": "?",
+          "to": "$245,700"
+        },
+        {
+          "field": "Height",
+          "from": "?",
+          "to": "175 cm"
+        },
+        {
+          "field": "Weight",
+          "from": "?",
+          "to": "75 kg"
+        }
+      ],
+      "updated": [
+        "Description",
+        "Availability note",
+        "Price details",
+        "Spec notes",
+        "Software",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "matrix-robotics-matrix-3",
+      "name": "MATRIX-3",
+      "maker": "Matrix Robotics (Matrix Hyperintelligence)",
+      "type": "changed",
+      "changes": [
+        {
+          "field": "Price",
+          "from": "?",
+          "to": "$81,700"
+        },
+        {
+          "field": "Height",
+          "from": "?",
+          "to": "170 cm"
+        },
+        {
+          "field": "Weight",
+          "from": "?",
+          "to": "65 kg"
+        },
+        {
+          "field": "Battery",
+          "from": "?",
+          "to": "4 h"
+        }
+      ],
+      "updated": [
+        "Description",
+        "Availability note",
+        "Price details",
+        "Spec notes",
+        "Software",
+        "Official sources",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "naviai-navigator-2",
+      "name": "NAVAI Navigator 2",
+      "maker": "Zhejiang Humanoid Robot Innovation Center",
+      "type": "changed",
+      "changes": [
+        {
+          "field": "Height",
+          "from": "?",
+          "to": "165 cm"
+        },
+        {
+          "field": "Weight",
+          "from": "?",
+          "to": "60 kg"
+        },
+        {
+          "field": "Battery",
+          "from": "?",
+          "to": "2 h"
+        },
+        {
+          "field": "Payload",
+          "from": "?",
+          "to": "5 kg"
+        },
+        {
+          "field": "DOF",
+          "from": "?",
+          "to": "41"
+        }
+      ],
+      "updated": [
+        "Description",
+        "Availability note",
+        "Price details",
+        "Spec notes",
+        "Software",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "deep-robotics-dr01",
+      "name": "DR01",
+      "maker": "DEEP Robotics",
+      "type": "changed",
+      "changes": [
+        {
+          "field": "Availability",
+          "from": "Enterprise",
+          "to": "Discontinued"
+        },
+        {
+          "field": "Height",
+          "from": "?",
+          "to": "170 cm"
+        },
+        {
+          "field": "Weight",
+          "from": "?",
+          "to": "80 kg"
+        }
+      ],
+      "updated": [
+        "Description",
+        "Availability note",
+        "Price details",
+        "Spec notes",
+        "Software",
+        "Official sources",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "aimoga-mobo",
+      "name": "Mobo",
+      "maker": "AiMOGA Robotics (Chery)",
+      "type": "added",
+      "text": "New robot added: Mobo by AiMOGA Robotics (Chery)."
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "smart-haven-juji",
+      "name": "JUJI Humanoid",
+      "maker": "Smart Haven (Siam Robot)",
+      "type": "added",
+      "text": "New robot added: JUJI Humanoid by Smart Haven (Siam Robot)."
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "casbot-02",
+      "name": "CASBOT 02",
+      "maker": "CASBOT",
+      "type": "added",
+      "text": "New robot added: CASBOT 02 by CASBOT."
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "yobotics-e1",
+      "name": "E1",
+      "maker": "Shandong YOBOTICS",
+      "type": "added",
+      "text": "New robot added: E1 by Shandong YOBOTICS."
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "jaka-pi",
+      "name": "JAKA Pi",
+      "maker": "JAKA Robotics",
+      "type": "added",
+      "text": "New robot added: JAKA Pi by JAKA Robotics."
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "vbot-atom",
+      "name": "ATOM",
+      "maker": "Vbot",
+      "type": "added",
+      "text": "New robot added: ATOM by Vbot."
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "cyan-orca-1",
+      "name": "Orca I",
+      "maker": "Cyan Robotics",
+      "type": "added",
+      "text": "New robot added: Orca I by Cyan Robotics."
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "glroad-laborer",
+      "name": "Laborer series (C1, M1)",
+      "maker": "Glroad",
+      "type": "added",
+      "text": "New robot added: Laborer series (C1, M1) by Glroad."
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "hecbot-lumen",
+      "name": "Lumen series (S1, H1)",
+      "maker": "Guanggu Dongzhi (HECbot)",
+      "type": "added",
+      "text": "New robot added: Lumen series (S1, H1) by Guanggu Dongzhi (HECbot)."
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "jcbot-jingchu",
+      "name": "JingChu 1",
+      "maker": "Hubei Jingchu (JCBOT)",
+      "type": "added",
+      "text": "New robot added: JingChu 1 by Hubei Jingchu (JCBOT)."
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "magiclab-magicbot-x1",
+      "name": "MagicBot X1",
+      "maker": "MagicLab",
+      "type": "added",
+      "text": "New robot added: MagicBot X1 by MagicLab."
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "keenon-xman-l1",
+      "name": "XMAN-L1",
+      "maker": "KEENON Robotics",
+      "type": "added",
+      "text": "New robot added: XMAN-L1 by KEENON Robotics."
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "lumos-nix",
+      "name": "NIX",
+      "maker": "Lumos Robotics",
+      "type": "added",
+      "text": "New robot added: NIX by Lumos Robotics."
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "rotaku-domo",
+      "name": "Domo",
+      "maker": "ROTAKU",
+      "type": "added",
+      "text": "New robot added: Domo by ROTAKU."
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "ubtech-walker-c",
+      "name": "Walker C",
+      "maker": "UBTECH Robotics",
+      "type": "added",
+      "text": "New robot added: Walker C by UBTECH Robotics."
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "noetix-dora",
+      "name": "Dora",
+      "maker": "Noetix Robotics",
+      "type": "added",
+      "text": "New robot added: Dora by Noetix Robotics."
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "superdroid-rocky",
+      "name": "Rocky",
+      "maker": "SuperDroid Robots",
+      "type": "added",
+      "text": "New robot added: Rocky by SuperDroid Robots."
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "fourier-gr-1",
+      "name": "GR-1",
+      "maker": "Fourier",
+      "type": "added",
+      "text": "New robot added: GR-1 by Fourier."
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "zerith-z1",
+      "name": "Z1",
+      "maker": "Zerith Robotics",
+      "type": "added",
+      "text": "New robot added: Z1 by Zerith Robotics."
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "ti5robot-t170a",
+      "name": "T170A",
+      "maker": "Ti5ROBOT (Titanium Tiger Robot Technology)",
+      "type": "added",
+      "text": "New robot added: T170A by Ti5ROBOT (Titanium Tiger Robot Technology)."
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "clone-alpha",
+      "name": "Clone Alpha (Protoclone)",
+      "maker": "Clone Robotics",
+      "type": "removed",
+      "text": "Clone Alpha (Protoclone) was removed from the list."
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "zeroth-jupiter",
+      "name": "Jupiter",
+      "maker": "Zeroth Robotics",
+      "type": "removed",
+      "text": "Jupiter was removed from the list."
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "generative-bionics-gene-01",
+      "name": "GENE.01",
+      "maker": "Generative Bionics",
+      "type": "removed",
+      "text": "GENE.01 was removed from the list."
+    },
+    {
+      "date": "2026-12-14",
+      "robot": "engineai-sa01",
+      "name": "SA01",
+      "maker": "EngineAI",
+      "type": "removed",
+      "text": "SA01 was removed from the list."
+    },
     {
       "date": "2026-12-13",
       "robot": "droidup-moya",
