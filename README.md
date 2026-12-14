@@ -63,9 +63,14 @@ Notes:
 
 ## Daily data refresh
 
-`.github/workflows/refresh.yml` runs `scripts/refresh.mjs` every day and commits any change to `data/robots.json`.
+Daily updates, two parts:
 
-- Only robots with a `refresh` block are checked. Today that is Unitree G1 (price) and Figure 03 (reachable check).
+- **Claude scheduled task, every day at about 6:00 AM Pacific.** Checks every robot's sources, searches for new humanoids you can buy, pre-order or lease, adds new robots with every field filled (null where the maker publishes nothing), then runs `scripts/changelog.mjs` and pushes. Needs the Claude GitHub App on this repo to push.
+- **GitHub Action** (`.github/workflows/refresh.yml`, 5:20 AM PST) runs `scripts/refresh.mjs` (prices from robots with a `refresh` block, with a check that skips a price that jumped more than 2x) and the changelog, as a backup.
+
+`scripts/changelog.mjs <old robots.json>` compares the data before and after any edit, writes one entry per robot that changed into `changelog` in `data/robots.json` (field, old value, new value; new robots get `added`), and stamps `updated` with today's Pacific date. The site shows the log at `#/updates`, the last few changes on each robot page, a **New** tag on robots added in the last 14 days, and the date in the footer links to the log.
+
+- Only robots with a `refresh` block are checked. Today that is Unitree G1 and Unitree R1 (price) and Figure 03 (reachable check). Prices with commas ("$4,900") are read correctly.
 - If a page can't be read or its layout changed, old values stay and the robot is flagged `needs_review`.
 - To add auto-updates for another robot, add a `refresh` block with `url` and a `price_regex`, then look at the run log.
 
@@ -76,7 +81,7 @@ Notes:
 
 ## Known limits (see the PRD open questions)
 
-- 13 robots from 12 makers (Unitree has G1 and H1). Each maker has one main entry.
+- 116 robots from 82 makers, checked 2026-12-13: everything you can buy, pre-order or lease, plus the big names not for sale yet. Robots from HumanoidStore open data (CC BY 4.0, credited on the site under `datasets` in `data/robots.json`) are marked `needs_review` until a maker's page confirms them; the daily check confirms a few each day. Each entry has `country`, `form` (Bipedal, Wheeled, Upper body, Multi-form) and, where a range is listed, `price_max_usd` next to `price_usd` (the lowest listed price).
 - Sources are the makers' own pages. Anything not official sits under "other_sources" and is labeled on the site.
 - Only some robots have automatic updates. Most maker sites have no data feed.
 - Many robots are marked "needs review": the maker has not published all specs, or only older-version numbers were found. Read each robot's `spec_note`.

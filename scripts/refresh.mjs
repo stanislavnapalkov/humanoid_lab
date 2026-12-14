@@ -5,7 +5,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 
 const FILE = new URL("../data/robots.json", import.meta.url);
-const today = new Date().toISOString().slice(0, 10);
+const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date());   // Pacific date, like the changelog
 const db = JSON.parse(await readFile(FILE, "utf8"));
 const report = [];
 
@@ -22,7 +22,13 @@ for (const r of db.robots) {
     if (r.refresh.price_regex) {
       const m = html.match(new RegExp(r.refresh.price_regex));
       if (m) {
-        const price = Math.round(parseFloat(m[1]) * (r.refresh.price_multiplier || 1));
+        const price = Math.round(parseFloat(m[1].replace(/,/g, "")) * (r.refresh.price_multiplier || 1));   // "4,900" reads as 4900
+        // a figure far from the last one is more likely a misread page than a real price change: keep the old one and flag it
+        if (r.price_usd && (price < r.price_usd * 0.5 || price > r.price_usd * 2)) {
+          r.status = "needs_review";
+          report.push(`${r.id}: read ${price}, kept ${r.price_usd} (change too large, check by hand)`);
+          continue;
+        }
         if (price !== r.price_usd) report.push(`${r.id}: price ${r.price_usd} -> ${price}`);
         r.price_usd = price;
         r.status = "ok";

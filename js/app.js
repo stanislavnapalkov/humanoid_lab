@@ -18,6 +18,55 @@
   // ---- value formatting: null shows as a red "?" (unverified)
   var UNK = '<span class="red">? unverified</span>';
   function money(v) { return v == null ? null : "$" + v.toLocaleString("en-US"); }
+  // a robot's price: one figure, or the listed range ("$13,500 to $73,900"); price_usd is always the lowest listed price
+  function priceText(r) {
+    if (r.price_usd == null) return null;
+    return r.price_max_usd && r.price_max_usd > r.price_usd ? money(r.price_usd) + " to " + money(r.price_max_usd) : money(r.price_usd);
+  }
+  function shortMoney(v) { return v >= 1000 ? "$" + (Math.round(v / 100) / 10).toString().replace(/\.0$/, "") + "K" : "$" + v; }
+  function cardPrice(r) {
+    if (r.price_usd == null) return null;
+    return r.price_max_usd && r.price_max_usd > r.price_usd ? "from " + shortMoney(r.price_usd) : money(r.price_usd);
+  }
+  function isNew(r) { return !!r.added && DATA.updated && (Date.parse(DATA.updated) - Date.parse(r.added)) / 864e5 <= 14; }
+  // one line per change: "Price $13,500 -> $14,900"
+  function changeLines(e) {
+    if (e.type !== "changed") return "<li>" + esc(e.text) + "</li>";
+    return e.changes.map(function (c) { return "<li><b>" + esc(c.field) + "</b> " + esc(c.from) + ' <span class="arrow">&rarr;</span> ' + esc(c.to) + "</li>"; }).join("") +
+      (e.updated && e.updated.length ? '<li class="meta">Updated: ' + esc(e.updated.join(", ")) + "</li>" : "");
+  }
+  // CC BY 4.0 asks for the publisher's name and a link wherever the data is used
+  function datasetCredit(r) {
+    var ds = (DATA.datasets || []).filter(function (d) { return !r || (r.other_sources || []).indexOf(d.url) !== -1; });
+    if (!ds.length) return "";
+    return '<p class="meta dscredit">' + (r ? "Some figures on this page come from " : "Includes data from ") + ds.map(function (d) {
+      return '<a href="' + esc(d.url) + '" rel="noopener" target="_blank">' + esc(d.publisher) + "</a>, licensed " + '<a href="' + esc(d.license_url) + '" rel="noopener license" target="_blank">' + esc(d.license) + "</a>";
+    }).join("; ") + ". Figures from open data are checked against the makers&rsquo; sites every day.</p>";
+  }
+  function robotChanges(r) {
+    var mine = (DATA.changelog || []).filter(function (e) { return e.robot === r.id; }).slice(0, 5);
+    if (!mine.length) return "";
+    return '<h2>Recent changes</h2><div class="chrobot">' + mine.map(function (e) {
+      return '<div class="chblock"><h3 class="meta">' + esc(e.date) + "</h3><ul class=\"chlist\">" + (e.type === "added" ? "<li>Added to HUMANOID//LAB.</li>" : changeLines(e)) + "</ul></div>";
+    }).join("") + '<p class="meta"><a href="#/updates">All changes &rarr;</a></p></div>';
+  }
+  function updatesPage() {
+    var log = DATA.changelog || [], byDay = {}, days = [];
+    log.forEach(function (e) { if (!byDay[e.date]) { byDay[e.date] = []; days.push(e.date); } byDay[e.date].push(e); });
+    main.innerHTML = "<h1>What changed</h1><p class=\"lead\">We check every robot's sources each morning. Last check: " + esc(DATA.updated || "?") +
+      ". New robots, prices, specs and availability changes are listed here by day.</p>" +
+      (days.length ? days.map(function (d) {
+        var list = byDay[d], added = list.filter(function (e) { return e.type === "added"; }), rest = list.filter(function (e) { return e.type !== "added"; });
+        return '<section class="chday"><h2>' + esc(d) + "</h2>" +
+          (added.length ? '<div class="chblock"><h3>New robots (' + added.length + ")</h3><div class=\"chips\">" + added.map(function (e) {
+            return robot(e.robot) ? '<a class="tag new" href="#/robot/' + esc(e.robot) + '" title="' + esc(e.maker || "") + '">' + esc(e.name) + "</a>" : '<span class="tag">' + esc(e.name) + "</span>";
+          }).join("") + "</div></div>" : "") +
+          rest.map(function (e) {
+            return '<div class="chblock"><h3>' + (robot(e.robot) ? '<a href="#/robot/' + esc(e.robot) + '">' + esc(e.name) + "</a>" : esc(e.name)) + ' <small class="meta">' + esc(e.maker || "") + "</small></h3><ul class=\"chlist\">" + changeLines(e) + "</ul></div>";
+          }).join("") + "</section>";
+      }).join("") : '<div class="empty">No changes logged yet.</div>');
+  }
+  function availClass(a) { return a === "For sale" ? "y" : a === "Pre-order" ? "p" : a === "Discontinued" ? "w" : ""; }
   function fmt(v, unit) { return v == null ? null : v + (unit || ""); }
   function langs(r) {
     if (!r.software) return null;
@@ -39,8 +88,10 @@
       DATA.community = res[2] || {};
       DATA.robots = res[0].robots;
       DATA.updated = res[0].updated;
+      DATA.changelog = res[0].changelog || [];
+      DATA.datasets = res[0].datasets || [];
       DATA.guides = res[1].guides;
-      document.getElementById("updated").textContent = "DATA UPDATED " + DATA.updated;
+      document.getElementById("updated").innerHTML = '<a href="#/updates" title="See what changed">DATA UPDATED ' + esc(DATA.updated) + "</a>";
     });
   }
 
@@ -264,7 +315,7 @@
     document.querySelectorAll("nav a").forEach(function (a) {
       a.classList.toggle("on", a.getAttribute("href") === "#/" + page);
     });
-    var views = { home: home, finder: finder, robots: robots, compare: compare, robot: robotPage, guides: guides, guide: guidePage, progress: progressPage, forum: forum, thread: threadPage, about: textPage("about"), contact: textPage("contact"), privacy: textPage("privacy"), terms: textPage("terms"), signin: signinPage, signout: signoutPage, signup: signupPage, account: accountPage, confirmed: confirmedPage, forgot: forgotPage, reset: resetPage };
+    var views = { home: home, finder: finder, robots: robots, compare: compare, robot: robotPage, updates: updatesPage, guides: guides, guide: guidePage, progress: progressPage, forum: forum, thread: threadPage, about: textPage("about"), contact: textPage("contact"), privacy: textPage("privacy"), terms: textPage("terms"), signin: signinPage, signout: signoutPage, signup: signupPage, account: accountPage, confirmed: confirmedPage, forgot: forgotPage, reset: resetPage };
     (views[page] || notFound)(parts[1]);
     window.scrollTo(0, 0);
     main.classList.remove("pgin"); void main.offsetWidth; main.classList.add("pgin");   // soft fade-in on every page change
@@ -279,6 +330,7 @@
     finder: ["Robot finder | HUMANOID//LAB", "Answer three quick questions and see which humanoid robots fit your budget, size and software."],
     robots: ["All robots | HUMANOID//LAB", "Every humanoid robot we track, with price, height, battery and software where it is published."],
     compare: ["Compare robots | HUMANOID//LAB", "Put up to three humanoid robots side by side. Unknown specs stay marked."],
+    updates: ["What changed | HUMANOID//LAB", "Every change to the robot list: new robots, prices, specs and availability, day by day."],
     robot: ["Robot specs | HUMANOID//LAB", "Specs, official sources and training guides for this humanoid robot."],
     guides: ["Training guides | HUMANOID//LAB", "Starter guides for learning to program and train humanoid robots."],
     guide: ["Guide | HUMANOID//LAB", "A step-by-step training guide for humanoid robots."],
@@ -440,7 +492,7 @@
     var sure = scored.filter(function (x) { return x.m === "yes"; }).sort(function (a, b) { return known(b.r) - known(a.r) || (a.r.availability === "For sale" ? 0 : 1) - (b.r.availability === "For sale" ? 0 : 1); });
     if (!sure.length) return '<p class="bm hint"><b>No sure match yet.</b> Try a higher budget or another language.</p>';
     var r = sure[0].r, a = finderAnswers, why = [];
-    if (a.budget !== "any") why.push(money(r.price_usd) + ", under $" + (+a.budget / 1000) + "K");
+    if (a.budget !== "any") why.push("from " + money(r.price_usd) + ", under $" + (+a.budget / 1000) + "K");
     if (a.height !== "any") why.push(r.height_cm + " cm");
     if (a.lang !== "any") why.push(a.lang);
     return '<a class="bm" href="#/robot/' + esc(r.id) + '"><span class="fl">Best match for you</span><b>' + esc(r.maker) + " " + esc(r.name) + '</b><span class="fmeta">' + esc(why.join(" · ")) + ". Open the spec sheet &rarr;</span></a>";
@@ -453,13 +505,14 @@
     return '<span class="mbadge" title="' + esc(maker) + '" aria-hidden="true">' + esc(t) + "</span>";
   }
   function robotCard(r, i, m, noPick) {
-    var tags = '<span class="tag ' + (r.availability === "For sale" ? "y" : "") + '">' + esc(r.availability) + "</span>" + (r.teardown ? '<span class="tag y" title="Has a 3D teardown">3D</span>' : "") +
+    var tags = (isNew(r) ? '<span class="tag new" title="Added ' + esc(r.added) + '">New</span>' : "") + '<span class="tag ' + availClass(r.availability) + '">' + esc(r.availability) + "</span>" + (r.teardown ? '<span class="tag y" title="Has a 3D teardown">3D</span>' : "") +
       (m === "unknown" ? '<span class="tag r" title="The maker has not published this yet">some answers unknown</span>' : "") +
       (r.status === "needs_review" ? '<span class="tag w" title="We are double-checking these specs">specs being checked</span>' : "");
     return '<article class="card rc" style="--i:' + i + '">' + makerBadge(r.maker) + '<span class="maker">' + esc(r.maker) + "</span>" +
       '<h3><a class="title" href="#/robot/' + esc(r.id) + '">' + esc(r.name) + "</a></h3><p>" + esc(r.summary) + "</p>" +
       '<div class="tags">' + tags + "</div>" +
-      '<div class="tags"><span class="tag">' + (money(r.price_usd) || "price ?") + "</span><span class=\"tag\">" + (fmt(r.height_cm, " cm") || "height ?") + "</span></div>" +
+      '<div class="tags"><span class="tag">' + (cardPrice(r) || "price ?") + "</span><span class=\"tag\">" + (fmt(r.height_cm, " cm") || "height ?") + "</span>" +
+      (r.country ? '<span class="tag" title="Country of the maker">' + esc(r.country) + "</span>" : "") + (r.form && r.form !== "Bipedal" ? '<span class="tag">' + esc(r.form) + "</span>" : "") + "</div>" +
       (noPick ? "" : '<label class="pick"><input type="checkbox" data-id="' + esc(r.id) + '"' + (picked.indexOf(r.id) > -1 ? " checked" : "") + "> Add to compare</label>") + "</article>";
   }
 
@@ -512,18 +565,44 @@
       return (x - y) * dir;
     });
   }
+  var robotFilter = { avail: "any" };
+  function countOpts(key, allLabel) {
+    var n = {};
+    DATA.robots.forEach(function (r) { if (r[key]) n[r[key]] = (n[r[key]] || 0) + 1; });
+    return [["any", allLabel]].concat(Object.keys(n).sort(function (a, b) { return n[b] - n[a] || a.localeCompare(b); }).map(function (k) { return [k, k + " (" + n[k] + ")"]; }));
+  }
   function robots() {
-    main.innerHTML = "<h1>All robots</h1><p class=\"lead\">" + DATA.robots.length + " humanoids tracked. Tick up to three to compare.</p>" +
-      '<div class="toolrow sortrow">' + selectField({ id: "robotsort", label: "Sort by", value: robotSort, options: SORTS }) + '<span class="meta" id="sortnote" aria-live="polite"></span></div>' +
-      '<div class="grid" id="rgrid"></div>' + compareBar();
+    main.innerHTML = "<h1>All robots</h1><p class=\"lead\">" + DATA.robots.length + " humanoids tracked, checked " + esc(DATA.updated || "") + ' (<a href="#/updates">what changed</a>). Tick up to three to compare.</p>' +
+      '<div class="availbtns" role="group" aria-label="Quick filter by availability">' + [["any", "All"], ["For sale", "For sale"], ["Pre-order", "Pre-order"], ["Enterprise", "Enterprise"], ["Not for sale", "Not for sale"]].map(function (b) {
+        var n = b[0] === "any" ? DATA.robots.length : DATA.robots.filter(function (r) { return r.availability === b[0]; }).length;
+        return '<button type="button" class="availbtn ' + ({ "For sale": "y", "Pre-order": "p", "Enterprise": "e", "Not for sale": "n" }[b[0]] || "") + '" data-avail="' + esc(b[0]) + '" aria-pressed="' + (robotFilter.avail === b[0]) + '">' + esc(b[1]) + ' <span class="n">' + n + "</span></button>";
+      }).join("") + "</div>" +
+      '<div class="toolrow sortrow filters">' +
+      selectField({ id: "robotsort", label: "Sort by", value: robotSort, options: SORTS }) + "</div>" +
+      '<p class="meta" id="sortnote" aria-live="polite"></p>' +
+      '<div class="grid" id="rgrid"></div>' + datasetCredit() + compareBar();
+    function syncAvail() {
+      main.querySelectorAll(".availbtn").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-avail") === robotFilter.avail)); });
+    }
     function paint() {
-      var list = sortedRobots(robotSort), grid = document.getElementById("rgrid");
-      grid.innerHTML = list.map(function (r, i) { return robotCard(r, i, "yes"); }).join("");
+      syncAvail();
+      var list = sortedRobots(robotSort).filter(function (r) {
+        return robotFilter.avail === "any" || r.availability === robotFilter.avail;
+      }), grid = document.getElementById("rgrid");
+      grid.innerHTML = list.length ? list.map(function (r, i) { return robotCard(r, i, "yes"); }).join("") : '<div class="empty">No robot matches these filters.</div>';
       var unknownN = /^(price|height)/.test(robotSort) ? list.filter(function (r) { return r[/^price/.test(robotSort) ? "price_usd" : "height_cm"] == null; }).length : 0;
-      document.getElementById("sortnote").textContent = unknownN ? unknownN + " robot" + (unknownN === 1 ? " has" : "s have") + " no published " + (/^price/.test(robotSort) ? "price" : "height") + " yet and " + (unknownN === 1 ? "is" : "are") + " listed last." : "";
+      document.getElementById("sortnote").textContent = (list.length !== DATA.robots.length ? "Showing " + list.length + " of " + DATA.robots.length + ". " : "") +
+        (unknownN ? unknownN + " robot" + (unknownN === 1 ? " has" : "s have") + " no published " + (/^price/.test(robotSort) ? "price" : "height") + " yet and " + (unknownN === 1 ? "is" : "are") + " listed last." : "");
       wirePicks(main);
     }
     document.getElementById("robotsort").addEventListener("change", function (e) { robotSort = e.target.value; paint(); });
+    main.querySelectorAll(".availbtn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var v = b.getAttribute("data-avail");
+        robotFilter.avail = (robotFilter.avail === v && v !== "any") ? "any" : v;
+        paint();
+      });
+    });
     paint();
   }
 
@@ -546,7 +625,9 @@
     }).join("") + "</tr>";
     var rows = [
       row("Availability", list.map(function (r) { return esc(r.availability) + "<small>" + esc(r.availability_note || "") + "</small>"; }), 0),
-      row("Price", list.map(function (r) { var p = money(r.price_usd); return (p ? p : "") + (r.price_note ? "<small>" + esc(r.price_note) + "</small>" : "") || null; }), 1),
+      row("Price", list.map(function (r) { var p = priceText(r); return (p ? p : "") + (r.price_note ? "<small>" + esc(r.price_note) + "</small>" : "") || null; }), 1),
+      row("Country", list.map(function (r) { return r.country ? esc(r.country) : null; }), 1),
+      row("Type", list.map(function (r) { return r.form ? esc(r.form) : null; }), 1),
       row("Height", list.map(function (r) { return fmt(r.height_cm, " cm"); }), 2),
       row("Weight", list.map(function (r) { return fmt(r.weight_kg, " kg"); }), 3),
       row("Battery", list.map(function (r) { return fmt(r.battery_hours, " hours"); }), 4),
@@ -558,7 +639,7 @@
       }), 7),
       row("Official sources", list.map(function (r) {
         return r.sources.map(function (s, k) { return '<a href="' + esc(s) + '" rel="noopener" target="_blank">' + esc(siteName(s) || "source " + (k + 1)) + "</a>"; }).join("<br>") +
-          (r.spec_note ? "<small>" + esc(r.spec_note) + "</small>" : "");
+          (r.sources.length ? "" : "<small>Not yet confirmed by the maker.</small>") + (r.spec_note ? "<small>" + esc(r.spec_note) + "</small>" : "");
       }), 8)
     ].join("");
     main.innerHTML = '<p class="crumb"><a href="#/finder">&larr; Finder</a></p><h1>Side by side</h1>' +
@@ -586,7 +667,7 @@
     var r = robot(id);
     if (!r) return notFound();
     var specs = [
-      ["Price", money(r.price_usd)], ["Height", fmt(r.height_cm, " cm")], ["Weight", fmt(r.weight_kg, " kg")],
+      ["Price", priceText(r)], ["Country", r.country], ["Type", r.form], ["Height", fmt(r.height_cm, " cm")], ["Weight", fmt(r.weight_kg, " kg")],
       ["Battery", fmt(r.battery_hours, " h")], ["Payload", fmt(r.payload_kg, " kg")], ["DOF", fmt(r.dof)], ["Software", langs(r)]
     ].map(function (s) {
       return "<div><span>" + s[0] + "</span><b" + (s[1] ? "" : ' class="unk"') + ">" + (s[1] ? esc(s[1]) : "?") + "</b></div>";
@@ -595,7 +676,7 @@
     if (countSeen("robot:") >= 3) award({ mission: "specs3" });
     main.innerHTML = backCrumb("#/robots", "All robots") +
       '<span class="maker tag">' + esc(r.maker) + "</span><h1>" + esc(r.name) + '</h1><p class="lead">' + esc(r.summary) + "</p>" +
-      '<div class="tags"><span class="tag ' + (r.availability === "For sale" ? "y" : "") + '">' + esc(r.availability) + '</span><span class="tag">checked ' + esc(r.last_checked) + "</span>" +
+      '<div class="tags"><span class="tag ' + availClass(r.availability) + '">' + esc(r.availability) + '</span><span class="tag">checked ' + esc(r.last_checked) + "</span>" +
       (r.status === "needs_review" ? '<span class="tag w" title="We are double-checking these specs">specs being checked</span>' : "") + "</div>" +
       '<div class="spec">' + specs + "</div>" +
       (/class="unk"/.test(specs) ? '<p class="legend"><b class="red">?</b> means the maker has not published this yet. We check again every day.' + (r.status === "needs_review" ? " <b>Specs being checked</b> means we are still double-checking the numbers shown." : "") + "</p>" : "") +
@@ -603,7 +684,9 @@
       (r.software && r.software.notes ? "<p>" + esc(r.software.notes) + "</p>" : "") +
       (r.spec_note ? '<p class="notice">' + esc(r.spec_note) + "</p>" : "") +
       teardownBlock(r) +
-      "<h2>Official sources</h2><ul>" + r.sources.map(function (s) { return '<li><a href="' + esc(s) + '" rel="noopener" target="_blank">' + esc(s) + "</a></li>"; }).join("") + "</ul>" +
+      robotChanges(r) + datasetCredit(r) +
+      "<h2>Official sources</h2>" + (r.sources.length ? "<ul>" + r.sources.map(function (s) { return '<li><a href="' + esc(s) + '" rel="noopener" target="_blank">' + esc(s) + "</a></li>"; }).join("") + "</ul>"
+        : '<p class="meta">Not confirmed on the maker&rsquo;s own site yet. The numbers come from the sources below; our daily check adds the official page once it confirms them.</p>') +
       ((r.other_sources || []).length ? "<h3>Other sources (not official)</h3><ul>" + r.other_sources.map(function (s) { return '<li><a href="' + esc(s) + '" rel="noopener" target="_blank">' + esc(s) + "</a></li>"; }).join("") + "</ul>" : "") +
       "<h2>Training guides</h2><div class=\"grid\">" + r.guides.map(function (gid) { return guide(gid); }).filter(Boolean).map(guideCard).join("") + "</div>" +
       '<h2>Discussion</h2><div class="comments" id="comments"></div>';
