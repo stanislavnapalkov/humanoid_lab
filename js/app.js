@@ -304,6 +304,10 @@
     var m = document.querySelector('meta[name="description"]'); if (m) m.setAttribute("content", t[1]);
   }
   window.addEventListener("hashchange", function () {
+    // Before the first page is drawn the address can change under us: coming back from Google / GitHub, Supabase wipes the
+    // sign-in tokens out of it. That is not a navigation, and drawing here would draw the home page twice (and restart
+    // the headline); the first draw after start-up picks the right page anyway.
+    if (!lastRoute) { currentPath = location.hash || null; return; }
     var h = location.hash || "#/";
     if (h === lastRoute || (h === "#" && lastRoute === "#/")) return;   // already drawn by the click or go() that set it
     currentPath = location.hash || null; route();
@@ -329,21 +333,33 @@
     document.getElementById("homeprog").onclick = function (e) { if (!(e.target.closest && e.target.closest("a"))) go("#/progress"); };
   }
 
-  // The headline types once per visit. The letters follow the clock (not a chain of timers), so a busy moment just
-  // after sign-in cannot make it stutter or restart; if the home page is drawn again mid-way it carries on from there.
-  var typedAt = 0, typedDone = false;
+  // The headline types itself every time the home page opens (first visit, refresh, the logo). One letter per step and
+  // never more, so a busy moment (the page loading, sign-in finishing) only pauses it, it never jumps ahead or shows the
+  // whole line at once. It waits for the fonts and the first painted frame before the first letter.
+  var typing = { el: null, i: 0, active: false };
   function typeText(el, text, done) {
-    var MS = 34;
-    if (typedDone || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = text; typedDone = true; if (done) done(); return; }
-    if (!typedAt) typedAt = performance.now() + 120;   // a short beat while the page fades in
-    var shown = -1;
-    (function tick(now) {
-      if (!document.body.contains(el)) return;
-      var n = Math.max(0, Math.min(text.length, Math.floor(((now || performance.now()) - typedAt) / MS)));
-      if (n !== shown) { el.textContent = text.slice(0, n); shown = n; }
-      if (n < text.length) requestAnimationFrame(tick);
-      else { typedDone = true; if (done) done(); }
-    })();
+    var MS = 38;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = text; if (done) done(); return; }
+    var carry = typing.active;   // the home page drawn again mid-way: carry on from the same letter
+    typing.el = el; typing.active = true;
+    if (!carry) typing.i = 0;
+    el.textContent = text.slice(0, typing.i);
+    var last = 0;
+    var step = function (now) {
+      if (typing.el !== el || !document.body.contains(el)) { if (typing.el === el) typing.active = false; return; }
+      if (!last || now - last >= MS) {
+        last = last && now - last < MS * 2 ? last + MS : now;
+        typing.i++;
+        el.textContent = text.slice(0, typing.i);
+      }
+      if (typing.i < text.length) requestAnimationFrame(step);
+      else { typing.active = false; if (done) done(); }
+    };
+    var begin = function () { requestAnimationFrame(function () { requestAnimationFrame(step); }); };
+    if (carry) return begin();
+    var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    var started = false, go1 = function () { if (!started) { started = true; setTimeout(begin, 140); } };
+    fonts.then(go1, go1); setTimeout(go1, 600);
   }
   // The live 3D tour loads in a frame that shares this page's thread, so it starts once the headline is written and the
   // browser is idle: nothing on the home page jumps while it boots
@@ -754,6 +770,7 @@
   }
   function renderAuth() {
     var el = document.getElementById("auth");
+    el.classList.remove("pending");
     cacheHeader();
     if (me) {
       el.innerHTML = progChip() + '<a class="who" href="#/account" title="Your account">@' + esc(me.username) + '</a><button class="linkbtn" id="signout" type="button">Sign out</button>';
@@ -1101,7 +1118,7 @@
       var p = up ? FB.signUp(f.email.value.trim(), f.password.value, f.username.value.trim(), hc.token) : FB.signIn(f.email.value.trim(), f.password.value, hc.token);
       p.then(function (res) {
         if (up && res.needsConfirm) { msg(ok, "Almost done. Check your email and click the confirmation link, then sign in.", "ok"); return; }
-        me = up ? res.user : res; renderAuth(); go(up ? "#/finder" : "#/");
+        me = up ? res.user : res; renderAuth(); go(up ? "#/finder" : "#/"); if (!up) syncProgress();
         toast(up ? "Account created. Welcome, @" + me.username : "Signed in as @" + me.username, "ok", up ? "Taking you to the robot finder." : undefined);
         syncProgress().then(function () { award({ label: "Account", mission: "account" }); });
       }).catch(function (er) { if (hc.reset) hc.reset(); msg(err, er.message); });
@@ -1214,6 +1231,25 @@
     }).catch(function (e) { box.textContent = "Could not load discussion: " + e.message; });
   }
 
+  // The header before the account is known (no flash of the wrong header): back from GitHub / Google the right side
+  // stays empty and fades in once the sign-in is done; otherwise it is drawn at once from the copy kept in this browser
+  (function bootAuth() {
+    var el = document.getElementById("auth"); if (!el) return;
+    // (pending: an invisible stand-in the size of a signed-in header keeps the menu from moving when it is filled)
+    var standIn = function () { el.innerHTML = progChip() + '<a class="who" href="#/account">@member</a><button class="linkbtn" type="button">Sign out</button>'; el.classList.add("pending"); };
+    if (/(^|[#&?])(access_token|code)=/.test(location.hash + "&" + location.search)) { standIn(); return; }
+    var session = false, c = null;
+    try {
+      for (var j = 0; j < localStorage.length; j++) if (/^sb-.+-auth-token$/.test(localStorage.key(j)) && localStorage.getItem(localStorage.key(j))) session = true;
+      c = session ? JSON.parse(localStorage.getItem(HKEY) || "null") : null;
+    } catch (e) { c = null; }
+    if (c && c.u) {
+      var keep = P; P = Object.assign({}, P, { xp: +c.xp || 0, streak: +c.streak || 0 });
+      el.innerHTML = progChip() + '<a class="who" href="#/account" title="Your account">@' + esc(c.u) + '</a><button class="linkbtn" type="button">Sign out</button>';
+      P = keep;
+    } else if (!session) el.innerHTML = '<a href="#/signin">Sign in</a>' + progChip() + '<a class="cta" href="#/signup">Sign up</a>';
+    else standIn();
+  })();
   Promise.all([load(), FB.getUser().then(function (u) { me = u; }).catch(function () { me = null; })]).then(function () { renderAuth(); if (FB.recovery || FB.linkError) currentPath = "#/reset"; else if (FB.confirmed) currentPath = "#/confirmed"; if (FB.onChange) FB.onChange(function (ev, u) { var was = me; me = u; renderAuth(); if (ev === "SIGNED_IN" && u && !was) { if (FB.confirmed) { FB.confirmed = false; go("#/confirmed"); } else toast("Signed in as @" + u.username, "ok"); syncProgress(); } if (ev === "SIGNED_OUT" && was) signedOutProgress(); if (ev === "PASSWORD_RECOVERY") go("#/reset"); }); route(); renderAuth(); (me ? syncProgress() : Promise.resolve()).then(function () { checkin(); if (me) award({ label: "Account", mission: "account" }); }); }).catch(function (e) {
     main.innerHTML = '<h1>Could not load data</h1><div class="empty">' + esc(e.message) + "<br>Serve the folder with a web server (see README) instead of opening the file directly.</div>";
   });

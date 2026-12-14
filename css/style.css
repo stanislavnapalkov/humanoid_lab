@@ -85,6 +85,8 @@ td small{display:block;color:var(--dim);margin-top:2px}
 
 /* ---- accounts + forum */
 .auth{display:flex;gap:14px;align-items:center;font-family:var(--mono);font-size:.8rem}
+.auth{transition:opacity .3s ease}
+.auth.pending{opacity:0;pointer-events:none}
 .auth a{color:var(--dim);text-decoration:none;text-transform:uppercase;letter-spacing:.1em}
 .auth a:hover{color:var(--y)}
 .auth a.cta{color:#000;background:var(--y);padding:6px 12px}

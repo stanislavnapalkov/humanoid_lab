@@ -520,8 +520,9 @@ def phalanx(name, length, r, tip=False):
     finish(o, S, 'armor', solid=0.0025, bevel=0.0008)
     prim('box', S, 'gunmetal', (r * 0.45, -length * 0.5, 0), scale=(r * 0.7, length * 0.7, r * 1.2), bevel=0.0015)
     if tip:
-        prim('sphere', S, 'accent_yel', (r * 0.55, -length + r * 0.6, 0), r=r * 0.8, n=16, rings=10, scale=(0.6, 1.2, 1.0), shell='pad', d=(0.02, 0, 0))
-        prim('cone', S, 'armor_gloss', (-r * 0.25, -length - r * 0.2, 0), r1=r * 0.9, r2=r * 0.2, h=r * 1.4, n=16, rot=(0, 0, math.pi), bevel=0.0006)
+        # the lit fingertip: a cap over the whole tip, so it reads the same on both hands from any side (a pad on the palm
+        # face alone showed on one hand and hid behind the fingers of the other); in an exploded view it moves off the tip
+        prim('sphere', S, 'accent_yel', (0, -length - r * 0.05, 0), r=r * 1.02, n=20, rings=12, scale=(1.0, 1.15, 1.0), shell='pad', d=(0, -0.02, 0))
 phalanx('phal1', 0.044, 0.0082)
 phalanx('phal2', 0.030, 0.0074)
 phalanx('phal3', 0.024, 0.0068, tip=True)

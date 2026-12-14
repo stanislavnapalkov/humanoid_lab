@@ -53,6 +53,14 @@
 
   // ================= LIVE (Supabase) =================
   if (live) {
+    // Signed out on the 3D teardown page (teardown/header.js): that page cleared the session in this browser and left the
+    // tokens here, so end the session with Supabase too (best effort; an expired token has nothing left to end)
+    try {
+      var gone = JSON.parse(localStorage.getItem("hl_signout_v1") || "null");
+      localStorage.removeItem("hl_signout_v1");
+      var tok = gone && (gone.access_token || (gone.currentSession && gone.currentSession.access_token));
+      if (tok) fetch(cfg.url.replace(/\/$/, "") + "/auth/v1/logout?scope=global", { method: "POST", headers: { apikey: cfg.anonKey, Authorization: "Bearer " + tok } }).catch(function () {});
+    } catch (e) { /* storage blocked */ }
     var sb = window.supabase.createClient(cfg.url, cfg.anonKey);
     var toUser = function (u) { return u ? { id: u.id, username: (u.user_metadata && u.user_metadata.username) || "member" } : null; };
     // The public profile holds the real username (also for users created by one-click sign-in).
