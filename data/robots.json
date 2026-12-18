@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "note": "One entry per robot. 'sources' are the maker's own pages (or the maker's press releases). 'other_sources' are not official and are labeled that way on the site. null = not published or not yet verified; the site shows it as unverified. price_usd is the lowest listed price ('from'); price_max_usd, when present, is the top of the listed range. Chinese prices are converted at about 7.1 yuan to the dollar, euro prices at about 1.17 dollars.",
   "robots": [
     {
@@ -41,7 +41,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -74,7 +74,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -124,7 +124,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -169,7 +169,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -215,7 +215,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -250,7 +250,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -286,7 +286,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -336,7 +336,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok"
     },
     {
@@ -379,7 +379,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -416,7 +416,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -452,7 +452,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -496,7 +496,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -540,7 +540,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -576,7 +576,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -621,7 +621,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -658,7 +658,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -694,7 +694,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -739,7 +739,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -774,7 +774,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -810,7 +810,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -845,7 +845,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -879,7 +879,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok"
     },
     {
@@ -918,7 +918,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -953,7 +953,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -998,7 +998,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok"
     },
     {
@@ -1031,7 +1031,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1072,7 +1072,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1105,7 +1105,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1143,7 +1143,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok"
     },
     {
@@ -1186,7 +1186,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1229,7 +1229,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1267,7 +1267,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok"
     },
     {
@@ -1305,7 +1305,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok"
     },
     {
@@ -1315,7 +1315,7 @@
       "country": "USA",
       "form": "Bipedal",
       "availability": "Not for sale",
-      "availability_note": "Working with business customers such as BMW. No public order page, pre-order or waitlist; the maker page only offers a contact form (checked Dec 2026).",
+      "availability_note": "Not sold to the public. Figure says (Apr 29, 2026) its BotQ plant has delivered over 350 Figure 03 robots, used for internal R&D, data collection, housework tasks and commercial use-case development; no order page, pre-order or waitlist (maker page offers only a contact form, checked Dec 2026).",
       "price_usd": null,
       "price_note": "No published price. Figure's CEO has said a home robot would need a lease of about $300 to $500 a month (a target, not an offer).",
       "height_cm": 173,
@@ -1334,7 +1334,8 @@
       "sources": [
         "https://figure.ai/figure",
         "https://www.figure.ai/news/introducing-figure-03",
-        "https://figure.ai/news/f-03-battery-development"
+        "https://figure.ai/news/f-03-battery-development",
+        "https://figure.ai/news/ramping-figure-03-production"
       ],
       "other_sources": [
         "https://theresarobotforthat.com/blog/figure-03-price/",
@@ -1349,7 +1350,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok"
     },
     {
@@ -1384,7 +1385,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok"
     },
     {
@@ -1425,7 +1426,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok"
     },
     {
@@ -1470,7 +1471,7 @@
       "guides": [
         "how-robots-learn"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "needs_review"
     },
     {
@@ -1505,7 +1506,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1547,7 +1548,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok"
     },
     {
@@ -1557,7 +1558,7 @@
       "country": "USA",
       "form": "Bipedal",
       "availability": "Not for sale",
-      "availability_note": "Used inside Tesla. Optimus V3 had still not been shown publicly as of early December 2026, and Tesla has not opened reservations. Musk expects useful robots at scale around late 2027.",
+      "availability_note": "Used inside Tesla. Optimus V3 was not shown at Tesla's Dec 3, 2026 shareholder meeting and has no reveal date; Musk said no orders would open in December and expects robots 'made at scale' around Q4 2027. Reports say Tesla will probably rent rather than sell Optimus.",
       "price_usd": null,
       "price_note": "No list price. Musk's long-term target is under $20,000 to $30,000 at scale (estimate).",
       "height_cm": null,
@@ -1582,14 +1583,15 @@
         "https://www.tikr.com/blog/musk-says-optimus-will-have-a-great-hand-no-demo-robot-has-optimus-v3-is-already-8-months-late",
         "https://humanoid.press/database/humanoid-press-database-tesla-optimus-3/",
         "https://aiwiki.ai/wiki/tesla_optimus_gen_3",
-        "https://www.neoteo.com/en/tesla-optimus-reservations-may-open-around-the-humanoids-summit"
+        "https://www.neoteo.com/en/tesla-optimus-reservations-may-open-around-the-humanoids-summit",
+        "https://teslanewswire.com/articles/tesla-optimus-v3-gen-3-no-reveal-date-shareholder-meeting-dec-2026"
       ],
       "refresh": null,
       "guides": [
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "needs_review"
     },
     {
@@ -1621,7 +1623,7 @@
       "guides": [
         "how-robots-learn"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok"
     },
     {
@@ -1655,7 +1657,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1690,7 +1692,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13",
       "form": "Bipedal"
@@ -1735,7 +1737,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1770,7 +1772,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1805,7 +1807,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1847,7 +1849,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "needs_review",
       "added": "2026-12-13"
     },
@@ -1882,7 +1884,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13",
       "price_max_usd": 28000
@@ -1918,7 +1920,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1962,7 +1964,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2002,7 +2004,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2038,7 +2040,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2074,7 +2076,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2118,7 +2120,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2162,7 +2164,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2197,7 +2199,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2234,7 +2236,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2279,7 +2281,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13",
       "form": "Bipedal"
@@ -2320,7 +2322,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "needs_review",
       "added": "2026-12-13"
     },
@@ -2356,7 +2358,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2391,7 +2393,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13",
       "price_max_usd": 72000
@@ -2429,7 +2431,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2468,7 +2470,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2503,7 +2505,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13",
       "form": "Bipedal"
@@ -2541,7 +2543,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2582,7 +2584,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2625,7 +2627,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2669,7 +2671,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2712,7 +2714,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13",
       "price_max_usd": null
@@ -2749,7 +2751,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2784,7 +2786,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2820,7 +2822,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13",
       "price_max_usd": 120000
@@ -2865,7 +2867,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2901,7 +2903,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13",
       "price_max_usd": null
@@ -2937,7 +2939,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13",
       "price_max_usd": 34000
@@ -2981,7 +2983,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -3017,7 +3019,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -3060,7 +3062,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -3097,7 +3099,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13",
       "form": "Bipedal"
@@ -3135,7 +3137,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13",
       "price_max_usd": 2899
@@ -3171,14 +3173,15 @@
         "https://humanoid.guide/humanoid-robots-database/",
         "https://www.thomasnet.com/insights/ubtech-walker-s3-humanoid-robot/",
         "https://www.humanoid.press/database/walker-s3-humanoid-robot/",
-        "https://unite.ai/ubtech-introduces-walker-s3-as-its-new-industrial-humanoid-robot"
+        "https://unite.ai/ubtech-introduces-walker-s3-as-its-new-industrial-humanoid-robot",
+        "https://letsdatascience.com/news/ubtech-shows-walker-s3-humanoid-rappelling-down-a-wall-a6c447f2"
       ],
       "refresh": null,
       "guides": [
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "needs_review",
       "added": "2026-12-13"
     },
@@ -3218,7 +3221,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "needs_review",
       "added": "2026-12-13"
     },
@@ -3256,7 +3259,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "needs_review",
       "added": "2026-12-13"
     },
@@ -3282,7 +3285,7 @@
         "notes": "Trackers list Cyborg's OMCI whole-body control system, a large-model chat hub, and a 275 TOPS perception computer. Not confirmed by the maker."
       },
       "summary": "A full-size humanoid from Shenzhen Cyborg Robotics, shown at WAIC 2025 as a heavy-duty robot for high-risk industries. The company gives 62 degrees of freedom, 16-DOF hands and up to 20 kg payload with both arms.",
-      "spec_note": "62 DOF and about 20 kg payload are repeated by NetEase (163.com) press, the company-sponsored China Daily articles and the World Robot Conference exhibitor listing for Shenzhen Xborg Robotics (which adds 411 Nm peak torque and 'complex indoor and outdoor terrain'). A second sponsored China Daily article (July 31, 2025) describes the robot supporting a box with chest and legs and mentions 4 h runtime, but the sentence is ambiguous and the article is promotional. None of them clearly says it walks on two legs or gives height, weight or price. Trackers (Origin of Bots, humanoid.guide) list 180 cm, 75/80 kg, about 2 h runtime; not confirmed, so left empty. Bipedal form and sales still need confirmation; maker site cyb-org.cn not checked.",
+      "spec_note": "62 DOF and about 20 kg payload are repeated by NetEase (163.com) press, the company-sponsored China Daily articles and the World Robot Conference exhibitor listing for Shenzhen Xborg Robotics (which adds 411 Nm peak torque and 'complex indoor and outdoor terrain'). A second sponsored China Daily article (July 31, 2025) describes the robot supporting a box with chest and legs and mentions 4 h runtime, but the sentence is ambiguous and the article is promotional. None of the press or maker-linked sources clearly says it walks on two legs or gives height, weight or price. Trackers (Origin of Bots, humanoid.guide) list 180 cm, 75/80 kg, about 2 h runtime; not confirmed, so left empty. Bipedal form and sales still need confirmation; maker site cyb-org.cn not checked. humanoid.guide's launch post (Oct 25, 2026) calls it 'a full size bipedal humanoid' (180 cm, 75 kg) but cites no maker source.",
       "sources": [],
       "other_sources": [
         "https://www.originofbots.com/robot/cyborg-r01-cyborg-robotics",
@@ -3290,14 +3293,15 @@
         "https://cn.chinadaily.com.cn/a/202507/29/WS688854c3a310a07bb590ab70.html",
         "https://cn.chinadaily.com.cn/a/202507/31/WS688b35e7a310a07bb590b42b.html",
         "https://m.163.com/dy/article/KGQCK7GR0537C9M9.html",
-        "https://www.worldrobotconference.com/list_339/499.html"
+        "https://www.worldrobotconference.com/list_339/499.html",
+        "https://humanoid.guide/welcome-cyborg-r01/"
       ],
       "refresh": null,
       "guides": [
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "needs_review",
       "added": "2026-12-13"
     },
@@ -3346,7 +3350,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -3393,7 +3397,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -3430,7 +3434,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "needs_review",
       "added": "2026-12-13"
     },
@@ -3472,7 +3476,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "needs_review",
       "added": "2026-12-13"
     },
@@ -3510,7 +3514,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -3549,7 +3553,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -3592,7 +3596,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -3607,7 +3611,7 @@
       "price_usd": 19990,
       "price_note": "Starting price USD 19,990, from Faraday Future's launch press release. An optional Ecosystem Skill Package costs USD 3,000.",
       "height_cm": 131,
-      "weight_kg": 39,
+      "weight_kg": null,
       "dof": 30,
       "battery_hours": 2,
       "payload_kg": null,
@@ -3618,7 +3622,7 @@
         "notes": "Dialogue AI said to support 50 languages, over-the-air updates, teleoperation by phone app and VR, add-on skill packages. Compute listed by a tracker as NVIDIA Jetson Orin NX."
       },
       "summary": "FF Master is a mid-size walking humanoid from car maker Faraday Future, pitched as an athletic companion robot. It was launched in February 2026 alongside the larger FF Futurist and the small FF Nova.",
-      "spec_note": "Price, order opening and 30 DoF (body, hands not counted) come from Faraday Future's own press release. Height 131 cm, 39 kg and 2 h runtime come only from trackers (humanoid.press, Robozaps; Robozaps says the height comes from the FF press release, but the Feb 2026 release does not include it). Payload is removed because trackers disagree (humanoid.press 9 kg, Robozaps 3 kg), and Electrek says FF has not published lift or runtime figures. The maker page (robotics.ff.com) could not be loaded. A smaller 'Master Mini' (95 cm, 19.5 kg, 22 DoF) is sold by Wellbots; its link to FF Master is not confirmed.",
+      "spec_note": "Price, order opening and 30 DoF (body, hands not counted) come from Faraday Future's own press release. Height 131 cm is given by trackers (humanoid.press, Robozaps) and by retailer Wellbots for the 'Master Edu' version (1.31 m), but not by FF itself. Weight is left empty because sources disagree: trackers say 39 kg, Wellbots' Master Edu listing says 35 kg (with 25 DoF excluding hands, about 500 Wh swappable battery, up to 2 h, max 3 kg payload). Runtime 2 h comes from trackers and Wellbots only. Payload stays empty (humanoid.press 9 kg, Robozaps and Wellbots 3 kg); Electrek says FF has not published lift or runtime figures. The maker page (robotics.ff.com) could not be loaded. The smaller Master Mini (about 95 cm, 19.5 kg, from USD 9,990) is a separate FF product announced in Sept 2026 (The AI Insider), not this entry.",
       "sources": [
         "https://www.businesswire.com/news/home/20260604499405/en/"
       ],
@@ -3630,14 +3634,16 @@
         "https://electrek.co/2026/02/06/if-its-good-enough-for-tesla-faraday-future-pivots-to-humanoid-robots/",
         "https://robozaps.com/products/ff-master",
         "https://www.nasdaq.com/press-release/faraday-future-completes-delivery-additional-eai-robots-new-pbb-auto-inc-and",
-        "https://robotics.ff.com/us/ff-master/"
+        "https://robotics.ff.com/us/ff-master/",
+        "https://www.wellbots.com/products/faraday-future-master-edu",
+        "https://theaiinsider.tech/2026/09/21/faraday-future-unveils-nine-new-robots-across-humanoid-and-quadruped-lines/"
       ],
       "refresh": null,
       "guides": [
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "needs_review",
       "added": "2026-12-13",
       "price_max_usd": null
@@ -3685,7 +3691,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -3726,7 +3732,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "needs_review",
       "added": "2026-12-13",
       "price_max_usd": null
@@ -3770,7 +3776,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "needs_review",
       "added": "2026-12-13",
       "price_max_usd": null
@@ -3810,7 +3816,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -3836,7 +3842,7 @@
         "notes": "Retailer says it ships with an open SDK plus URDF and CAD files; not confirmed by the maker."
       },
       "summary": "Bolt is a full-size running humanoid from MirrorMe Technology (JingShi) and Zhejiang University, named after Usain Bolt. It set a speed record of 10 m/s for a full-size humanoid in early 2026.",
-      "spec_note": "Height 175 cm, 75 kg and 10 m/s top speed come from Shanghai government news and Science and Technology Daily (developed by Zhejiang University's Hangzhou innovation center with Jingshi/MirrorMe and Kaierda). DoF, battery and payload are unconfirmed and conflict: OpenELAB lists 21-DoF hands and 50 kg load; Origin of Bots lists 20 kg dynamic / 40 kg static carry and 3-5 h runtime; humanoid.guide lists 50 kg and 1 h. No maker page could be opened (mirrormetech.com).",
+      "spec_note": "Height 175 cm, 75 kg and 10 m/s top speed come from Shanghai government news and Science and Technology Daily (developed by Zhejiang University's Hangzhou innovation center with Jingshi/MirrorMe and Kaierda). DoF, battery and payload are unconfirmed and conflict: OpenELAB lists 21-DoF hands and 50 kg load; Origin of Bots lists 20 kg dynamic / 40 kg static carry and 3-5 h runtime; humanoid.guide lists 50 kg and 1 h. No maker page could be opened (mirrormetech.com). The Paper (Aug 2026, WRC 2026) lists Bolt among MirrorMe's mass-produced products but gives no Bolt-specific sales, orders or price (reported orders are for its quadrupeds), so the pre-order status rests only on retailer OpenELAB.",
       "sources": [],
       "other_sources": [
         "https://english.shanghai.gov.cn/en-Strength-Scitechcenter/20260205/c4515da210144576a026d17459953caf.html",
@@ -3845,14 +3851,15 @@
         "https://electronics360.globalspec.com/article/23341/meet-bolt-world-s-fastest-humanoid-robot-hits-10-m-s-in-debut",
         "https://openelab.com/products/mirrorme-bolt-full-size-humanoid-robot",
         "https://www.stdaily.com/web/gdxw/2026-02/03/content_469760.html",
-        "https://www.originofbots.com/robot/bolt-by-mirrorme-technology-details-specifications-rating"
+        "https://www.originofbots.com/robot/bolt-by-mirrorme-technology-details-specifications-rating",
+        "https://m.thepaper.cn/newsDetail_forward_33953570"
       ],
       "refresh": null,
       "guides": [
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "needs_review",
       "added": "2026-12-13",
       "price_max_usd": null
@@ -3892,7 +3899,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13",
       "price_max_usd": null
@@ -3930,7 +3937,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -3956,9 +3963,10 @@
         "notes": "AI-driven autonomous learning; no SDK details published."
       },
       "summary": "DR01 was the first walking humanoid from Hangzhou's DEEP Robotics, best known for quadruped robots, shown at the World Robot Conference in Beijing. It uses the company's own J60 and J100 joint motors.",
-      "spec_note": "Height 170 cm and 80 kg come only from trackers (Origin of Bots, humanoid.guide via Robozaps). Robotics 24/7 confirms the 2024 debut but gives no figures. Sales status is unclear: aiwiki calls DR01 a prototype that was never a commercial product, while Robozaps lists it as contact-sales/pre-order and Origin of Bots (Jan 2026) reports plans for mass production. DR01 is no longer on DEEP Robotics' humanoid page, which lists only the all-weather DR02 (IP66, 21 DoF, sold via RobotShop at USD 92,400). If DR01 was never sold, it should be removed as a not-for-sale prototype.",
+      "spec_note": "DEEP Robotics' own news article (Aug 2024) confirms DR01 as its first bipedal humanoid, debuted at WRC Beijing 2024 with J60/J100 joints, but gives no size figures and no sales status. Height 170 cm and 80 kg come only from trackers (Origin of Bots, humanoid.guide via Robozaps). DEEP Robotics' WAIC 2026 release (Bernama) presents only the 'fully upgraded' DR02 with commercial deployment from 2026 and does not mention DR01. The maker's humanoid page lists only DR02. Whether DR01 was ever sold (vs. a prototype) is unconfirmed; if never sold it should be removed as a not-for-sale prototype.",
       "sources": [
-        "https://deeprobotics.cn/en/wap/humanoid.html"
+        "https://deeprobotics.cn/en/wap/humanoid.html",
+        "https://www.deeprobotics.cn/en/wap/article/id/237.html"
       ],
       "other_sources": [
         "https://www.robotics247.com/article/deep_robotics_unveils_first_humanoid_robot_at_world_robot_conference_in_beijing",
@@ -3966,14 +3974,15 @@
         "https://www.robotshop.com/products/deep-robotics-dr02-industrial-all-weather-humanoid-robot",
         "https://robozaps.com/products/dr-01",
         "https://www.originofbots.com/news/deep-robotics-dr01-humanoid-charges-toward-mass-production",
-        "https://aiwiki.ai/wiki/deep_robotics_dr01"
+        "https://aiwiki.ai/wiki/deep_robotics_dr01",
+        "https://mrem.bernama.com/viewsm.php?idm=54870"
       ],
       "refresh": null,
       "guides": [
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "needs_review",
       "added": "2026-12-13"
     },
@@ -4006,7 +4015,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-13",
       "form": "Bipedal"
@@ -4049,7 +4058,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-14"
     },
@@ -4087,7 +4096,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "needs_review",
       "added": "2026-12-14"
     },
@@ -4126,7 +4135,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-14"
     },
@@ -4165,7 +4174,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "needs_review",
       "added": "2026-12-14"
     },
@@ -4207,7 +4216,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "needs_review",
       "added": "2026-12-14"
     },
@@ -4246,7 +4255,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-14"
     },
@@ -4290,7 +4299,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "needs_review",
       "added": "2026-12-14"
     },
@@ -4332,7 +4341,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "needs_review",
       "added": "2026-12-14"
     },
@@ -4359,7 +4368,7 @@
         "notes": "Lidar and RGB-D obstacle avoidance. SDK and ROS 2 support not published."
       },
       "summary": "Wuhan HECbot's walking humanoids: the full-size 1.69 m H1 and the smaller 1.3 m S1 for care homes and exhibitions.",
-      "spec_note": "H1 figures (169 cm, about 69 kg, 40+ DoF, 2 kg payload, 700 Wh battery for about 2 h) are from Origin of Bots and humanoid.guide only; Origin of Bots also states both models are bipedal. S1 (Gasgoo press): 1.3 m, 35 kg, 40+ DoF, 1.8 m/s walking, 500 Wh battery for 2+ hours. Gasgoo's 100+ deliveries cover the whole Lumen series. The maker site (hecbot.cn) was not found or read, so H1 size and sales are not maker-confirmed. Neither source gives an exact DoF.",
+      "spec_note": "H1 figures (169 cm, about 69 kg, 40+ DoF, 2 kg payload, 700 Wh battery for about 2 h) are from Origin of Bots and humanoid.guide; Phoenix Tech/ifeng press (early 2025, pre-launch) gives the Guanggu Dongzhi humanoid as 1.7 m and 70 kg with 300 units planned that year, consistent with the trackers. S1 (Gasgoo press): 1.3 m, 35 kg, 40+ DoF, 1.8 m/s walking, 500 Wh battery for 2+ hours. Hubei Daily (May 2026) confirms 300 Lumen units built in 2025 and in use; Gasgoo reports 100+ deliveries. The maker site (hecbot.cn) was not read; exact DoF, payload and battery are tracker-only.",
       "sources": [],
       "other_sources": [
         "https://autonews.gasgoo.com/articles/market-industry/guang-gu-dong-zhi-unveils-photon-robot-lumen-s1-2020008232704008192",
@@ -4367,15 +4376,16 @@
         "https://humanoid.guide/product/lumen-h1/",
         "https://www.originofbots.com/companies/models/hecbot",
         "https://epaper.hubeidaily.net/pc/attachment/202605/28/bd322ea8-0a8d-4d4b-bcf3-044071b6397a.pdf",
-        "https://www.ctdsb.net/c1666_202507/2489680.html"
+        "https://www.ctdsb.net/c1666_202507/2489680.html",
+        "https://tech.ifeng.com/c/8i436GW3Xwe"
       ],
       "refresh": null,
       "guides": [
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
-      "status": "needs_review",
+      "last_checked": "2026-12-18",
+      "status": "ok",
       "added": "2026-12-14"
     },
     {
@@ -4417,7 +4427,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "needs_review",
       "added": "2026-12-14"
     },
@@ -4428,7 +4438,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "id": "magiclab-magicbot-x1",
       "name": "MagicBot X1",
       "maker": "MagicLab",
@@ -4468,7 +4478,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "id": "keenon-xman-l1",
       "name": "XMAN-L1",
       "maker": "KEENON Robotics",
@@ -4512,7 +4522,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "id": "lumos-nix",
       "name": "NIX",
       "maker": "Lumos Robotics",
@@ -4558,7 +4568,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "id": "rotaku-domo",
       "name": "Domo",
       "maker": "ROTAKU",
@@ -4597,7 +4607,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "id": "ubtech-walker-c",
       "name": "Walker C",
       "maker": "UBTECH Robotics",
@@ -4636,7 +4646,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "id": "noetix-dora",
       "name": "Dora",
       "maker": "Noetix Robotics",
@@ -4710,7 +4720,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "ok",
       "added": "2026-12-14"
     },
@@ -4753,7 +4763,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "needs_review",
       "added": "2026-12-14"
     },
@@ -4795,7 +4805,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "needs_review",
       "added": "2026-12-14"
     },
@@ -4809,7 +4819,7 @@
       "availability_note": "Offered by resellers (AIFITLAB with add-to-cart; Robotics Center on backorder with request-a-quote). Ti5 sells it as a 'humanoid robot reference solution' for integrators. Not yet confirmed on the maker's own site.",
       "price_usd": null,
       "price_max_usd": null,
-      "price_note": "Reseller AIFITLAB lists $120,000; Robotics Center asks for a quote. No official price.",
+      "price_note": "No official price. Resellers: AIFITLAB lists $120,000; an Alibaba listing by Hong Kong reseller OB Robot Limited shows about $71,600-72,600 (MOQ 1); Robotics Center asks for a quote.",
       "height_cm": 170,
       "weight_kg": 48,
       "dof": 44,
@@ -4831,14 +4841,15 @@
         "https://manilatimes.net/2025/04/02/tmt-newswire/globenewswire/ti5robot-to-debut-new-humanoids-in-hannover-messe-2025/2084897",
         "https://www.hannovermesse.de/produkt/t170v2-1/504979/N1566352",
         "https://sourcing.hktdc.com/en/Product-Detail/T170V2-1-Humanoid-Robot-Reference-Solution-1Z03OHA2K",
-        "https://news.sina.cn/sx/2024-07-05/detail-incazvwr4408808.d.html?vt=4"
+        "https://news.sina.cn/sx/2024-07-05/detail-incazvwr4408808.d.html?vt=4",
+        "https://www.alibaba.fr/product-detail/Ti5robot-T170A-Humanoid-Robot-44-DOF_1601744716880.html"
       ],
       "refresh": null,
       "guides": [
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "needs_review",
       "added": "2026-12-14"
     },
@@ -4853,11 +4864,11 @@
       "price_usd": null,
       "price_max_usd": null,
       "price_note": "No public price (RBTX: on request). Tracker estimate USD 100,000-150,000 (Origin of Bots).",
-      "height_cm": 148,
-      "weight_kg": 40,
+      "height_cm": null,
+      "weight_kg": null,
       "battery_hours": null,
-      "payload_kg": 5,
-      "dof": 31,
+      "payload_kg": null,
+      "dof": null,
       "software": {
         "languages": [],
         "ros2": null,
@@ -4865,7 +4876,7 @@
         "notes": "Origin of Bots lists ROS 2, Python and C++ APIs and UniX AI's UniTouch/UniFlex/UniCortex models; not confirmed by UniX AI in sources checked."
       },
       "summary": "A full-size bipedal service humanoid from UniX AI, the walking sibling of its wheeled Wanda robots, sold to businesses by quote.",
-      "spec_note": "148 cm, 40 kg, 31 body DoF (53 with two 11-DoF hands), 5 kg payload: Origin of Bots marks these as confirmed against unix-group.ai/martian (official page could not be fetched here). RBTX lists different figures (142-168 cm adjustable, 50 kg, 8-16 h battery, 12 kg dual-arm load) and another reseller says about 160 cm / 50 kg, so size and battery need checking against UniX AI.",
+      "spec_note": "Size figures conflict and none could be checked on UniX AI's own page (unix-group.ai/martian not reachable): Origin of Bots 148 cm / 40 kg / 31 body DoF / 5 kg payload; RBTX 142-168 cm adjustable, 50 kg, 29 DoF, 12 kg dual-arm load; humanoid.guide 160 cm / 50 kg / 16 DoF / ~9 h; Canada Satellite ~160 cm / ~50 kg / 30-50 kg payload. All size, DoF and payload fields left empty until the maker confirms. UniX AI's CES 2026 press release confirms Martian is a bipedal humanoid but gives no figures.",
       "sources": [
         "https://www.unix-group.ai/martian/"
       ],
@@ -4873,19 +4884,269 @@
         "https://rbtx.de/en-GB/components/humanoid/unix-ai-martian-humanoid-robot-29-dof",
         "https://www.originofbots.com/robot/martian-by-unix-ai-details-specifications-rating",
         "https://www.originofbots.com/news/unix-ai-unveils-martian-humanoid-redefining-service",
-        "https://www.canadasatellite.ca/Unix-AI-Martian-Bipedal-General-Purpose-Humanoid-Robot.htm"
+        "https://www.canadasatellite.ca/Unix-AI-Martian-Bipedal-General-Purpose-Humanoid-Robot.htm",
+        "https://menafn.com/1110568027/Unix-AI-Makes-Its-Official-Debut-At-CES-2026-Marking-A-New-Era-Of-Mass-Produced-Humanoid-Robotics",
+        "https://humanoid.guide/product/martian/",
+        "https://rbtx.de/en-GB/partners/unix-ai"
       ],
       "refresh": null,
       "guides": [
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "status": "needs_review",
       "added": "2026-12-15"
+    },
+    {
+      "id": "humanoid-hmnd-01-alpha-bipedal",
+      "name": "HMND 01 Alpha Bipedal",
+      "maker": "Humanoid",
+      "country": "United Kingdom",
+      "form": "Bipedal",
+      "availability": "Enterprise",
+      "availability_note": "Not sold off the shelf. The Robot Report (Dec 2025) says Humanoid reported 19,500 pre-orders and ongoing proof-of-concept deployments, with the early phase focused on R&D and pilots. Humanoids Daily lists a Schaeffler deployment agreement. The maker page offers an 'Early Access' route but no public order form.",
+      "price_usd": null,
+      "price_max_usd": null,
+      "price_note": "No published price; offered through pilots and RaaS. Tracker estimate: humanoid.guide lists $110,000 ('Inquire about price').",
+      "height_cm": 179,
+      "weight_kg": 90,
+      "dof": 29,
+      "payload_kg": 15,
+      "battery_hours": 4,
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": null,
+        "notes": "Runs KinetIQ, Humanoid's own four-layer AI stack on NVIDIA compute, with RL-trained whole-body locomotion control. No public SDK or ROS 2 support is documented."
+      },
+      "summary": "A full-size bipedal industrial humanoid from London-based Humanoid, the legged sibling of its wheeled HMND 01 Alpha. Offered to businesses through pilots and pre-orders.",
+      "spec_note": "Height 179 cm, weight 90 kg, 29 DOF, 15 kg payload and 2 m/s top speed come from the maker's HMND 01 page (thehumanoid.ai/hmnd-01). The battery figure is the maker's 'average run time 4 hours'; The Robot Report instead cites 3 hours of swappable power. Payload and 29 DOF (excluding end effectors) are also confirmed by The Robot Report.",
+      "sources": [
+        "https://thehumanoid.ai/hmnd-01"
+      ],
+      "other_sources": [
+        "https://www.therobotreport.com/humanoid-sayss-first-bipedal-robot-can-start-walking-just-48-hours-after-assembly/",
+        "https://humanoid.guide/product/hmnd-01-alpha-bipedal/",
+        "https://www.humanoidsdaily.com/companies"
+      ],
+      "refresh": null,
+      "guides": [
+        "how-robots-learn",
+        "safety-checklist"
+      ],
+      "status": "ok",
+      "last_checked": "2026-12-18",
+      "added": "2026-12-18"
+    },
+    {
+      "id": "eir-technology-aiq",
+      "name": "AIQ (Aiqiu)",
+      "maker": "EIR Technology",
+      "country": "China",
+      "form": "Bipedal",
+      "availability": "For sale",
+      "availability_note": "Officially put on sale on 19 Aug 2026 at the World Robot Conference in Beijing, in an Interaction edition and a Motion-Control edition (China.com, Sichuan Daily/cbgc, National Business Daily via 163.com).",
+      "price_usd": null,
+      "price_max_usd": null,
+      "price_note": "From CNY 98,000 (press, Aug 2026); the USD price is not official (Origin of Bots converts it to about USD 14,700).",
+      "height_cm": 143,
+      "weight_kg": 38,
+      "dof": 32,
+      "payload_kg": 3,
+      "battery_hours": 2,
+      "software": {
+        "languages": [],
+        "ros2": null,
+        "sdk": null,
+        "notes": "EIR's ELA (emotion, language, action) model with the ELA Harness agent framework; Jetson Orin NX 16GB for perception plus an Intel Core i5 for motion control (Origin of Bots)."
+      },
+      "summary": "An emotional-interaction humanoid from Sichuan-based EIR Technology. It has an expressive face (59 facial control points) and magnesium-alloy structural parts. It is sold in an Interaction edition and a whole-body Motion-Control edition.",
+      "spec_note": "Origin of Bots marks height 143 cm, weight 38 kg, 3 kg payload and 2 h runtime as confirmed against eir.com.cn/aiq. I could not fetch the maker page myself. The 32 body DoF figure comes from Origin of Bots only. Press gives 'under 1.6 m', the CNY 98,000 start price and the 19 Aug 2026 sale date. Sichuan press (cbgc 8151170) describes it climbing stairs on alternating legs. National Business Daily contrasts it with non-bipedal wheeled rivals.",
+      "sources": [
+        "https://www.eir.com.cn/aiq"
+      ],
+      "other_sources": [
+        "https://m.tech.china.com/articles/20260820/202608201945023.html",
+        "https://cbgc.scol.com.cn/news/7869112",
+        "https://cbgc.scol.com.cn/news/8151170",
+        "https://c.m.163.com/news/a/L4NH9N8V0512B07B.html",
+        "https://www.originofbots.com/robot/aiq-eir-technology"
+      ],
+      "refresh": null,
+      "guides": [
+        "how-robots-learn",
+        "safety-checklist"
+      ],
+      "status": "needs_review",
+      "last_checked": "2026-12-18",
+      "added": "2026-12-18"
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-18",
+      "robot": "figure-03",
+      "name": "Figure 03",
+      "maker": "Figure AI",
+      "type": "changed",
+      "changes": [],
+      "updated": [
+        "Availability note",
+        "Official sources"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "robot": "tesla-optimus-gen3",
+      "name": "Optimus Gen 3",
+      "maker": "Tesla",
+      "type": "changed",
+      "changes": [],
+      "updated": [
+        "Availability note",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "robot": "ubtech-walker-s3",
+      "name": "Walker S3",
+      "maker": "UBTECH Robotics",
+      "type": "changed",
+      "changes": [],
+      "updated": [
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "robot": "cyborg-r01",
+      "name": "CYBORG R01",
+      "maker": "Cyborg Robotics",
+      "type": "changed",
+      "changes": [],
+      "updated": [
+        "Spec notes",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "robot": "ff-master",
+      "name": "FF Master",
+      "maker": "Faraday Future",
+      "type": "changed",
+      "changes": [
+        {
+          "field": "Weight",
+          "from": "39 kg",
+          "to": "?"
+        }
+      ],
+      "updated": [
+        "Spec notes",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "robot": "mirrorme-bolt",
+      "name": "Bolt",
+      "maker": "MirrorMe Technology",
+      "type": "changed",
+      "changes": [],
+      "updated": [
+        "Spec notes",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "robot": "deep-robotics-dr01",
+      "name": "DR01",
+      "maker": "DEEP Robotics",
+      "type": "changed",
+      "changes": [],
+      "updated": [
+        "Spec notes",
+        "Official sources",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "robot": "hecbot-lumen",
+      "name": "Lumen series (S1, H1)",
+      "maker": "Guanggu Dongzhi (HECbot)",
+      "type": "changed",
+      "changes": [],
+      "updated": [
+        "Spec notes",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "robot": "ti5robot-t170a",
+      "name": "T170A",
+      "maker": "Ti5ROBOT (Titanium Tiger Robot Technology)",
+      "type": "changed",
+      "changes": [],
+      "updated": [
+        "Price details",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "robot": "unix-ai-martian",
+      "name": "Martian",
+      "maker": "UniX AI",
+      "type": "changed",
+      "changes": [
+        {
+          "field": "Height",
+          "from": "148 cm",
+          "to": "?"
+        },
+        {
+          "field": "Weight",
+          "from": "40 kg",
+          "to": "?"
+        },
+        {
+          "field": "Payload",
+          "from": "5 kg",
+          "to": "?"
+        },
+        {
+          "field": "DOF",
+          "from": "31",
+          "to": "?"
+        }
+      ],
+      "updated": [
+        "Spec notes",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "robot": "humanoid-hmnd-01-alpha-bipedal",
+      "name": "HMND 01 Alpha Bipedal",
+      "maker": "Humanoid",
+      "type": "added",
+      "text": "New robot added: HMND 01 Alpha Bipedal by Humanoid."
+    },
+    {
+      "date": "2026-12-18",
+      "robot": "eir-technology-aiq",
+      "name": "AIQ (Aiqiu)",
+      "maker": "EIR Technology",
+      "type": "added",
+      "text": "New robot added: AIQ (Aiqiu) by EIR Technology."
+    },
     {
       "date": "2026-12-17",
       "robot": "figure-03",
