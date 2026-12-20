@@ -879,9 +879,10 @@
   }
   function threadStatus(t) {
     if (t.accepted_post_id) return '<span class="st ok">✓ Solved</span>';
-    // an open question stays marked until it is solved or another member replies (the author's own follow-ups do not count)
-    if (t.kind === "ask" && !/^welcome\b/i.test(t.title || "") && (t.others == null ? t.replies : t.others) === 0) return '<span class="st open">● Needs an answer</span>';
-    return "";
+    // an open question is marked until someone replies; once there is a reply it shows as answered until it is solved
+    if (t.kind !== "ask" || /^welcome\b/i.test(t.title || "")) return "";
+    if (!t.replies) return '<span class="st open">● Needs an answer</span>';
+    return '<span class="st ans">● Answered</span>';
   }
   function threadRow(t, i) {
     var k = KINDS[t.kind] || KINDS.ask, names = robotNames(t);
@@ -980,7 +981,7 @@
         if (f.robot && robotNames(t).join("|").indexOf(fullName(robot(f.robot) || { maker: "", name: f.robot })) < 0) return false;
         if (f.lang && t.lang !== f.lang) return false;
         if (f.topic && t.topic !== f.topic) return false;
-        if (f.status === "open" && !(t.kind === "ask" && !t.accepted_post_id)) return false;
+        if (f.status === "open" && !(t.kind === "ask" && !t.accepted_post_id && !t.replies)) return false;
         if (f.status === "solved" && !t.accepted_post_id) return false;
         if (q && (t.title + " " + t.body + " " + robotNames(t).join(" ")).toLowerCase().indexOf(q) < 0) return false;
         return true;
@@ -1091,6 +1092,7 @@
       var ids = (t.robots && t.robots.length) ? t.robots : (t.topic && t.topic.indexOf("robot:") === 0 ? [t.topic.slice(6)] : []);
       var accepted = res.posts.filter(function (p) { return t.accepted_post_id && String(p.id) === String(t.accepted_post_id); })[0] || null;
       var rest = res.posts.filter(function (p) { return p !== accepted; });
+      t.replies = res.posts.length;   // the thread page counts the replies it just loaded, so the status matches them
       var canAccept = mine(t.author_id) && t.kind === "ask";
       function postHTML(p, isAcc) {
         return '<div class="post' + (isAcc ? " acc" : "") + '"><span class="meta">' + (isAcc ? '<b class="accl">✓ Accepted answer</b> &middot; ' : "") + by(p.author) + " &middot; " + esc(when(p.created_at)) + "</span>" +

@@ -531,3 +531,4 @@ a.tag.new{text-decoration:none}
 .gcard:hover a.title{color:var(--y)}
 .gcard a.title:focus-visible{outline:none}
 .gcard:focus-within{outline:2px solid var(--y);outline-offset:2px}
+.st.ans{color:#8fb8ff}
