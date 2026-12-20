@@ -4875,19 +4875,19 @@
       "price_usd": null,
       "price_max_usd": null,
       "price_note": "No public price (RBTX: on request). Tracker estimate USD 100,000-150,000 (Origin of Bots).",
-      "height_cm": null,
-      "weight_kg": null,
+      "height_cm": 148,
+      "weight_kg": 40,
       "battery_hours": null,
-      "payload_kg": null,
-      "dof": null,
+      "payload_kg": 5,
+      "dof": 31,
       "software": {
         "languages": [],
         "ros2": null,
         "sdk": null,
         "notes": "Origin of Bots lists ROS 2, Python and C++ APIs and UniX AI's UniTouch/UniFlex/UniCortex models; not confirmed by UniX AI in sources checked."
       },
-      "summary": "A full-size bipedal service humanoid from UniX AI, the walking sibling of its wheeled Wanda robots, sold to businesses by quote.",
-      "spec_note": "Size figures conflict and none could be checked on UniX AI's own page (unix-group.ai/martian not reachable): Origin of Bots 148 cm / 40 kg / 31 body DoF / 5 kg payload; RBTX 142-168 cm adjustable, 50 kg, 29 DoF, 12 kg dual-arm load; humanoid.guide 160 cm / 50 kg / 16 DoF / ~9 h; Canada Satellite ~160 cm / ~50 kg / 30-50 kg payload. All size, DoF and payload fields left empty until the maker confirms. UniX AI's CES 2026 press release confirms Martian is a bipedal humanoid but gives no figures.",
+      "summary": "A 148 cm, 40 kg bipedal service humanoid from UniX AI, the walking sibling of its wheeled Wanda robots. It is sold to businesses by quote, including through the RBTX marketplace.",
+      "spec_note": "From UniX AI's own Martian page (read 2026-12-19): 148 cm, 40 kg, 5 kg payload, max speed 4 m/s, 150 N.m peak motor torque, 48 V / 9 Ah battery. DoF 31 is the sum of the per-part figures on that page (6 per leg, 7 per arm, 3 waist, 2 head; hands with 11 DoF each not counted); the page gives no total. Battery runtime in hours is not published. Other listings differ (RBTX 142-168 cm adjustable, 50 kg, 29 DoF; humanoid.guide 160 cm / 50 kg); the maker figures are used.",
       "sources": [
         "https://www.unix-group.ai/martian/"
       ],
@@ -4906,7 +4906,7 @@
         "safety-checklist"
       ],
       "last_checked": "2026-12-19",
-      "status": "needs_review",
+      "status": "ok",
       "added": "2026-12-15"
     },
     {
@@ -4998,6 +4998,39 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-19",
+      "robot": "unix-ai-martian",
+      "name": "Martian",
+      "maker": "UniX AI",
+      "type": "changed",
+      "changes": [
+        {
+          "field": "Height",
+          "from": "?",
+          "to": "148 cm"
+        },
+        {
+          "field": "Weight",
+          "from": "?",
+          "to": "40 kg"
+        },
+        {
+          "field": "Payload",
+          "from": "?",
+          "to": "5 kg"
+        },
+        {
+          "field": "DOF",
+          "from": "?",
+          "to": "31"
+        }
+      ],
+      "updated": [
+        "Description",
+        "Spec notes"
+      ]
+    },
     {
       "date": "2026-12-19",
       "robot": "wandercraft-calvin-40",

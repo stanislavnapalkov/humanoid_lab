@@ -40,8 +40,15 @@ for (const r of db.robots) {
       r.status = r.status === "needs_review" ? r.status : "ok";
     }
   } catch (e) {
-    r.status = "needs_review";
-    report.push(`${r.id}: could not fetch (${e.message})`);
+    // "fetch failed" / timeout = our own network could not reach the site (blocked proxy, DNS, offline).
+    // That says nothing about the robot, so keep its status and only report it.
+    // An HTTP error (404, 500…) means the site answered badly: flag it for a human.
+    if (String(e.message).startsWith("HTTP ")) {
+      r.status = "needs_review";
+      report.push(`${r.id}: could not fetch (${e.message})`);
+    } else {
+      report.push(`${r.id}: skipped, network could not reach ${new URL(r.refresh.url).host} (${e.message}); status kept`);
+    }
   }
 }
 
