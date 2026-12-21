@@ -45,6 +45,11 @@
       document.getElementById("home").href = base;
       var l = document.querySelectorAll("footer a[data-p]");
       for (var i = 0; i < l.length; i++) l[i].href = base + "#/" + l[i].getAttribute("data-p");
+      // an old address of the 3D teardown (the robot was renamed) goes straight to the current one
+      if (/\/teardown\/kage-[^\/]*\.html$/.test(location.pathname) && !/kage-lb-2\.html$/.test(location.pathname)) {
+        location.replace(base + "teardown/kage-lb-2.html" + location.hash);
+        return;
+      }
       var ic = document.createElement("link"); ic.rel = "icon"; ic.type = "image/svg+xml"; ic.href = base + "favicon.svg"; document.head.appendChild(ic);
     })();
   </script>

@@ -532,3 +532,6 @@ a.tag.new{text-decoration:none}
 .gcard a.title:focus-visible{outline:none}
 .gcard:focus-within{outline:2px solid var(--y);outline-offset:2px}
 .st.ans{color:#8fb8ff}
+
+/* long source links (full URLs) wrap instead of widening the page on a phone */
+main a{overflow-wrap:anywhere}
