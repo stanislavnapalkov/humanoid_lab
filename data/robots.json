@@ -1131,7 +1131,8 @@
         "https://www.1x.tech/neo",
         "https://www.1x.tech/discover/neo-home-robot",
         "https://www.1x.tech/discover/neo-factory",
-        "https://1x.tech/discover/neo-factory"
+        "https://1x.tech/discover/neo-factory",
+        "https://1x.tech/discover/neo-home-robot"
       ],
       "other_sources": [
         "https://www.humanoidsdaily.com/news/1x-neo-developers-december-runtime-2026-bornich",
@@ -1144,7 +1145,14 @@
         "safety-checklist"
       ],
       "last_checked": "2026-12-20",
-      "status": "ok"
+      "status": "ok",
+      "tasks": {
+        "laundry": {
+          "shown": "maker",
+          "note": "1X says NEO folds laundry at home. For chores it has not learned yet, a remote 1X Expert can guide it, so some tasks may be done with a person at the controls.",
+          "source": "https://1x.tech/discover/neo-home-robot"
+        }
+      }
     },
     {
       "id": "menlo-asimov-1",
@@ -1351,7 +1359,14 @@
         "safety-checklist"
       ],
       "last_checked": "2026-12-20",
-      "status": "ok"
+      "status": "ok",
+      "tasks": {
+        "laundry": {
+          "shown": "maker",
+          "note": "Figure says Figure 03 does laundry at home on its own; its videos show folding towels and loading a washing machine. It is not for sale yet.",
+          "source": "https://figure.ai/figure"
+        }
+      }
     },
     {
       "id": "ubtech-walker-s2",

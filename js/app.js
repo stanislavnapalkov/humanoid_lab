@@ -3,7 +3,7 @@
   var main = document.getElementById("main");
   var DATA = { robots: [], guides: [], updated: "" };
   var picked = [];            // robot ids chosen for comparison
-  var finderAnswers = { budget: "any", height: "any", lang: "any" };
+  var finderAnswers = { budget: "any", height: "any", lang: "any", task: "any" };
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -328,7 +328,7 @@
   // one clear tab title and one-sentence description per page
   var TITLES = {
     home: ["HUMANOID//LAB: compare and train humanoid robots", "Find the right humanoid robot in a minute, then learn how to train it."],
-    finder: ["Robot finder | HUMANOID//LAB", "Answer three quick questions and see which humanoid robots fit your budget, size and software."],
+    finder: ["Robot finder | HUMANOID//LAB", "Answer four quick questions and see which humanoid robots fit your budget, size and software."],
     robots: ["All robots | HUMANOID//LAB", "Every humanoid robot we track, with price, height, battery and software where it is published."],
     compare: ["Compare robots | HUMANOID//LAB", "Put up to three humanoid robots side by side. Unknown specs stay marked."],
     updates: ["What changed | HUMANOID//LAB", "Every change to the robot list: new robots, prices, specs and availability, day by day."],
@@ -371,7 +371,7 @@
   function home() {
     main.innerHTML =
       '<h1 class="typed-wrap" aria-label="' + HERO + '"><span class="ghost" aria-hidden="true">' + HERO + '</span><span id="typed" class="cursor" aria-hidden="true"></span></h1>' +
-      '<p class="lead">Answer three quick questions, see matching humanoid robots side by side, then learn how to train them. ' +
+      '<p class="lead">Answer four quick questions, see matching humanoid robots side by side, then learn how to train them. ' +
       DATA.robots.length + ' robots tracked. Specs refresh every day.</p>' +
       '<div id="homeprog" title="Open your progress">' + progStrip() + '</div>' +
       '<div class="ctas"><a class="btn" href="#/finder">Start the finder</a><a class="btn ghost" href="#/robots">Browse all robots</a></div>' +
@@ -433,7 +433,7 @@
       return '<label><input type="radio" name="' + name + '" value="' + val + '"' + (finderAnswers[name] === val ? " checked" : "") + "><span>" + label + "</span></label>";
     }
     main.innerHTML =
-      "<h1>Robot finder</h1><p class=\"lead\">Three questions. Robots with missing data stay in the list and are marked <b class=\"red\">?</b> (the maker has not published it yet), so you never lose a match by accident.</p>" +
+      "<h1>Robot finder</h1><p class=\"lead\">Four questions. Robots with missing data stay in the list and are marked <b class=\"red\">?</b> (the maker has not published it yet), so you never lose a match by accident.</p>" +
       '<form class="finder" id="ff">' +
       '<fieldset><legend>1. <span>What is your budget?</span></legend><div class="opts">' +
       opt("budget", "any", "Any") + opt("budget", "20000", "Under $20K") + opt("budget", "50000", "Under $50K") + opt("budget", "100000", "Under $100K") + "</div></fieldset>" +
@@ -441,10 +441,12 @@
       opt("height", "any", "Any") + opt("height", "small", "Small (under 150 cm)") + opt("height", "human", "Human size (150 cm and up)") + "</div></fieldset>" +
       '<fieldset><legend>3. <span>Which programming language or software do you need?</span></legend><div class="opts">' +
       opt("lang", "any", "Any") + opt("lang", "Python", "Python") + opt("lang", "C++", "C++") + opt("lang", "ROS 2", "ROS 2") + "</div></fieldset>" +
+      '<fieldset><legend>4. <span>What should it do at home?</span></legend><div class="opts">' +
+      opt("task", "any", "Any") + opt("task", "laundry", "Laundry (wash, fold, put away)") + "</div></fieldset>" +
       "</form><div id=\"results\"></div>";
     var form = document.getElementById("ff");
     form.addEventListener("change", function () {
-      ["budget", "height", "lang"].forEach(function (n) { finderAnswers[n] = form.elements[n].value; });
+      ["budget", "height", "lang", "task"].forEach(function (n) { finderAnswers[n] = form.elements[n].value; });
       renderResults();
       award({ label: "First match", mission: "match" });
     });
@@ -466,6 +468,8 @@
         out.push(has ? "yes" : "no");
       }
     }
+    // a home task counts only when the maker has shown the robot doing it; robots without that are left out
+    if (a.task && a.task !== "any") out.push(r.tasks && r.tasks[a.task] ? "yes" : "no");
     if (out.indexOf("no") > -1) return "no";
     return out.indexOf("unknown") > -1 ? "unknown" : "yes";
   }
@@ -475,13 +479,14 @@
       .filter(function (x) { return x.m !== "no"; })
       .sort(function (a, b) { return (a.m === "yes" ? 0 : 1) - (b.m === "yes" ? 0 : 1); });
     var box = document.getElementById("results");
-    var asked = ["budget", "height", "lang"].filter(function (n) { return finderAnswers[n] !== "any"; });
+    var asked = ["budget", "height", "lang", "task"].filter(function (n) { return finderAnswers[n] !== "any"; });
     var unknownN = scored.filter(function (x) { return x.m === "unknown"; }).length;
-    box.innerHTML = bestMatch(scored, asked) +
+    var taskNote = finderAnswers.task === "laundry" ? '<p class="notice">No humanoid you can buy does a whole load of laundry on its own yet. These are the robots whose makers have shown them doing laundry at home; check how each one does it before you buy.</p>' : "";
+    box.innerHTML = bestMatch(scored, asked) + taskNote +
       "<h2>" + scored.length + " match" + (scored.length === 1 ? "" : "es") + "</h2>" +
       (unknownN && asked.length ? '<p class="meta">' + unknownN + " robot" + (unknownN === 1 ? " has" : "s have") + " answers the maker has not published, so we cannot be sure they fit. They are listed after the sure matches.</p>" : "") +
       (scored.length ? '<div class="grid">' + scored.map(function (x, i) { return robotCard(x.r, i, x.m); }).join("") + "</div>"
-        : '<div class="empty">No robots match. Try a higher budget or a different language.</div>') +
+        : '<div class="empty">No robots match. Try a higher budget' + (finderAnswers.task !== "any" ? ", set the task to Any" : "") + " or a different language.</div>") +
       compareBar();
     wirePicks(box);
   }
@@ -491,11 +496,12 @@
     if (!asked.length) return '<p class="bm hint"><b>Pick an answer above</b> and we will name your best match.</p>';
     var known = function (r) { return [r.price_usd, r.height_cm, r.software].filter(function (v) { return v != null; }).length; };
     var sure = scored.filter(function (x) { return x.m === "yes"; }).sort(function (a, b) { return known(b.r) - known(a.r) || (a.r.availability === "For sale" ? 0 : 1) - (b.r.availability === "For sale" ? 0 : 1); });
-    if (!sure.length) return '<p class="bm hint"><b>No sure match yet.</b> Try a higher budget or another language.</p>';
+    if (!sure.length) return '<p class="bm hint"><b>No sure match yet.</b> Try a higher budget' + (finderAnswers.task !== "any" ? ", set the task to Any" : "") + " or another language.</p>";
     var r = sure[0].r, a = finderAnswers, why = [];
     if (a.budget !== "any") why.push("from " + money(r.price_usd) + ", under $" + (+a.budget / 1000) + "K");
     if (a.height !== "any") why.push(r.height_cm + " cm");
     if (a.lang !== "any") why.push(a.lang);
+    if (a.task === "laundry") why.push("laundry shown by the maker");
     return '<a class="bm" href="#/robot/' + esc(r.id) + '"><span class="fl">Best match for you</span><b>' + esc(r.maker) + " " + esc(r.name) + '</b><span class="fmeta">' + esc(why.join(" · ")) + ". Open the spec sheet &rarr;</span></a>";
   }
 
@@ -684,6 +690,7 @@
       "<p>" + esc(r.availability_note || "") + "</p><p>" + esc(r.price_note || "") + "</p>" +
       (r.software && r.software.notes ? "<p>" + esc(r.software.notes) + "</p>" : "") +
       (r.spec_note ? '<p class="notice">' + esc(r.spec_note) + "</p>" : "") +
+      (r.tasks && r.tasks.laundry ? '<h2>Home tasks</h2><p><b>Laundry.</b> ' + esc(r.tasks.laundry.note) + ' <a href="' + esc(r.tasks.laundry.source) + '" rel="noopener" target="_blank">Maker&rsquo;s page</a></p>' : "") +
       teardownBlock(r) +
       robotChanges(r) + datasetCredit(r) +
       "<h2>Official sources</h2>" + (r.sources.length ? "<ul>" + r.sources.map(function (s) { return '<li><a href="' + esc(s) + '" rel="noopener" target="_blank">' + esc(s) + "</a></li>"; }).join("") + "</ul>"

@@ -15,7 +15,7 @@
     return page("About", "A free place to compare humanoid robots and learn how to train them.",
       "<p>I'm Stan, a Software QA Engineer who enjoys testing web and mobile apps and building AI-powered prototypes. I made HUMANOID//LAB for tech enthusiasts who like comparing robots, write code, and want to train humanoid robots themselves.</p>" +
       "<h2>What you can do here</h2>" +
-      "<ul><li><b>Find a robot:</b> answer three quick questions about budget, size and software, and see which robots fit.</li>" +
+      "<ul><li><b>Find a robot:</b> answer four quick questions about budget, size, software and what it should do at home (like laundry), and see which robots fit.</li>" +
       "<li><b>Compare:</b> put up to three robots side by side. Specs nobody has published stay marked <b class=\"red\">?</b> so you never mistake a gap for a fact.</li>" +
       "<li><b>Learn:</b> read the starter training guides.</li>" +
       "<li><b>Ask and share:</b> use the forum to ask questions, post code and show your builds.</li></ul>" +
