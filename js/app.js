@@ -376,10 +376,10 @@
       '<div id="homeprog" title="Open your progress">' + progStrip() + '</div>' +
       '<div class="ctas"><a class="btn" href="#/finder">Start the finder</a><a class="btn ghost" href="#/robots">Browse all robots</a></div>' +
       '<h2>Newest guides</h2><div class="grid">' + DATA.guides.map(guideCard).join("") + "</div>" +
-      // the KAGE VN-1 teardown's auto tour, under the guides, playing and repeating; the whole frame links to the full teardown
-      '<h2>Live 3D teardown</h2><a class="hometour" href="teardown/kage-vn-1.html" aria-label="Open the KAGE VN-1 3D teardown">' +
-      '<span class="ht-frame"><iframe data-src="teardown/kage-vn-1.html#kiosk" title="KAGE VN-1 3D teardown, auto tour" tabindex="-1" aria-hidden="true"></iframe></span>' +
-      '<span class="td-cta"><b>KAGE VN-1 &middot; open the full teardown &rarr;</b><small>KAGE VN-1 is HUMANOID//LAB&rsquo;s own concept robot, built around <b>Tendon Drive</b>: artificial muscles pull every joint through tendons, as in a body, and you can watch each tendon glow with its load. Human-like joints, a heel-to-toe walk, a thumb that holds a glass the way a person does. 1.73&nbsp;m, 61&nbsp;kg. Watch it walk, charge and pick up a glass, then open its head, torso, arm, hand, leg or foot. Performance numbers follow Figure&nbsp;03&rsquo;s published specs. On a phone it opens full screen.</small></span></a>' +
+      // the KAGE LB-2 teardown's auto tour, under the guides, playing and repeating; the whole frame links to the full teardown
+      '<h2>Live 3D teardown</h2><a class="hometour" href="teardown/kage-lb-2.html" aria-label="Open the KAGE LB-2 3D teardown">' +
+      '<span class="ht-frame"><iframe data-src="teardown/kage-lb-2.html#kiosk" title="KAGE LB-2 3D teardown, auto tour" tabindex="-1" aria-hidden="true"></iframe></span>' +
+      '<span class="td-cta"><b>KAGE LB-2 &middot; open the full teardown &rarr;</b><small>KAGE LB-2 is HUMANOID//LAB&rsquo;s own concept robot, built around <b>Tendon Drive</b>: artificial muscles pull every joint through tendons, as in a body, and you can watch each tendon glow with its load. Human-like joints, a heel-to-toe walk, a thumb that holds a glass the way a person does. 1.73&nbsp;m, 61&nbsp;kg. Watch it walk, charge and pick up a glass, then open its head, torso, arm, hand, leg or foot. Performance numbers follow Figure&nbsp;03&rsquo;s published specs. On a phone it opens full screen.</small></span></a>' +
       // credit for the simulator code (MIT licence: the notice travels with it, see teardown/LICENSE-teardown.txt)
       '<p class="htcredit">Built with <a href="https://github.com/elvarofficial/teardown" rel="noopener" target="_blank">teardown</a> and <a href="https://threejs.org" rel="noopener" target="_blank">three.js</a> &middot; <a href="#/about">MIT licenses</a></p>';
     typeText(document.getElementById("typed"), HERO, startTour);
@@ -667,8 +667,8 @@
     if (!td || !/^teardown\/[a-z0-9-]+\.html$/.test(td.url)) return "";
     var img = /^teardown\/[a-z0-9-]+\.(jpg|png)$/.test(td.image || "") ? td.image : "";
     return '<h2>3D teardown</h2><a class="teardown" href="' + esc(td.url) + '">' +
-      (img ? '<img src="' + esc(img) + '" alt="KAGE VN-1 3D model with its torso opened" loading="lazy" width="1600" height="900">' : "") +
-      '<span class="td-cta"><b>KAGE VN-1 &middot; open the 3D teardown &rarr;</b><small>Walk it, dock it on the charger, grip a glass, watch its tendons glow with the load, open six assemblies. ' + esc(td.note || "") + "</small></span></a>";
+      (img ? '<img src="' + esc(img) + '" alt="KAGE LB-2 3D model with its torso opened" loading="lazy" width="1600" height="900">' : "") +
+      '<span class="td-cta"><b>KAGE LB-2 &middot; open the 3D teardown &rarr;</b><small>Walk it, dock it on the charger, grip a glass, watch its tendons glow with the load, open six assemblies. ' + esc(td.note || "") + "</small></span></a>";
   }
   function robotPage(id) {
     var r = robot(id);
@@ -841,7 +841,7 @@
   }
   function fail(er) { toast(friendly(er && er.message), "err"); }
 
-  // The 3D teardown page (teardown/kage-vn-1.html) is a separate page without the account code; it draws the same
+  // The 3D teardown page (teardown/kage-lb-2.html) is a separate page without the account code; it draws the same
   // header from this small copy: the username and the chip's numbers, nothing else. Removed on sign-out.
   var HKEY = "hl_header_v1";
   function cacheHeader() {

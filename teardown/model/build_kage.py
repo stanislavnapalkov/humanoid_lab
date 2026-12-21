@@ -1,6 +1,9 @@
-# KAGE VN-1, modelled in Blender from code (bpy). An original humanoid at 1.73 m: matte black armour plates with real
+# KAGE LB-2, modelled in Blender from code (bpy). An original humanoid at 1.73 m: matte black armour plates with real
 # gaps between them, a chrome spine and ribcage, white structural "bones", braided cables, chrome-ringed actuator drums,
-# red and acid-yellow marks. Only the general mecha-anatomy look is shared with the references; every shape here is
+# red and acid-yellow marks. v3: human-like joints (ball shoulders and hips, condyle knees with a kneecap, an elbow
+# with its olecranon, ball wrists and ankles, rubber bellows over every joint), artificial muscle packs in place of the
+# pistons (the simulator draws their tendons live across the joints), rubber grip pads on the fingers and palm, and
+# sapphire-glass windows over the forearm and shin tendons and over the visor. Only the general mecha-anatomy look is shared with the references; every shape here is
 # drawn from scratch and no logo, lettering or part of another artist's design is copied.
 #
 # Every rigid segment is an Empty "SEG_<name>" at its joint, its meshes inside in the joint's frame, so the simulator
@@ -75,6 +78,15 @@ mat('cell', srgb('#3b3e44'), 0.6, 0.35)
 mat('board', srgb('#0c3b2a'), 0.1, 0.5)
 mat('screen', srgb('#101214'), 0.0, 0.2)
 mat('decal', (1, 1, 1), 0.0, 0.5, tex='decals.png')
+mat('matte', srgb('#2b2d32'), 0.0, 0.78)             # matte ceramic composite
+mat('grip', srgb('#17181a'), 0.0, 0.92)              # soft-touch rubber: finger, palm and sole pads
+mat('muscle', srgb('#2e3238'), 0.35, 0.5, coat=0.3)  # the artificial muscle packs: braided sleeve
+def sapphire():
+    m = mat('sapphire', srgb('#e8f1f7'), 0.0, 0.03, coat=1.0)
+    p = m.node_tree.nodes['Principled BSDF']
+    p.inputs['Transmission Weight'].default_value = 1.0
+    p.inputs['IOR'].default_value = 1.77              # sapphire
+sapphire()
 
 # ------------------------------------------------------------------ scene graph helpers
 def empty(name, parent=None, loc=(0, 0, 0)):
@@ -245,6 +257,33 @@ def piston(parent, a, b, r=0.009, body='gunmetal', rod='chrome'):
     prim('sphere', parent, 'chrome', tuple(A), r=r * 1.1, n=16, rings=8)
     prim('sphere', parent, 'chrome', tuple(Bv), r=r * 0.8, n=16, rings=8)
 
+def muscle(parent, a, b, r=0.011, name='muscle', shell=None, d=None):
+    """an artificial muscle pack from a to b: a braided sleeve with ribs, chrome end fittings where its tendon leaves"""
+    A, Bv = Vector(a), Vector(b)
+    mid = [tuple(A.lerp(Bv, t) + Vector((0, 0, 0))) for t in (0.0, 0.5, 1.0)]
+    tube(name, parent, mid, r, 'muscle', res=2, shell=shell, d=d)
+    for t in (0.2, 0.4, 0.6, 0.8):
+        c = A.lerp(Bv, t)
+        ax = (Bv - A).normalized()
+        o = prim('torus', parent, 'rubber', tuple(c), R=r * 1.02, r=r * 0.16, n=20, m=6, shell=shell, d=d)
+        o.rotation_mode = 'QUATERNION'
+        o.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(B(*ax))
+    for c, rr in ((A, r * 0.85), (Bv, r * 0.7)):
+        prim('sphere', parent, 'chrome', tuple(c), r=rr, n=16, rings=8, shell=shell, d=d)
+
+def bellows(parent, loc, axis, R, n=3, pitch=0.008, r=0.0045, mat_='rubber', shell=None, d=None):
+    """a rubber gaiter over a joint: n rings along an axis"""
+    off = {'x': (1, 0, 0), 'y': (0, 1, 0), 'z': (0, 0, 1)}[axis]
+    for k in range(n):
+        c = tuple(loc[i] + off[i] * (k - (n - 1) / 2) * pitch for i in range(3))
+        prim('torus', parent, mat_, c, axis=axis, R=R * (1 - 0.06 * abs(k - (n - 1) / 2)), r=r, n=36, m=8, shell=shell, d=d)
+
+def ball(parent, loc, r, ring_axis='y', ring=True):
+    """a ball joint: a chrome ball, a steel equator band, a rubber socket ring"""
+    prim('sphere', parent, 'chrome', loc, r=r, n=36, rings=18)
+    if ring:
+        prim('torus', parent, 'rubber', loc, axis=ring_axis, R=r * 1.02, r=r * 0.16, n=36, m=8)
+
 def decal(parent, loc, size, uv, rot=(0, 0, 0), shell=None, d=None):
     """a small decal quad from the sheet; uv = (u0, v0, u1, v1) in the 512x256 sheet, top-left origin"""
     w, h = size
@@ -263,7 +302,7 @@ def anchor(name, parent, loc):
 
 # ------------------------------------------------------------------ the skeleton frames (rest pose, three.js metres)
 H = 0.93
-ROOT = empty('KAGE_VN1')
+ROOT = empty('KAGE_LB2')
 SEG = {}
 def seg(name, world):
     e = empty('SEG_' + name, ROOT, world)
@@ -415,6 +454,8 @@ finish(o, Hd, 'armor_gloss', solid=0.006, bevel=0.002, shell='front', d=(0, 0.02
 # the visor slit: a glowing band, and the black glass over it
 o = grid('visor', lambda p, v: helm(p, v, -0.003), -1.1, 1.1, 0.04, 0.11, 28, 2, out_hint=lambda x, y, z: (x, y, z))
 finish(o, Hd, 'visor', solid=0.002, shell='front', d=(0, 0.02, 0.15))
+o = grid('visorglass', lambda p, v: helm(p, v, 0.004), -1.16, 1.16, 0.0, 0.14, 30, 3, out_hint=lambda x, y, z: (x, y, z))
+finish(o, Hd, 'sapphire', solid=0.0015, shell='front', d=(0, 0.02, 0.15))
 anchor('face', Hd, (0.05, 0.01, 0.1))
 # cheek and jaw guards, faceted, with vents
 for s in (-1, 1):
@@ -463,9 +504,9 @@ UA = seg('upperarm', (0.218, H + 0.10 + 0.38, 0))
 prim('cyl', UA, 'bone', (0, -0.15, 0), r=0.018, h=0.22, n=24, bevel=0.004)
 for y in (-0.035, -0.27):
     prim('cyl', UA, 'chrome', (0, y, 0), r=0.024, h=0.03, n=28, bevel=0.003)
-actuator(UA, (0, -0.12, 0), 'y', 0.028, 0.04, bolts=6)
-piston(UA, (0.0, -0.06, 0.035), (0.0, -0.25, 0.03))
-piston(UA, (0.0, -0.06, -0.035), (0.0, -0.25, -0.03))
+ball(UA, (0, 0, 0), 0.036, ring_axis='y')                       # the shoulder: a ball joint, three axes
+muscle(UA, (0.0, -0.06, 0.034), (0.0, -0.245, 0.03), r=0.012)    # biceps pack (its tendon crosses the elbow)
+muscle(UA, (0.0, -0.06, -0.034), (0.0, -0.245, -0.03), r=0.011)  # triceps pack
 tube('acable', UA, [(0.03, -0.02, -0.02), (0.035, -0.12, -0.03), (0.03, -0.24, -0.02)], 0.004, 'cable')
 ua_prof = [(-0.06, 0.054), (-0.12, 0.052), (-0.2, 0.046), (-0.25, 0.042)]
 o = grid('deltoid', lambda u, v: (0.012 + 0.062 * math.sin(v) * math.sin(u), 0.046 * math.cos(v) - 0.012, 0.06 * math.sin(v) * math.cos(u)), -math.pi, math.pi, 0.0, 1.3, 36, 10, out_hint=lambda x, y, z: (x - 0.012, y + 0.012, z))
@@ -473,24 +514,33 @@ finish(o, UA, 'armor', solid=0.006, bevel=0.002, shell='part', d=(0.06, 0.06, 0)
 prim('box', UA, 'accent_red', (0.05, -0.0, 0.04), scale=(0.003, 0.012, 0.004), rot=(0, 0.8, 0), shell='part', d=(0.06, 0.06, 0))
 lathe_plate('bicep', UA, ua_prof, -0.85, 0.85, -0.25, -0.07, shell='front', d=(0, 0, 0.08))
 lathe_plate('tricep', UA, ua_prof, 2.3, 3.98, -0.25, -0.07, matname='carbon', shell='back', d=(0, 0, -0.08))
-lathe_plate('arm_out', UA, ua_prof, 1.0, 2.15, -0.22, -0.1, shell='side', d=(0.08, 0, 0))
+lathe_plate('arm_out', UA, ua_prof, 1.0, 2.15, -0.22, -0.1, matname='matte', shell='side', d=(0.08, 0, 0))
 anchor('shoulder', UA, (0.02, 0.0, 0.05))
 anchor('upperarm', UA, (0.04, -0.14, 0.04))
 
 # ================================================================== FOREARM (origin: the elbow)
 FA = seg('forearm', (0.218, H + 0.10 + 0.38 - 0.29, 0))
-actuator(FA, (0, 0, 0), 'x', 0.036, 0.07)
+# the elbow, as in an arm: a chrome spool (trochlea) between two rounded condyles, the olecranon behind, a gaiter below
+prim('cyl', FA, 'chrome', (0, 0, 0), axis='x', r=0.026, h=0.05, n=40, bevel=0.004)
+for x in (-0.03, 0.03):
+    prim('sphere', FA, 'chrome', (x, 0, 0), r=0.027, n=32, rings=16, scale=(0.75, 1, 1))
+prim('sphere', FA, 'bone', (0, 0.006, -0.03), r=0.02, n=28, rings=14, scale=(1.1, 1.25, 0.8))
+bellows(FA, (0, -0.045, 0), 'y', 0.036, n=3, pitch=0.009, r=0.005)
 anchor('elbow', FA, (0.045, 0, 0))
 for x in (-0.012, 0.012):
     prim('cyl', FA, 'chrome', (x, -0.13, -0.004), r=0.0075, h=0.2, n=16, bevel=0.002)
 prim('cyl', FA, 'bone', (0, -0.08, 0.012), r=0.014, h=0.09, n=20, bevel=0.004)
-piston(FA, (0.0, -0.03, 0.03), (0.0, -0.22, 0.022), r=0.008)
+muscle(FA, (0.0, -0.06, -0.03), (0.0, -0.2, -0.024), r=0.009)   # finger extensor pack (back of the forearm)
+anchor('tendons', FA, (0.03, -0.14, 0.03))
 tube('fcable', FA, [(-0.025, -0.02, -0.02), (-0.03, -0.12, -0.025), (-0.02, -0.23, -0.015)], 0.0038, 'cable')
 fa_prof = [(-0.03, 0.044), (-0.08, 0.044), (-0.16, 0.038), (-0.22, 0.032)]
 lathe_plate('fore_top', FA, fa_prof, 0.35, 2.3, -0.22, -0.035, shell='side', d=(0.08, 0, 0))
 lathe_plate('fore_in', FA, fa_prof, -2.4, -0.45, -0.2, -0.05, matname='carbon', shell='back', d=(-0.07, 0, -0.02))
+# a sapphire-glass window over the palm-side tendons: the flexor tendons are seen working through it
+lathe_plate('fore_window', FA, fa_prof, -0.42, 0.33, -0.2, -0.05, matname='sapphire', t=0.0025, shell='front', d=(0, 0, 0.07))
 prim('torus', FA, 'chrome', (0, -0.245, 0), axis='y', R=0.028, r=0.004)
-actuator(FA, (0, -0.25, 0), 'z', 0.02, 0.045, bolts=4)
+ball(FA, (0, -0.255, 0), 0.021, ring=False)                     # the wrist: a ball joint
+bellows(FA, (0, -0.236, 0), 'y', 0.026, n=2, pitch=0.008, r=0.004)
 prim('box', FA, 'accent_red', (0.04, -0.1, 0.012), scale=(0.002, 0.03, 0.004), rot=(0, 0.3, 0), shell='side', d=(0.08, 0, 0))
 
 # ================================================================== HAND (a right hand: palm toward +x, fingers down)
@@ -503,6 +553,7 @@ prim('box', HA, 'accent_red', (-0.024, -0.03, 0.02), scale=(0.002, 0.01, 0.006),
 for z in (0.03, 0.01, -0.01, -0.03):
     prim('cyl', HA, 'chrome', (0, -0.104, z), axis='z', r=0.0085, h=0.016, n=20, bevel=0.0015)
     prim('box', HA, 'steel', (-0.004, -0.08, z), scale=(0.006, 0.04, 0.006), bevel=0.002)
+prim('box', HA, 'grip', (0.026, -0.07, -0.006), scale=(0.006, 0.05, 0.05), bevel=0.0025)   # soft palm pad
 pc = empty('palmcam', HA, (0.016, -0.062, -0.004))
 prim('cyl', pc, 'gunmetal', (0, 0, 0), axis='x', r=0.011, h=0.005, n=28)
 prim('cyl', pc, 'lens', (0.003, 0, 0), axis='x', r=0.0058, h=0.003, n=24)
@@ -514,11 +565,13 @@ anchor('hand', HA, (0, -0.06, 0))
 
 def phalanx(name, length, r, tip=False):
     S = seg(name, (0.8 + 0.1 * len(SEG), 0.2, 0))   # parked beside the body; the simulator re-parents it
-    prim('cyl', S, 'chrome', (0, 0, 0), axis='z', r=r * 1.05, h=r * 2.0, n=20, bevel=0.0012)
+    # the knuckle: a rounded chrome condyle, like a finger joint, not a drum
+    prim('sphere', S, 'chrome', (0, 0, 0), r=r * 1.08, n=24, rings=12, scale=(1.0, 0.95, 1.15))
     prim('cyl', S, 'steel', (0, -length * 0.5, 0), r=r * 0.62, h=length * 0.8, n=16, bevel=0.0015)
     o = grid(name + '_plate', lambda u, v: (-r * 0.4 - r * 0.6 * math.cos(u), -length * (0.12 + 0.8 * v), r * 1.05 * math.sin(u)), -1.4, 1.4, 0, 1, 8, 4, out_hint=lambda x, y, z: (-1, 0, 0))
     finish(o, S, 'armor', solid=0.0025, bevel=0.0008)
-    prim('box', S, 'gunmetal', (r * 0.45, -length * 0.5, 0), scale=(r * 0.7, length * 0.7, r * 1.2), bevel=0.0015)
+    # the palm-side grip pad: soft rubber, as on a finger
+    prim('box', S, 'grip', (r * 0.5, -length * 0.52, 0), scale=(r * 0.8, length * 0.74, r * 1.5), bevel=r * 0.32)
     if tip:
         # the lit fingertip: a cap over the whole tip, so it reads the same on both hands from any side (a pad on the palm
         # face alone showed on one hand and hid behind the fingers of the other); in an exploded view it moves off the tip
@@ -531,7 +584,7 @@ phalanx('thumb2', 0.030, 0.0085, tip=True)
 
 # ================================================================== THIGH (left; origin: the hip joint)
 TH = seg('thigh', (0.092, H, 0))
-actuator(TH, (0.01, 0, 0), 'x', 0.052, 0.08)
+ball(TH, (0.0, 0.0, 0.0), 0.045, ring_axis='x')                  # the hip: a femoral-head ball joint
 anchor('hip', TH, (0.06, 0, 0))
 # the femur: white, with chrome ends; a quad piston and a hamstring piston; hoses
 prim('cyl', TH, 'bone', (0, -0.21, 0), r=0.022, h=0.3, n=24, bevel=0.005)
@@ -539,13 +592,13 @@ for y in (-0.05, -0.38):
     prim('cyl', TH, 'chrome', (0, y, 0), r=0.028, h=0.035, n=28, bevel=0.003)
 for k in range(3):
     prim('cyl', TH, 'gunmetal', (0, -0.12 - k * 0.09, 0), axis='x', r=0.006, h=0.05, n=12)
-piston(TH, (0.0, -0.06, 0.045), (0.0, -0.37, 0.04), r=0.012)
-piston(TH, (-0.01, -0.07, -0.045), (-0.01, -0.36, -0.038), r=0.011)
+muscle(TH, (0.0, -0.08, 0.045), (0.0, -0.33, 0.042), r=0.016)    # quadriceps pack (its tendon runs over the kneecap)
+muscle(TH, (-0.01, -0.08, -0.045), (-0.01, -0.33, -0.04), r=0.014)  # hamstring pack
 tube('hose', TH, [(0.04, -0.02, -0.02), (0.05, -0.18, -0.03), (0.04, -0.36, -0.02)], 0.005, 'cable')
 tube('hose', TH, [(-0.04, -0.03, 0.0), (-0.045, -0.2, 0.01), (-0.035, -0.37, 0.0)], 0.004, 'cable')
 th_prof = [(0.0, 0.074), (-0.06, 0.082), (-0.16, 0.076), (-0.28, 0.064), (-0.37, 0.054)]
 lathe_plate('quad', TH, th_prof, -0.95, 0.95, -0.34, -0.05, shell='front', d=(0, 0, 0.1), nu=18, nv=12)
-lathe_plate('thigh_out', TH, th_prof, 1.1, 2.05, -0.32, -0.04, matname='carbon', shell='side', d=(0.1, 0, 0))
+lathe_plate('thigh_out', TH, th_prof, 1.1, 2.05, -0.32, -0.04, matname='matte', shell='side', d=(0.1, 0, 0))
 lathe_plate('hamstring', TH, th_prof, 2.35, 3.93, -0.33, -0.08, shell='back', d=(0, 0, -0.1))
 prim('box', TH, 'accent_red', (0.06, -0.1, 0.045), scale=(0.003, 0.03, 0.006), rot=(0, 0.6, 0), shell='front', d=(0, 0, 0.1))
 decal(TH, (0.072, -0.2, 0.0), (0.06, 0.012), (16, 150, 256, 176), rot=(0, 1.57, math.pi / 2), shell='side', d=(0.1, 0, 0))
@@ -553,25 +606,31 @@ anchor('thigh', TH, (0.07, -0.2, 0.03))
 
 # ================================================================== SHIN (origin: the knee)
 SH = seg('shin', (0.092, H - 0.43, 0))
-actuator(SH, (0, 0, 0), 'x', 0.054, 0.1)
+# the knee, as in a leg: two rounded chrome condyles on an axle, the kneecap in front, a rubber gaiter below
+prim('cyl', SH, 'steel', (0, 0, -0.004), axis='x', r=0.02, h=0.1, n=32, bevel=0.003)
+for x in (-0.026, 0.026):
+    prim('sphere', SH, 'chrome', (x, 0.002, -0.004), r=0.036, n=36, rings=18, scale=(0.72, 1.0, 1.12))
+bellows(SH, (0, -0.06, 0), 'y', 0.046, n=3, pitch=0.011, r=0.006)
 anchor('knee', SH, (0.06, 0, 0))
 o = grid('kneecap', lambda u, v: (0.05 * math.sin(u), 0.04 * math.cos(v * math.pi) - 0.005, 0.03 + 0.03 * math.cos(u) * math.sin(v * math.pi)), -1.2, 1.2, 0, 1, 14, 10, out_hint=lambda x, y, z: (0, 0, 1))
 finish(o, SH, 'armor_gloss', solid=0.006, bevel=0.002, shell='front', d=(0, 0, 0.1))
 prim('cyl', SH, 'chrome', (0, -0.2, 0.0), r=0.014, h=0.34, n=20, bevel=0.003)
 prim('cyl', SH, 'bone', (0.0, -0.12, -0.014), r=0.016, h=0.16, n=20, bevel=0.004)
-for x in (-0.022, 0.022):
-    piston(SH, (x, -0.08, -0.04), (x, -0.39, -0.045), r=0.01)
+for x in (-0.02, 0.02):
+    muscle(SH, (x, -0.09, -0.045), (x, -0.27, -0.048), r=0.013)  # calf packs: their Achilles tendon pulls the heel
 tube('shose', SH, [(0.03, -0.03, 0.02), (0.035, -0.2, 0.025), (0.025, -0.38, 0.015)], 0.004, 'cable')
 sh_prof = [(-0.03, 0.058), (-0.1, 0.062), (-0.2, 0.054), (-0.3, 0.044), (-0.38, 0.038)]
 lathe_plate('calf', SH, sh_prof, 2.3, 3.98, -0.3, -0.05, shell='back', d=(0, 0, -0.1))
-lathe_plate('shin_front', SH, sh_prof, -0.7, 0.7, -0.36, -0.07, matname='carbon', shell='front', d=(0, 0, 0.1))
-lathe_plate('shin_out', SH, sh_prof, 0.9, 1.9, -0.33, -0.1, shell='side', d=(0.08, 0, 0))
+lathe_plate('shin_front', SH, sh_prof, -0.7, 0.7, -0.36, -0.07, matname='sapphire', t=0.003, shell='front', d=(0, 0, 0.1))
+lathe_plate('shin_out', SH, sh_prof, 0.9, 1.9, -0.33, -0.1, matname='matte', shell='side', d=(0.08, 0, 0))
 prim('box', SH, 'accent_yel', (0.0, -0.08, 0.064), scale=(0.02, 0.004, 0.003), shell='front', d=(0, 0, 0.1))
 anchor('ankleAct', SH, (0.022, -0.26, -0.045))
+anchor('achilles', SH, (0.0, -0.33, -0.05))
 
 # ================================================================== FOOT (origin: the ankle)
 FT = seg('foot', (0.092, H - 0.86, 0))
-actuator(FT, (0, 0, 0), 'x', 0.026, 0.07, bolts=6)
+ball(FT, (0, 0, 0), 0.03, ring=False)                            # the ankle: a ball joint
+bellows(FT, (0, 0.03, 0), 'y', 0.032, n=2, pitch=0.009, r=0.0045)
 # the footprint, heel to toe, along +z
 def footline(k=1.0):
     P2 = [(0, -0.081), (0.034, -0.072), (0.044, -0.03), (0.047, 0.04), (0.052, 0.1), (0.049, 0.14), (0.034, 0.165), (0.01, 0.172), (-0.016, 0.17), (-0.036, 0.158), (-0.046, 0.12), (-0.044, 0.05), (-0.041, -0.02), (-0.034, -0.07)]
@@ -584,7 +643,7 @@ def slab(name, line, y0, y1, matname, shell=None, d=None):
     me = o.data
     bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
     return finish(o, FT, matname, smooth=False, shell=shell, d=d, bevel=0.005, bevel_seg=3)
-slab('sole', footline(1.02), -0.08, -0.066, 'rubber', shell='down', d=(0, -0.08, 0))
+slab('sole', footline(1.02), -0.08, -0.066, 'grip', shell='down', d=(0, -0.08, 0))
 anchor('sole', FT, (0.03, -0.075, 0.1))
 # chrome metatarsals and toe bones over the sole
 for k, x in enumerate((-0.03, -0.012, 0.008, 0.028)):
@@ -592,7 +651,7 @@ for k, x in enumerate((-0.03, -0.012, 0.008, 0.028)):
     prim('sphere', FT, 'steel', (x, -0.052, 0.107), r=0.0075, n=14, rings=8)
     prim('cyl', FT, 'chrome', (x, -0.056, 0.13), axis='z', r=0.0048, h=0.04, n=12, bevel=0.001)
 prim('box', FT, 'bone', (0, -0.045, -0.04), scale=(0.07, 0.04, 0.07), bevel=0.012)
-piston(FT, (0.0, -0.01, -0.06), (0.0, -0.05, -0.07), r=0.008)
+prim('sphere', FT, 'chrome', (0.0, -0.035, -0.075), r=0.009, n=16, rings=8)   # the heel post the Achilles tendon pulls
 # the inductive coil between the bones and the sole
 coil = empty('coil', FT, (0, -0.062, 0.03))
 for k in range(4):

@@ -5,7 +5,7 @@ HUMANOID//LAB includes code from the projects below. Each is used under the lice
 ## teardown
 
 - Source: https://github.com/elvarofficial/teardown
-- Used for: the 3D teardown simulator (`teardown/kage-vn-1.js`, `teardown/kage-vn-1.html`), shown on the home page. The simulator was built with the teardown kit and adapted for this site (the KAGE VN-1 model, the site's colours and header, the phone layout).
+- Used for: the 3D teardown simulator (`teardown/kage-lb-2.js`, `teardown/kage-lb-2.html`), shown on the home page. The simulator was built with the teardown kit and adapted for this site (the KAGE LB-2 model, the site's colours and header, the phone layout).
 - Licence file: `teardown/LICENSE-teardown.txt`
 
 ```
@@ -36,7 +36,7 @@ SOFTWARE.
 ## three.js
 
 - Source: https://github.com/mrdoob/three.js
-- Used for: 3D rendering, bundled inside `teardown/kage-vn-1.js`.
+- Used for: 3D rendering, bundled inside `teardown/kage-lb-2.js`.
 - Licence file: `teardown/LICENSE-three.txt`
 
 ```
@@ -63,7 +63,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-## KAGE VN-1 3D model (our own)
+## KAGE LB-2 3D model (our own)
 
 - Files: `teardown/kage.glb` (the model the page loads), built by `teardown/model/build_kage.py` with Blender's Python module (`pip install bpy`), textures in `teardown/model/tex/`.
 - Made for this site and covered by this repository's own MIT License. Blender is GPL software, but models you make with it are yours; the GPL does not apply to them.
@@ -71,4 +71,4 @@ THE SOFTWARE.
 
 ## Figure AI
 
-KAGE VN-1 is an independent 3D model and is not affiliated with or endorsed by Figure AI. The numbers it is built to (height, weight, speed, battery, charging, sensors) come from Figure AI's published specs at https://www.figure.ai. "Figure" and "Figure 03" are names of Figure AI.
+KAGE LB-2 is an independent 3D model and is not affiliated with or endorsed by Figure AI. The numbers it is built to (height, weight, speed, battery, charging, sensors) come from Figure AI's published specs at https://www.figure.ai. "Figure" and "Figure 03" are names of Figure AI.
