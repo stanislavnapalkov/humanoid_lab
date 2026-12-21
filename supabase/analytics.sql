@@ -1,6 +1,6 @@
 -- HUMANOID//LAB visit statistics (applied as migration "visit_analytics").
 -- Rows are written only by the Edge Function supabase/functions/track with the service role; only site admins can read them.
--- Run select public.prune_visits(); regularly (the daily scheduled check does) to delete rows older than 13 months.
+-- Rows older than 13 months are deleted automatically (trigger visits_auto_prune at the end of this file).
 
 -- Visit analytics for the site owner. Rows are written only by the "track" Edge Function (service role);
 -- only site admins can read them. Visitors never read or write these tables directly.
@@ -65,3 +65,13 @@ revoke all on function public.prune_visits() from public, anon, authenticated;;
 revoke execute on function public.is_admin() from public, anon;
 grant execute on function public.is_admin() to authenticated;
 revoke execute on function public.prune_visits() from public, anon, authenticated;
+
+-- Retention: about every 50th new visit also deletes rows older than 13 months (no cron needed).
+create or replace function public.visits_auto_prune() returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if random() < 0.02 then delete from public.visits where ts < now() - interval '13 months'; end if;
+  return null;
+end $$;
+revoke execute on function public.visits_auto_prune() from public, anon, authenticated;
+drop trigger if exists visits_auto_prune on public.visits;
+create trigger visits_auto_prune after insert on public.visits for each statement execute function public.visits_auto_prune();
