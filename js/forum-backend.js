@@ -204,8 +204,24 @@
     };
     B.deletePost = function (id) { return sb.from("posts").delete().eq("id", id).then(unwrap); };
     B.deleteThread = function (id) { return sb.from("threads").delete().eq("id", id).then(unwrap); };
+    // Visit statistics, admin only. The database itself refuses these reads for anyone who is not in site_admins.
+    B.isAdmin = function () { return sb.rpc("is_admin").then(function (r) { return !r.error && r.data === true; }, function () { return false; }); };
+    B.visits = function (sinceIso) {
+      var all = [], page = 1000;
+      var step = function (from) {
+        var q = sb.from("visits").select("*").order("ts", { ascending: false }).range(from, from + page - 1);
+        if (sinceIso) q = q.gte("ts", sinceIso);
+        return q.then(unwrap).then(function (rows) { all = all.concat(rows); return rows.length === page && all.length < 50000 ? step(from + page) : all; });
+      };
+      return step(0);
+    };
+    B.githubTraffic = function () {
+      return Promise.all([sb.from("traffic_github").select("*").order("day").then(unwrap), sb.from("traffic_github_top").select("*").order("views", { ascending: false }).then(unwrap)])
+        .then(function (r) { return { days: r[0], top: r[1] }; });
+    };
     return;
   }
+  B.isAdmin = function () { return Promise.resolve(false); };
 
   // ================= DEMO (this browser only) =================
   var KEY = "hl_demo_forum_v1";

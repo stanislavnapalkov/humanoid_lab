@@ -316,7 +316,7 @@
     document.querySelectorAll("nav a").forEach(function (a) {
       a.classList.toggle("on", a.getAttribute("href") === "#/" + page);
     });
-    var views = { home: home, finder: finder, robots: robots, compare: compare, robot: robotPage, updates: updatesPage, guides: guides, guide: guidePage, progress: progressPage, forum: forum, thread: threadPage, about: textPage("about"), contact: textPage("contact"), privacy: textPage("privacy"), terms: textPage("terms"), signin: signinPage, signout: signoutPage, signup: signupPage, account: accountPage, confirmed: confirmedPage, forgot: forgotPage, reset: resetPage };
+    var views = { home: home, finder: finder, robots: robots, compare: compare, robot: robotPage, updates: updatesPage, guides: guides, guide: guidePage, progress: progressPage, forum: forum, thread: threadPage, about: textPage("about"), contact: textPage("contact"), privacy: textPage("privacy"), terms: textPage("terms"), signin: signinPage, signout: signoutPage, signup: signupPage, account: accountPage, confirmed: confirmedPage, forgot: forgotPage, reset: resetPage, admin: adminPage };
     (views[page] || notFound)(parts[1]);
     window.scrollTo(0, 0);
     main.classList.remove("pgin"); void main.offsetWidth; main.classList.add("pgin");   // soft fade-in on every page change
@@ -347,7 +347,8 @@
     about: ["About | HUMANOID//LAB", "Who made HUMANOID//LAB, who it is for, and what it does."],
     contact: ["Contact and feedback | HUMANOID//LAB", "Report a wrong spec, a bug, or an idea on our GitHub issues page."],
     privacy: ["Privacy policy | HUMANOID//LAB", "What HUMANOID//LAB collects, why, where it is stored, and how you can ask for deletion."],
-    terms: ["Terms of use | HUMANOID//LAB", "The simple rules for using HUMANOID//LAB."]
+    terms: ["Terms of use | HUMANOID//LAB", "The simple rules for using HUMANOID//LAB."],
+    admin: ["Visit statistics | HUMANOID//LAB", "Admin only."]
   };
   function setMeta(page, param) {
     var t = TITLES[page] || ["Page not found | HUMANOID//LAB", "That page could not be found."], title = t[0];
@@ -1218,15 +1219,152 @@
     });
   }
 
+  // ---- admin: visit statistics (#/admin/stats). Only shown to site admins; the database refuses everyone else anyway.
+  var ST = { range: "30", kind: "all", q: "", excludeMe: true, rows: null, gh: null, open: null };
+  var KINDS = { human: ["People", "#d7ff1f"], ai_agent: ["AI agents", "#c58bff"], ai_crawler: ["AI crawlers", "#8fb8ff"], search_bot: ["Search bots", "#5fd3c4"], bot: ["Other bots", "#ffb347"], automation: ["Automation", "#ff6b6b"] };
+  function adminPage(sub) {
+    if (!me) { go("#/signin"); return; }
+    main.innerHTML = "<h1>Visit statistics</h1><p class=\"lead\">Loading...</p>";
+    FB.isAdmin().then(function (ok) {
+      if (!ok) { main.innerHTML = "<h1>Admins only</h1><p class=\"lead\">This page is for the site admin.</p>"; return; }
+      if (sub !== "stats") { go("#/admin/stats"); return; }
+      var since = null;   // load everything once; the range buttons filter in the browser
+      return Promise.all([FB.visits(since), FB.githubTraffic().catch(function () { return { days: [], top: [] }; })]).then(function (r) {
+        ST.rows = r[0]; ST.gh = r[1]; drawStats();
+      });
+    }).catch(function (e) { main.innerHTML = "<h1>Visit statistics</h1>"; fail(e); });
+  }
+  function myIds() { var v = null; try { v = localStorage.getItem("hl_vid"); } catch (e) { /* ignore */ } return { v: v, u: me && me.id }; }
+  function statRows() {
+    var cut = ST.range === "all" ? 0 : Date.now() - (+ST.range) * 864e5, ids = myIds(), q = ST.q.toLowerCase();
+    return ST.rows.filter(function (r) {
+      if (cut && Date.parse(r.ts) < cut) return false;
+      if (ST.excludeMe && ((ids.v && r.visitor_id === ids.v) || (ids.u && r.user_id === ids.u))) return false;
+      if (ST.kind !== "all" && r.kind !== ST.kind) return false;
+      if (q) { var s = [r.ip, r.city, r.region, r.country, r.isp, r.org, r.asn, r.agent_name, r.user_agent, r.path, r.referrer, r.browser, r.os, r.visitor_id, r.language, r.timezone].join(" ").toLowerCase(); if (s.indexOf(q) < 0) return false; }
+      return true;
+    });
+  }
+  function countBy(rows, f, n) {
+    var m = {}; rows.forEach(function (r) { var k = f(r); if (k == null || k === "") return; m[k] = (m[k] || 0) + 1; });
+    return Object.keys(m).map(function (k) { return [k, m[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, n || 12);
+  }
+  function uniq(rows, f) { var s = {}; rows.forEach(function (r) { var k = f(r); if (k) s[k] = 1; }); return Object.keys(s).length; }
+  function topTable(title, list, total) {
+    if (!list.length) return '<section class="card st-top"><h3>' + title + '</h3><p class="dim">No data yet.</p></section>';
+    return '<section class="card st-top"><h3>' + title + "</h3><table><tbody>" + list.map(function (x) {
+      var pct = total ? Math.round(x[1] / total * 100) : 0;
+      return '<tr><td><span class="st-bar" style="width:' + pct + '%"></span>' + esc(String(x[0]).slice(0, 90)) + '</td><td class="n">' + x[1] + "</td></tr>";
+    }).join("") + "</tbody></table></section>";
+  }
+  function dayKey(iso) { return String(iso).slice(0, 10); }
+  function chart(views) {
+    var days = {}, gh = {};
+    views.forEach(function (r) { var d = dayKey(r.ts); days[d] = days[d] || {}; days[d][r.kind] = (days[d][r.kind] || 0) + 1; });
+    var cut = ST.range === "all" ? "" : new Date(Date.now() - (+ST.range) * 864e5).toISOString().slice(0, 10);
+    var keys = Object.keys(days).concat(Object.keys(gh)).sort(), first = keys[0], list = [];
+    if (!first) return '<p class="dim">No visits in this range yet.</p>';
+    for (var d = new Date(first + "T00:00:00Z"); d.toISOString().slice(0, 10) <= new Date().toISOString().slice(0, 10); d.setUTCDate(d.getUTCDate() + 1)) list.push(d.toISOString().slice(0, 10));
+    var max = 1; list.forEach(function (k) { var t = 0, o = days[k] || {}; for (var x in o) t += o[x]; max = Math.max(max, t, gh[k] || 0); });
+    var W = Math.max(list.length * 22, 320), H = 180, bw = W / list.length;
+    var svg = '<svg class="st-chart" viewBox="0 0 ' + W + " " + (H + 24) + '" preserveAspectRatio="none" role="img" aria-label="Views per day">';
+    list.forEach(function (k, i) {
+      var x = i * bw, y = H, o = days[k] || {}, tip = k;
+      if (gh[k]) { var gh_h = gh[k] / max * H; svg += '<rect x="' + (x + 1) + '" y="' + (H - gh_h) + '" width="' + Math.max(bw - 2, 1) + '" height="' + gh_h + '" fill="none" stroke="#8b909c" stroke-dasharray="3 2"/>'; tip += " · GitHub: " + gh[k]; }
+      Object.keys(KINDS).forEach(function (kd) {
+        if (!o[kd]) return; var h = o[kd] / max * H; y -= h;
+        svg += '<rect x="' + (x + 3) + '" y="' + y + '" width="' + Math.max(bw - 6, 1) + '" height="' + h + '" fill="' + KINDS[kd][1] + '"/>'; tip += " · " + KINDS[kd][0] + ": " + o[kd];
+      });
+      svg += '<rect x="' + x + '" y="0" width="' + bw + '" height="' + H + '" fill="transparent"><title>' + esc(tip) + "</title></rect>";
+      if (list.length <= 16 || i % Math.ceil(list.length / 12) === 0) svg += '<text x="' + (x + bw / 2) + '" y="' + (H + 16) + '" text-anchor="middle">' + k.slice(5) + "</text>";
+    });
+    return svg + "</svg>";
+  }
+  var COLS = ["ts", "event", "kind", "agent_name", "ip", "country", "region", "city", "postal", "latitude", "longitude", "ip_timezone", "isp", "org", "asn", "is_hosting", "path", "title", "referrer", "utm_source", "utm_medium", "utm_campaign", "visitor_id", "session_id", "user_id", "browser", "browser_version", "os", "device", "ua_brands", "ua_platform", "ua_mobile", "screen", "viewport", "dpr", "color_depth", "touch_points", "cpu_cores", "memory_gb", "connection", "color_scheme", "language", "languages", "timezone", "tz_offset_min", "webdriver", "cookies", "dnt", "gpc", "load_ms", "time_on_page_s", "scroll_pct", "user_agent"];
+  function drawStats() {
+    var rows = statRows(), views = rows.filter(function (r) { return r.event !== "leave"; }), leaves = rows.filter(function (r) { return r.event === "leave" && r.time_on_page_s != null; });
+    var who = function (r) { return r.visitor_id || r.ip; };
+    var byKind = {}; views.forEach(function (r) { byKind[r.kind] = (byKind[r.kind] || 0) + 1; });
+    var sess = {}; views.forEach(function (r) { if (r.session_id) sess[r.session_id] = (sess[r.session_id] || 0) + 1; });
+    var sk = Object.keys(sess), bounce = sk.length ? Math.round(sk.filter(function (k) { return sess[k] === 1; }).length / sk.length * 100) : 0;
+    var avgT = leaves.length ? Math.round(leaves.reduce(function (a, r) { return a + Math.min(r.time_on_page_s, 3600); }, 0) / leaves.length) : 0;
+    var avgS = leaves.length ? Math.round(leaves.reduce(function (a, r) { return a + (r.scroll_pct || 0); }, 0) / leaves.length) : 0;
+    var firstTracked = ST.rows.length ? ST.rows[ST.rows.length - 1].ts : null;
+    var ghTotal = (ST.gh.days || []).reduce(function (a, g) { return a + g.views; }, 0), ghUniq = (ST.gh.days || []).reduce(function (a, g) { return a + g.uniques; }, 0);
+    var ghFirst = (ST.gh.days || [])[0];
+    var card = function (n, l, c) { return '<div class="st-num"' + (c ? ' style="--c:' + c + '"' : "") + "><b>" + n + "</b><span>" + l + "</span></div>"; };
+    var btn = function (grp, v, label, on) { return '<button type="button" class="availbtn" data-' + grp + '="' + v + '" aria-pressed="' + on + '">' + label + "</button>"; };
+    var shown = views.slice(0, 300);
+    main.innerHTML = '<p><a class="btn ghost" href="#/account">&larr; Back</a></p><h1>Visit statistics</h1>' +
+      '<p class="lead">People and AI agents on HUMANOID//LAB. Detailed tracking since <b>' + (firstTracked ? esc(firstTracked.slice(0, 10)) : "today") + "</b>" +
+      '. Times are UTC. GitHub Pages keeps no visitor logs, so site visits from before that day cannot be recovered.</p>' +
+      '<div class="availbtns">' + [["1", "24 hours"], ["7", "7 days"], ["30", "30 days"], ["all", "All time"]].map(function (x) { return btn("range", x[0], x[1], ST.range === x[0]); }).join("") + "</div>" +
+      '<div class="availbtns">' + btn("kind", "all", "Everyone", ST.kind === "all") + Object.keys(KINDS).map(function (k) { return btn("kind", k, KINDS[k][0], ST.kind === k); }).join("") + "</div>" +
+      '<div class="st-tools"><input id="stq" type="search" placeholder="Search IP, city, ISP, agent, page..." value="' + esc(ST.q) + '" aria-label="Search visits">' +
+      '<label class="st-me"><input type="checkbox" id="stme"' + (ST.excludeMe ? " checked" : "") + "> Hide my own visits</label>" +
+      '<button class="btn ghost" id="stcsv" type="button">Download CSV</button><button class="btn ghost" id="strf" type="button">Refresh</button></div>' +
+      '<div class="st-nums">' + card(views.length, "Page views") + card(uniq(views, who), "Unique visitors") + card(sk.length, "Sessions") + card(uniq(views, function (r) { return r.ip; }), "Unique IPs") +
+      card(uniq(views, function (r) { return r.country_code; }), "Countries") + card(avgT + " s", "Avg time on page") + card(avgS + "%", "Avg scroll depth") + card(bounce + "%", "One-page sessions") +
+      Object.keys(KINDS).map(function (k) { return card(byKind[k] || 0, KINDS[k][0], KINDS[k][1]); }).join("") +
+      (ghTotal ? card(ghTotal + " / " + ghUniq, "Views / unique viewers of the GitHub repo page since " + (ghFirst ? ghFirst.day : "")) : "") + "</div>" +
+      '<section class="card st-wide"><h3>Views per day</h3><div class="st-legend">' + Object.keys(KINDS).map(function (k) { return '<span><i style="background:' + KINDS[k][1] + '"></i>' + KINDS[k][0] + "</span>"; }).join("") + '</div><div class="st-chartwrap">' + chart(views) + "</div></section>" +
+      '<div class="st-grid">' +
+      topTable("Pages", countBy(views, function (r) { return r.path; }), views.length) +
+      topTable("Referrers", countBy(views, function (r) { return r.ref_host; }), views.length) +
+      topTable("AI agents and bots", countBy(views, function (r) { return r.agent_name; }), views.length) +
+      topTable("Countries", countBy(views, function (r) { return r.country && r.country + (r.country_code ? " (" + r.country_code + ")" : ""); }), views.length) +
+      topTable("Cities", countBy(views, function (r) { return r.city && [r.city, r.region, r.country_code].filter(Boolean).join(", "); }), views.length) +
+      topTable("Networks (ISP / ASN)", countBy(views, function (r) { return r.isp && r.isp + (r.asn ? " · " + r.asn : "") + (r.is_hosting ? " · data centre" : ""); }), views.length) +
+      topTable("Browsers", countBy(views, function (r) { return r.browser && r.browser + " " + String(r.browser_version || "").split(".")[0]; }), views.length) +
+      topTable("Systems", countBy(views, function (r) { return r.os; }), views.length) +
+      topTable("Devices", countBy(views, function (r) { return r.device; }), views.length) +
+      topTable("Screens", countBy(views, function (r) { return r.screen; }), views.length) +
+      topTable("Languages", countBy(views, function (r) { return r.language; }), views.length) +
+      topTable("Time zones", countBy(views, function (r) { return r.timezone || r.ip_timezone; }), views.length) +
+      topTable("Campaigns (utm)", countBy(views, function (r) { return r.utm_source && [r.utm_source, r.utm_medium, r.utm_campaign].filter(Boolean).join(" / "); }), views.length) +
+      topTable("GitHub repo page (github.com, not the site): most viewed", (ST.gh.top || []).filter(function (t) { return t.kind === "path"; }).map(function (t) { return [t.name, t.views]; }), ghTotal) +
+      topTable("GitHub repo page: came from", (ST.gh.top || []).filter(function (t) { return t.kind === "referrer"; }).map(function (t) { return [t.name, t.views]; }), ghTotal) +
+      "</div>" +
+      '<section class="card st-wide"><h3>Visit log</h3><p class="dim">Newest first' + (views.length > shown.length ? ", first " + shown.length + " of " + views.length + " (the CSV has all)" : "") + '. Tap a row for every detail.</p><div class="tablewrap"><table class="st-log"><thead><tr><th>Time (UTC)</th><th>Who</th><th>IP</th><th>Place</th><th>Network</th><th>Device</th><th>Page</th><th>From</th></tr></thead><tbody>' +
+      shown.map(function (r, i) {
+        var row = '<tr data-i="' + i + '" tabindex="0"><td>' + esc(r.ts.slice(0, 19).replace("T", " ")) + '</td><td><span class="st-k" style="--c:' + (KINDS[r.kind] || ["", "#888"])[1] + '">' + esc((KINDS[r.kind] || [r.kind])[0]) + "</span>" + (r.agent_name ? "<br>" + esc(r.agent_name) : "") + (r.user_id ? "<br>signed in" : "") +
+          "</td><td>" + esc(r.ip || "") + "</td><td>" + esc([r.city, r.region, r.country_code].filter(Boolean).join(", ")) + "</td><td>" + esc(r.isp || "") + (r.asn ? "<br>" + esc(r.asn) : "") +
+          "</td><td>" + esc([r.browser, r.os, r.device].filter(Boolean).join(" · ")) + (r.screen ? "<br>" + esc(r.screen) : "") + "</td><td>" + esc(r.path || "") + "</td><td>" + esc(r.ref_host || "") + "</td></tr>";
+        if (ST.open === i) row += '<tr class="st-detail"><td colspan="8"><dl>' + COLS.map(function (c) { var v = r[c]; if (v == null || v === "") return ""; return "<dt>" + c + "</dt><dd>" + esc(String(v)) + "</dd>"; }).join("") +
+          (r.latitude != null ? '<dt>map</dt><dd><a href="https://www.openstreetmap.org/?mlat=' + r.latitude + "&mlon=" + r.longitude + '#map=10/' + r.latitude + "/" + r.longitude + '" target="_blank" rel="noopener">Open approximate place on OpenStreetMap</a></dd>' : "") + "</dl></td></tr>";
+        return row;
+      }).join("") + "</tbody></table></div></section>" +
+      '<p class="dim">Place and network come from the IP address (ipwho.is) and are approximate: city level at best, often the internet provider&apos;s location. Most AI crawlers do not run JavaScript, so they show up only when they load the small image in &lt;noscript&gt; (event "pixel"). Rows older than 13 months are deleted.</p>';
+    main.querySelectorAll("[data-range]").forEach(function (b) { b.onclick = function () { ST.range = b.dataset.range; ST.open = null; drawStats(); }; });
+    main.querySelectorAll("[data-kind]").forEach(function (b) { b.onclick = function () { ST.kind = b.dataset.kind; ST.open = null; drawStats(); }; });
+    var q = document.getElementById("stq"), qt;
+    q.oninput = function () { clearTimeout(qt); qt = setTimeout(function () { ST.q = q.value; ST.open = null; drawStats(); var n = document.getElementById("stq"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 300); };
+    document.getElementById("stme").onchange = function (e) { ST.excludeMe = e.target.checked; drawStats(); };
+    document.getElementById("strf").onclick = function () { ST.rows = null; adminPage("stats"); };
+    main.querySelectorAll(".st-log tr[data-i]").forEach(function (tr) {
+      var tog = function () { var i = +tr.dataset.i; ST.open = ST.open === i ? null : i; var y = window.scrollY; drawStats(); window.scrollTo(0, y); };
+      tr.onclick = tog; tr.onkeydown = function (e) { if (e.key === "Enter") tog(); };
+    });
+    document.getElementById("stcsv").onclick = function () {
+      var cell = function (v) { v = v == null ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+      var csv = COLS.join(",") + "\n" + rows.map(function (r) { return COLS.map(function (c) { return cell(r[c]); }).join(","); }).join("\n");
+      var url = URL.createObjectURL(new Blob([csv], { type: "text/csv" })), a = document.createElement("a");
+      a.href = url; a.download = "humanoid-lab-visits-" + new Date().toISOString().slice(0, 10) + ".csv"; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    };
+  }
+
   function accountPage() {
     if (!me) { go("#/signin"); return; }
     main.innerHTML = "<h1>Your account</h1>" + demoBanner() +
       '<p class="lead">Signed in as <b>@' + esc(me.username) + '</b>. Your data is yours: take a copy, or delete it all.</p>' +
+      '<div id="adminbox"></div>' +
       '<section class="card"><h2>Download my data</h2><p>A JSON file (a plain text file that other programs can read) with your account details, your posts and threads, and your progress.</p>' +
       '<button class="btn ghost" id="dl" type="button">Download my data</button></section>' +
       '<section class="card"><h2>Delete my account</h2><p>This permanently deletes your account, your progress, and every thread and reply you wrote. Replies from other people under your threads go too. It cannot be undone. Backups may keep a copy for a short time (see the <a href="#/privacy">Privacy policy</a>).</p>' +
       '<form class="form" id="delf" novalidate><label>Type your username (<b>' + esc(me.username) + '</b>) to confirm<input name="c" autocomplete="off" autocapitalize="off"></label>' +
       '<div id="de" class="err" hidden role="alert"></div><div><button class="btn danger" id="delb" type="submit" disabled>Delete my account</button></div></form></section>';
+    FB.isAdmin().then(function (ok) { var bx = document.getElementById("adminbox"); if (ok && bx) bx.innerHTML = '<section class="card"><h2>Admin</h2><p>Who visits the site: people and AI agents, with place, IP, network, device and pages.</p><a class="btn" href="#/admin/stats">Visit statistics</a></section>'; });
     var dl = document.getElementById("dl");
     dl.onclick = function () {
       dl.disabled = true; var old = dl.textContent; dl.textContent = "Preparing...";

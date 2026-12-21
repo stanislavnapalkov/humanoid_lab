@@ -3,7 +3,7 @@
 (function () {
   var REPO = "https://github.com/stanislavnapalkov/humanoid_lab";
   var ISSUES = REPO + "/issues";
-  var UPDATED = "December 6, 2026";
+  var UPDATED = "December 21, 2026";
   var DRAFT = '<p class="notice"><b>Draft. Not legal advice. Review before relying on it.</b></p>';
   var TODO = function (t) { return '<span class="red">[' + t + "]</span>"; };
 
@@ -37,8 +37,9 @@
     return page("Privacy policy", "Last updated " + UPDATED + ".",
       DRAFT +
       "<p>This page explains what HUMANOID//LAB collects when you use it, why, where it is kept, and what you can do about it. We only describe what the site really does.</p>" +
-      "<h2>What you can do without an account</h2><p>You can browse robots, compare them and read guides with no account. The site does not use advertising or analytics, and it does not track you across other sites.</p>" +
+      "<h2>What you can do without an account</h2><p>You can browse robots, compare them and read guides with no account. The site does not use advertising, and it does not track you across other sites. It does keep its own visit statistics (see below).</p>" +
       "<p>Your <b>progress</b> (experience points, streak, finished missions) is saved in your own browser using <b>local storage</b>, a small space in your browser that only this site can read. It never leaves your device unless you sign in. Clearing your browser data erases it.</p>" +
+      "<h2>Visit statistics</h2><p>To see how many people and AI agents use the site and which pages help them, every page view is recorded in our own database (Supabase). For each visit we store: the time, the page, the page you came from, any campaign tags in the address, your <b>internet (IP) address</b> and the <b>approximate place and network</b> looked up from it (country, region, city, postcode area, rough coordinates, internet provider; looked up with the service ipwho.is), your browser, system and device type, screen and window size, language and time zone, how long you stayed on the page and how far you scrolled, a random visitor id kept in your browser's local storage (<code>hl_vid</code>) and a random visit id for this tab, and your account id if you are signed in. From the browser name we sort visits into people, AI agents, AI crawlers, search bots and other bots. Visitors without JavaScript are counted by a tiny image instead.</p><p>Only the site admin can see these statistics. They are used only to understand and improve the site, never sold or shared, and deleted automatically after <b>13 months</b>. To ask us to delete your visits, open an issue on the <a href=\"#/contact\">Contact</a> page with your visitor id (in your browser's local storage as <code>hl_vid</code>).</p>" +
       "<h2>What we collect when you sign up</h2><ul>" +
       "<li><b>Email address and password.</b> Used to create your account and sign you in. The password is stored by Supabase in a scrambled (hashed) form, which means it cannot be read back. Your email is never shown to other people.</li>" +
       "<li><b>Username.</b> Shown next to your posts. Choose one that does not reveal who you are if you prefer.</li>" +
@@ -49,11 +50,12 @@
       "<h2>Who else receives data</h2><p>These outside services handle data on our behalf or load content you see:</p><ul>" +
       "<li><b>Supabase</b> stores accounts, posts and progress, and sends account emails (such as password resets).</li>" +
       "<li><b>GitHub</b> hosts the website (on GitHub Pages). Like any web host, it can see the address of visitors who load the pages. GitHub and Google also receive a request if you use their sign-in.</li>" +
+      "<li><b>ipwho.is</b> receives your internet address once per page view, to look up the approximate place and network for the visit statistics.</li>" +
       "<li><b>jsDelivr</b> delivers a code library (the Supabase client) that the site needs. It can see your internet address when the page loads.</li>" +
       "" + (((window.SITE_CONFIG || {}).turnstileSiteKey) ? "<li><b>Cloudflare Turnstile</b> runs a quick human check on the sign-up, sign-in and password-reset pages, to keep bots out. It sees your internet address and browser details when it runs.</li>" : "") + "<li><b>YouTube</b> (in its no-cookie mode) and <b>image websites</b>: if someone posts a YouTube link or an image link in the forum, your browser loads that video or image from its own site when you open the post. That site can see your internet address and browser details. We tell your browser not to send it the address of our page.</li></ul>" +
       "<p>There are no AI services in this site, and we do not sell your data.</p>" +
       "<h2>Where it is stored</h2><p>" + (((window.SITE_CONFIG || {}).dataRegion) ? "Our database is hosted by Supabase in this region: " + ((window.SITE_CONFIG || {}).dataRegion).replace(/</g, "&lt;") + "." : "Supabase hosts our database in the region chosen when the project was created, which may be outside your country.") + " The other services above may handle data in the United States and other countries.</p>" +
-      "<h2>How long we keep it</h2><ul><li>Account details and progress: until you ask us to delete the account.</li><li>Posts and replies: until you delete them or your account is deleted. Deleting an account also deletes its posts and threads, and replies from other people under a deleted thread go with it.</li><li>Progress in your browser: until you clear your browser data.</li><li>Backups: Supabase may keep backup copies for a limited time, so deleted data can stay in a backup for a short while before it is overwritten.</li></ul>" +
+      "<h2>How long we keep it</h2><ul><li>Account details and progress: until you ask us to delete the account.</li><li>Visit statistics: 13 months, then deleted automatically.</li><li>Posts and replies: until you delete them or your account is deleted. Deleting an account also deletes its posts and threads, and replies from other people under a deleted thread go with it.</li><li>Progress in your browser: until you clear your browser data.</li><li>Backups: Supabase may keep backup copies for a limited time, so deleted data can stay in a backup for a short while before it is overwritten.</li></ul>" +
       "<h2>Your choices</h2><ul>" +
       "<li><b>See your data:</b> your username, posts and progress are visible to you when you are signed in.</li>" +
       "<li><b>Delete your posts:</b> use the Delete button on any of your own posts or threads.</li>" +
