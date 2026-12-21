@@ -60,3 +60,8 @@ create policy "admins read gh top" on public.traffic_github_top for select to au
 create or replace function public.prune_visits() returns void language sql security definer set search_path = public
 as $$ delete from public.visits where ts < now() - interval '13 months' $$;
 revoke all on function public.prune_visits() from public, anon, authenticated;;
+
+-- Only signed-in users may ask "am I an admin?"; nobody calls prune_visits() from the website.
+revoke execute on function public.is_admin() from public, anon;
+grant execute on function public.is_admin() to authenticated;
+revoke execute on function public.prune_visits() from public, anon, authenticated;

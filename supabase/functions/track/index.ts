@@ -89,7 +89,7 @@ Deno.serve(async (req) => {
     try { b = JSON.parse(text); } catch { return new Response("bad json", { status: 400, headers: cors }); }
     if (origin && !ORIGINS.includes(origin)) return new Response("forbidden", { status: 403, headers: cors });
   }
-  const { kind, agent_name } = classify(ua, !!b.webdriver);
+  const { kind, agent_name } = classify(ua, !!b.webdriver) as { kind: string; agent_name: string | null };
   let ref_host: string | null = null;
   try { ref_host = b.referrer ? new URL(b.referrer).hostname : null; } catch { /* not a URL */ }
   const row = {
@@ -107,6 +107,8 @@ Deno.serve(async (req) => {
     load_ms: num(b.load_ms), time_on_page_s: num(b.time_on_page_s), scroll_pct: num(b.scroll_pct),
     ip: ip || null, ...(ip ? await geo(ip) : {}),
   };
+  // A normal-looking browser running in a data centre is almost always an AI agent or other automation, not a person at home.
+  if (row.kind === "human" && (row as any).is_hosting) { row.kind = "automation"; row.agent_name = "Cloud browser (data centre network), likely an AI agent"; }
   const { error } = await db.from("visits").insert(row);
   if (error) console.error("insert", error.message);
   if (req.method === "GET") return new Response(PIXEL, { headers: { ...cors, "Content-Type": "image/gif", "Cache-Control": "no-store" } });
