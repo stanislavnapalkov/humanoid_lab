@@ -558,3 +558,4 @@ main a{overflow-wrap:anywhere}
 .st-detail dt{color:var(--dim);font-family:var(--mono)}.st-detail dd{margin:0;overflow-wrap:anywhere}
 .dim{color:var(--dim)}
 .st-chart line.grid{stroke:var(--line);stroke-width:1}
+.st-vpn{color:#ff6b6b;font-family:var(--mono);font-size:.75rem;border:1px solid #ff6b6b;padding:0 4px}

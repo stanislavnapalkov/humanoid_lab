@@ -1,6 +1,6 @@
 // HUMANOID//LAB visit tracker. The site sends one small JSON message per page view (and one when the visitor leaves);
 // a no-JavaScript visitor (most crawlers) can only be counted if it loads the 1x1 image GET /track?p=... in <noscript>.
-// Here the request's IP is read, looked up to an approximate place and network (ipwho.is), the user agent is sorted
+// Here the request's IP is looked up once (ipwho.is) for the city, country and VPN signs and then dropped, the user agent is sorted
 // into human / AI agent / AI crawler / search bot / other bot / automation, and one row goes into public.visits with
 // the service role. Only site admins can read that table (row rules in supabase/analytics.sql).
 import { createClient } from "jsr:@supabase/supabase-js@2";
@@ -59,17 +59,26 @@ const str = (v: unknown, n = 300) => (v == null || v === "" ? null : String(v).s
 const num = (v: unknown) => (typeof v === "number" && isFinite(v) ? v : null);
 const PIXEL = Uint8Array.from(atob("R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"), (c) => c.charCodeAt(0));
 
-async function geo(ip: string) {
+// The IP address is used only here, for this one lookup, and never stored: what is kept is the city and country, whether
+// the visit came through a VPN or proxy (and why we think so), and whether it came from a data centre.
+const VPN_NAMES = /nordvpn|expressvpn|surfshark|proton ?(vpn|ag)|mullvad|private internet access|\bpia\b|cyberghost|ipvanish|windscribe|torguard|hide\.?me|purevpn|hotspot shield|tunnelbear|vyprvpn|strongvpn|privado|astrill|ivpn|airvpn|perfect privacy|zenmate|atlas ?vpn|m247|datacamp|cdn77|packethub|tzulo|clouvider|xtom|31173|creanova|zappie|leaseweb|choopa|\bvpn\b|proxy|tor exit/i;
+const HOSTING = /amazon|aws|google|microsoft|azure|digitalocean|ovh|hetzner|linode|akamai|cloudflare|oracle|alibaba|tencent|vultr|leaseweb|contabo|choopa|m247|datacamp|fastly|scaleway|upcloud|kamatera|hostinger|ionos|equinix|cogent|psychz|quadranet|colocrossing/i;
+async function geo(ip: string, tzOffsetMin: number | null) {
   try {
-    const r = await fetch(`https://ipwho.is/${encodeURIComponent(ip)}?fields=success,type,country,country_code,region,city,postal,latitude,longitude,timezone,connection`, { signal: AbortSignal.timeout(2500) });
+    const r = await fetch(`https://ipwho.is/${encodeURIComponent(ip)}?fields=success,country,country_code,city,timezone,connection,security`, { signal: AbortSignal.timeout(2500) });
     const g = await r.json();
     if (!g.success) return {};
-    return {
-      ip_version: g.type === "IPv6" ? 6 : 4, country: g.country, country_code: g.country_code, region: g.region, city: g.city, postal: g.postal,
-      latitude: g.latitude, longitude: g.longitude, ip_timezone: g.timezone?.id, isp: g.connection?.isp, org: g.connection?.org,
-      asn: g.connection?.asn ? "AS" + g.connection.asn : null,
-      is_hosting: /amazon|google|microsoft|azure|digitalocean|ovh|hetzner|linode|akamai|cloudflare|oracle|alibaba|tencent|vultr|leaseweb|contabo|choopa|m247|datacamp|fastly/i.test(`${g.connection?.org} ${g.connection?.isp}`),
-    };
+    const net = `${g.connection?.org || ""} ${g.connection?.isp || ""}`;
+    const hosting = HOSTING.test(net);
+    // VPN / proxy: the network belongs to a VPN or proxy provider, the lookup service flags it, or the browser's clock
+    // is set to a different time zone than the place the address points to (a typical sign of a VPN)
+    const why: string[] = [];
+    const sec = g.security || {};
+    if (sec.vpn || sec.proxy || sec.tor || sec.anonymous) why.push("flagged by lookup");
+    if (VPN_NAMES.test(net)) why.push("VPN or proxy provider network");
+    const ipOff = typeof g.timezone?.offset === "number" ? Math.round(g.timezone.offset / 60) : null;
+    if (tzOffsetMin != null && ipOff != null && Math.abs(ipOff - tzOffsetMin) >= 60) why.push("browser time zone differs from the address's");
+    return { country: g.country, country_code: g.country_code, city: g.city, is_hosting: hosting, is_proxy: why.length > 0, vpn_reason: why.join("; ") || null };
   } catch { return {}; }
 }
 
@@ -105,10 +114,11 @@ Deno.serve(async (req) => {
     webdriver: typeof b.webdriver === "boolean" ? b.webdriver : null, cookies: typeof b.cookies === "boolean" ? b.cookies : null,
     dnt: str(b.dnt, 10), gpc: typeof b.gpc === "boolean" ? b.gpc : null,
     load_ms: num(b.load_ms), time_on_page_s: num(b.time_on_page_s), scroll_pct: num(b.scroll_pct),
-    ip: ip || null, ...(ip ? await geo(ip) : {}),
+    ...(ip ? await geo(ip, num(b.tz_offset_min)) : {}),
   };
-  // A normal-looking browser running in a data centre is almost always an AI agent or other automation, not a person at home.
-  if (row.kind === "human" && (row as any).is_hosting) { row.kind = "automation"; row.agent_name = "Cloud browser (data centre network), likely an AI agent"; }
+  // a normal-looking browser in a data centre that is not a known VPN is almost always an AI agent or other automation
+  const rr = row as any;
+  if (row.kind === "human" && rr.is_hosting && !/VPN or proxy provider|flagged/.test(rr.vpn_reason || "")) { row.kind = "automation"; row.agent_name = "Cloud browser (data centre network), likely an AI agent"; }
   const { error } = await db.from("visits").insert(row);
   if (error) console.error("insert", error.message);
   if (req.method === "GET") return new Response(PIXEL, { headers: { ...cors, "Content-Type": "image/gif", "Cache-Control": "no-store" } });

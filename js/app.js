@@ -1241,7 +1241,7 @@
       if (cut && Date.parse(r.ts) < cut) return false;
       if (ST.excludeMe && ((ids.v && r.visitor_id === ids.v) || (ids.u && r.user_id === ids.u))) return false;
       if (ST.kind !== "all" && r.kind !== ST.kind) return false;
-      if (q) { var s = [r.ip, r.city, r.region, r.country, r.isp, r.org, r.asn, r.agent_name, r.user_agent, r.path, r.referrer, r.browser, r.os, r.visitor_id, r.language, r.timezone].join(" ").toLowerCase(); if (s.indexOf(q) < 0) return false; }
+      if (q) { var s = [r.city, r.country, r.vpn_reason, r.agent_name, r.user_agent, r.path, r.referrer, r.browser, r.os, r.visitor_id, r.language, r.timezone].join(" ").toLowerCase(); if (s.indexOf(q) < 0) return false; }
       return true;
     });
   }
@@ -1300,10 +1300,10 @@
     });
     return svg + "</svg>";
   }
-  var COLS = ["ts", "event", "kind", "agent_name", "ip", "country", "region", "city", "postal", "latitude", "longitude", "ip_timezone", "isp", "org", "asn", "is_hosting", "path", "title", "referrer", "utm_source", "utm_medium", "utm_campaign", "visitor_id", "session_id", "user_id", "browser", "browser_version", "os", "device", "ua_brands", "ua_platform", "ua_mobile", "screen", "viewport", "dpr", "color_depth", "touch_points", "cpu_cores", "memory_gb", "connection", "color_scheme", "language", "languages", "timezone", "tz_offset_min", "webdriver", "cookies", "dnt", "gpc", "load_ms", "time_on_page_s", "scroll_pct", "user_agent"];
+  var COLS = ["ts", "event", "kind", "agent_name", "country", "city", "is_proxy", "vpn_reason", "is_hosting", "path", "title", "referrer", "utm_source", "utm_medium", "utm_campaign", "visitor_id", "session_id", "user_id", "browser", "browser_version", "os", "device", "ua_brands", "ua_platform", "ua_mobile", "screen", "viewport", "dpr", "color_depth", "touch_points", "cpu_cores", "memory_gb", "connection", "color_scheme", "language", "languages", "timezone", "tz_offset_min", "webdriver", "cookies", "dnt", "gpc", "load_ms", "time_on_page_s", "scroll_pct", "user_agent"];
   function drawStats() {
     var rows = statRows(), views = rows.filter(function (r) { return r.event !== "leave"; }), leaves = rows.filter(function (r) { return r.event === "leave" && r.time_on_page_s != null; });
-    var who = function (r) { return r.visitor_id || r.ip; };
+    var who = function (r) { return r.visitor_id || r.session_id; };
     var byKind = {}; views.forEach(function (r) { byKind[r.kind] = (byKind[r.kind] || 0) + 1; });
     var sess = {}; views.forEach(function (r) { if (r.session_id) sess[r.session_id] = (sess[r.session_id] || 0) + 1; });
     var sk = Object.keys(sess), bounce = sk.length ? Math.round(sk.filter(function (k) { return sess[k] === 1; }).length / sk.length * 100) : 0;
@@ -1323,7 +1323,7 @@
       '<div class="st-tools"><input id="stq" type="search" placeholder="Search IP, city, ISP, agent, page..." value="' + esc(ST.q) + '" aria-label="Search visits">' +
       '<label class="st-me"><input type="checkbox" id="stme"' + (ST.excludeMe ? " checked" : "") + "> Hide my own visits</label>" +
       '<button class="btn ghost" id="stcsv" type="button">Download CSV</button><button class="btn ghost" id="strf" type="button">Refresh</button></div>' +
-      '<div class="st-nums">' + card(views.length, "Page views") + card(uniq(views, who), "Unique visitors") + card(sk.length, "Sessions") + card(uniq(views, function (r) { return r.ip; }), "Unique IPs") +
+      '<div class="st-nums">' + card(views.length, "Page views") + card(uniq(views, who), "Unique visitors") + card(sk.length, "Sessions") + card(views.filter(function (r) { return r.is_proxy; }).length, "Through a VPN or proxy", "#ff6b6b") +
       card(uniq(views, function (r) { return r.country_code; }), "Countries") + card(avgT + " s", "Avg time on page") + card(avgS + "%", "Avg scroll depth") + card(bounce + "%", "One-page sessions") +
       Object.keys(KINDS).map(function (k) { return card(byKind[k] || 0, KINDS[k][0], KINDS[k][1]); }).join("") +
       (ghTotal ? card(ghTotal + " / " + ghUniq, "Views / unique viewers of the GitHub repo page since " + (ghFirst ? ghFirst.day : "")) : "") + "</div>" +
@@ -1333,28 +1333,28 @@
       topTable("Referrers", countBy(views, function (r) { return r.ref_host; }), views.length) +
       topTable("AI agents and bots", countBy(views, function (r) { return r.agent_name; }), views.length) +
       topTable("Countries", countBy(views, function (r) { return r.country && r.country + (r.country_code ? " (" + r.country_code + ")" : ""); }), views.length) +
-      topTable("Cities", countBy(views, function (r) { return r.city && [r.city, r.region, r.country_code].filter(Boolean).join(", "); }), views.length) +
-      topTable("Networks (ISP / ASN)", countBy(views, function (r) { return r.isp && r.isp + (r.asn ? " · " + r.asn : "") + (r.is_hosting ? " · data centre" : ""); }), views.length) +
+      topTable("Cities", countBy(views, function (r) { return r.city && [r.city, r.country].filter(Boolean).join(", "); }), views.length) +
+      topTable("VPN / proxy (why)", countBy(views, function (r) { return r.is_proxy ? r.vpn_reason || "VPN" : r.is_proxy === false ? "No VPN seen" : null; }), views.length) +
       topTable("Browsers", countBy(views, function (r) { return r.browser && r.browser + " " + String(r.browser_version || "").split(".")[0]; }), views.length) +
       topTable("Systems", countBy(views, function (r) { return r.os; }), views.length) +
       topTable("Devices", countBy(views, function (r) { return r.device; }), views.length) +
       topTable("Screens", countBy(views, function (r) { return r.screen; }), views.length) +
       topTable("Languages", countBy(views, function (r) { return r.language; }), views.length) +
-      topTable("Time zones", countBy(views, function (r) { return r.timezone || r.ip_timezone; }), views.length) +
+      topTable("Time zones", countBy(views, function (r) { return r.timezone; }), views.length) +
       topTable("Campaigns (utm)", countBy(views, function (r) { return r.utm_source && [r.utm_source, r.utm_medium, r.utm_campaign].filter(Boolean).join(" / "); }), views.length) +
       topTable("GitHub repo page (github.com, not the site): most viewed", (ST.gh.top || []).filter(function (t) { return t.kind === "path"; }).map(function (t) { return [t.name, t.views]; }), ghTotal) +
       topTable("GitHub repo page: came from", (ST.gh.top || []).filter(function (t) { return t.kind === "referrer"; }).map(function (t) { return [t.name, t.views]; }), ghTotal) +
       "</div>" +
-      '<section class="card st-wide"><h3>Visit log</h3><p class="dim">Newest first' + (views.length > shown.length ? ", first " + shown.length + " of " + views.length + " (the CSV has all)" : "") + '. Tap a row for every detail.</p><div class="tablewrap"><table class="st-log"><thead><tr><th>Time (UTC)</th><th>Who</th><th>IP</th><th>Place</th><th>Network</th><th>Device</th><th>Page</th><th>From</th></tr></thead><tbody>' +
+      '<section class="card st-wide"><h3>Visit log</h3><p class="dim">Newest first' + (views.length > shown.length ? ", first " + shown.length + " of " + views.length + " (the CSV has all)" : "") + '. Tap a row for every detail.</p><div class="tablewrap"><table class="st-log"><thead><tr><th>Time (UTC)</th><th>Who</th><th>City, country</th><th>VPN</th><th>Device</th><th>Page</th><th>From</th></tr></thead><tbody>' +
       shown.map(function (r, i) {
         var row = '<tr data-i="' + i + '" tabindex="0"><td>' + esc(r.ts.slice(0, 19).replace("T", " ")) + '</td><td><span class="st-k" style="--c:' + (KINDS[r.kind] || ["", "#888"])[1] + '">' + esc((KINDS[r.kind] || [r.kind])[0]) + "</span>" + (r.agent_name ? "<br>" + esc(r.agent_name) : "") + (r.user_id ? "<br>signed in" : "") +
-          "</td><td>" + esc(r.ip || "") + "</td><td>" + esc([r.city, r.region, r.country_code].filter(Boolean).join(", ")) + "</td><td>" + esc(r.isp || "") + (r.asn ? "<br>" + esc(r.asn) : "") +
+          "</td><td>" + esc([r.city, r.country].filter(Boolean).join(", ")) + "</td><td>" + (r.is_proxy ? '<span class="st-vpn" title="' + esc(r.vpn_reason || "") + '">VPN</span>' : r.is_proxy === false ? "no" : "") +
           "</td><td>" + esc([r.browser, r.os, r.device].filter(Boolean).join(" · ")) + (r.screen ? "<br>" + esc(r.screen) : "") + "</td><td>" + esc(r.path || "") + "</td><td>" + esc(r.ref_host || "") + "</td></tr>";
-        if (ST.open === i) row += '<tr class="st-detail"><td colspan="8"><dl>' + COLS.map(function (c) { var v = r[c]; if (v == null || v === "") return ""; return "<dt>" + c + "</dt><dd>" + esc(String(v)) + "</dd>"; }).join("") +
-          (r.latitude != null ? '<dt>map</dt><dd><a href="https://www.openstreetmap.org/?mlat=' + r.latitude + "&mlon=" + r.longitude + '#map=10/' + r.latitude + "/" + r.longitude + '" target="_blank" rel="noopener">Open approximate place on OpenStreetMap</a></dd>' : "") + "</dl></td></tr>";
+        if (ST.open === i) row += '<tr class="st-detail"><td colspan="7"><dl>' + COLS.map(function (c) { var v = r[c]; if (v == null || v === "") return ""; return "<dt>" + c + "</dt><dd>" + esc(String(v)) + "</dd>"; }).join("") +
+          "</dl></td></tr>";
         return row;
       }).join("") + "</tbody></table></div></section>" +
-      '<p class="dim">Place and network come from the IP address (ipwho.is) and are approximate: city level at best, often the internet provider&apos;s location. Most AI crawlers do not run JavaScript, so they show up only when they load the small image in &lt;noscript&gt; (event "pixel"). Rows older than 13 months are deleted.</p>';
+      '<p class="dim">City and country are looked up from the visitor&apos;s internet address (ipwho.is), which is then dropped and never stored; they are approximate, often the internet provider&apos;s location. VPN: the network belongs to a VPN or proxy provider, the lookup service flags it, or the browser&apos;s time zone differs from the address&apos;s (hover the badge for the reason). Most AI crawlers do not run JavaScript, so they show up only when they load the small image in &lt;noscript&gt; (event "pixel"). Rows older than 13 months are deleted.</p>';
     main.querySelectorAll("[data-range]").forEach(function (b) { b.onclick = function () { ST.range = b.dataset.range; ST.open = null; drawStats(); }; });
     main.querySelectorAll("[data-kind]").forEach(function (b) { b.onclick = function () { ST.kind = b.dataset.kind; ST.open = null; drawStats(); }; });
     var q = document.getElementById("stq"), qt;
@@ -1383,7 +1383,7 @@
         .then(function () { if (location.hash.indexOf("#/account") === 0) accountPage(); });
       return;
     }
-    var adminCard = adminKnown.ok ? '<section class="card"><h2>Admin</h2><p>Who visits the site: people and AI agents, with place, IP, network, device and pages.</p>' +
+    var adminCard = adminKnown.ok ? '<section class="card"><h2>Admin</h2><p>Who visits the site: people and AI agents, with city, country, VPN, device and pages.</p>' +
       '<a class="btn ghost" href="#/admin/stats">Visit statistics</a></section>' : "";
     main.innerHTML = "<h1>Your account</h1>" + demoBanner() +
       '<p class="lead">Signed in as <b>@' + esc(me.username) + '</b>. Your data is yours: take a copy, or delete it all.</p>' +

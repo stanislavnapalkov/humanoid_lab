@@ -75,3 +75,8 @@ end $$;
 revoke execute on function public.visits_auto_prune() from public, anon, authenticated;
 drop trigger if exists visits_auto_prune on public.visits;
 create trigger visits_auto_prune after insert on public.visits for each statement execute function public.visits_auto_prune();
+
+-- 2026-12-21: the internet address is no longer stored. The tracker looks it up once for the city, country and VPN signs
+-- (vpn_reason says why a visit counts as VPN / proxy); ip, region, postcode, coordinates and network were cleared.
+alter table public.visits add column if not exists vpn_reason text;
+update public.visits set ip = null, ip_version = null, region = null, postal = null, latitude = null, longitude = null, ip_timezone = null, isp = null, org = null, asn = null;
