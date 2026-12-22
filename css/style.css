@@ -546,7 +546,7 @@ main a{overflow-wrap:anywhere}
 .st-wide{opacity:1;animation:none;margin:0 0 16px}
 .st-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.78rem;color:var(--dim);margin:0 0 8px}
 .st-legend i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}.st-legend i.gh{border:1px dashed var(--dim)}
-.st-chartwrap{overflow-x:auto}.st-chart{width:100%;min-width:320px;height:210px}.st-chart text{fill:var(--dim);font:10px var(--mono)}
+.st-chartwrap{overflow-x:auto}.st-chart{width:100%;min-width:320px;height:auto;display:block}.st-chart text{fill:var(--dim);font:10px var(--mono)}
 .st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;margin:0 0 16px}
 .st-top{opacity:1;animation:none}.st-top table{min-width:0;font-size:.85rem}.st-top td{padding:5px 6px;border-bottom:1px solid var(--line);position:relative;overflow-wrap:anywhere}
 .st-top td.n{text-align:right;font-family:var(--mono);width:52px}
@@ -557,3 +557,4 @@ main a{overflow-wrap:anywhere}
 .st-detail dl{display:grid;grid-template-columns:150px 1fr;gap:3px 12px;margin:4px 0;font-size:.8rem}
 .st-detail dt{color:var(--dim);font-family:var(--mono)}.st-detail dd{margin:0;overflow-wrap:anywhere}
 .dim{color:var(--dim)}
+.st-chart line.grid{stroke:var(--line);stroke-width:1}

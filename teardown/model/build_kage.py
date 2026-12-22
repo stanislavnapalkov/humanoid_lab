@@ -49,6 +49,9 @@ def mat(name, color, metal=0.0, rough=0.5, emit=None, estr=0.0, coat=0.0, alpha=
         nt.links.new(t.outputs['Color'], p.inputs['Base Color'])
         if tex == 'decals.png':
             nt.links.new(t.outputs['Alpha'], p.inputs['Alpha'])
+            # the lettering glows a little, so it reads on the black armour in the dark studio
+            nt.links.new(t.outputs['Color'], p.inputs['Emission Color'])
+            p.inputs['Emission Strength'].default_value = 0.45
             m.blend_method = 'BLEND' if hasattr(m, 'blend_method') else None
     if alpha < 1:
         p.inputs['Alpha'].default_value = alpha
@@ -337,31 +340,67 @@ ta = [(0.0, 0.11), (0.08, 0.125), (0.16, 0.148), (0.26, 0.163), (0.32, 0.166), (
 tb = [(0.0, 0.08), (0.08, 0.086), (0.16, 0.098), (0.26, 0.108), (0.32, 0.108), (0.37, 0.1), (0.41, 0.088), (0.45, 0.06)]
 ts = ell_surface(ta, tb, grow=0.004)
 ts_in = ell_surface(ta, tb, grow=-0.012)
-# the spine: chrome vertebrae down the back, each with its processes
-for i in range(11):
-    y = 0.015 + i * 0.04
-    zb = -(interp(tb, y) - 0.028)
-    prim('cyl', T, 'chrome', (0, y, zb), axis='y', r=0.016, h=0.024, n=24, bevel=0.003)
-    prim('box', T, 'steel', (0, y, zb - 0.02), scale=(0.012, 0.018, 0.03), rot=(0.4, 0, 0), bevel=0.003)
-    for s in (-1, 1):
-        prim('box', T, 'chrome', (s * 0.026, y, zb - 0.004), scale=(0.03, 0.01, 0.012), rot=(0, 0, s * 0.15), bevel=0.003)
-    prim('cyl', T, 'rubber', (0, y + 0.02, zb), axis='y', r=0.012, h=0.014, n=20)
+# the spine: 16 articulated vertebrae down the back. Each has a short chrome body ringed in gunmetal, a rubber disc to
+# the next, a spinous fin angled down behind and two transverse wings ending in chrome pins; two chrome guide rails run
+# beside it with a tie every fourth vertebra, the way the cables are kept clear of the bending column
+VERT = [0.012 + i * 0.027 for i in range(16)]
+for i, y in enumerate(VERT):
+    zb = -(interp(tb, y) - 0.03)
+    prim('cyl', T, 'chrome', (0, y, zb), axis='y', r=0.0145, h=0.016, n=28, bevel=0.003)
+    prim('torus', T, 'gunmetal', (0, y, zb), axis='y', R=0.0148, r=0.0021, n=28, m=8)
+    if i < len(VERT) - 1:
+        prim('cyl', T, 'rubber', (0, y + 0.0135, zb), axis='y', r=0.0115, h=0.009, n=24)
+    prim('box', T, 'gunmetal', (0, y - 0.004, zb - 0.022), scale=(0.007, 0.012, 0.024), rot=(0.55, 0, 0), bevel=0.002)
+    prim('box', T, 'chrome', (0, y - 0.011, zb - 0.032), scale=(0.009, 0.005, 0.006), rot=(0.55, 0, 0), bevel=0.0015)
+    for s_ in (-1, 1):
+        prim('box', T, 'steel', (s_ * 0.023, y, zb - 0.005), scale=(0.024, 0.008, 0.011), rot=(0, 0, s_ * 0.16), bevel=0.002)
+        prim('cyl', T, 'chrome', (s_ * 0.036, y + 0.002, zb - 0.005), axis='z', r=0.0038, h=0.014, n=12)
+for s_ in (-1, 1):
+    tube('rail', T, [(s_ * 0.05, y, -(interp(tb, y) - 0.036)) for y in (0.01, 0.12, 0.24, 0.34, 0.43)], 0.0032, 'chrome', res=6)
+for y in VERT[1::4]:
+    zb = -(interp(tb, y) - 0.036)
+    prim('box', T, 'gunmetal', (0, y + 0.006, zb + 0.002), scale=(0.1, 0.005, 0.006), bevel=0.0015)
 anchor('spine', T, (0, 0.25, -0.1))
-# the ribcage: white ribs from the spine round to a chrome sternum
+# the ribcage: six pairs of flat gunmetal rib bands with a chrome edge, each swinging on a chrome pin at the spine and
+# riveted to a ladder-frame sternum, which carries two round cores (the pump and the power hub) and two filters on top
 for k, y in enumerate((0.14, 0.18, 0.22, 0.26, 0.30, 0.34)):
-    for s in (-1, 1):
+    for s_ in (-1, 1):
         pts = []
         for j in range(9):
-            phi = s * (math.pi - 0.28 - (math.pi - 0.62) * j / 8)
+            phi = s_ * (math.pi - 0.28 - (math.pi - 0.62) * j / 8)
             yy = y + 0.018 * math.sin(math.pi * j / 8) - 0.025 * j / 8
             f = ts_in(phi, yy)
             pts.append((f[0] * 0.98, f[1], f[2]))
-        tube('rib', T, pts, 0.0065, 'bone', res=4)
+        tube('rib', T, pts, 0.0068, 'gunmetal', res=4)
+        tube('rib', T, [(x * 1.012, yy + 0.0055, z * 1.012) for x, yy, z in pts[1:-1]], 0.0021, 'chrome', res=4)
         prim('sphere', T, 'chrome', pts[0], r=0.009, n=16, rings=8)
+        for j in (3, 6):
+            prim('cyl', T, 'steel', (pts[j][0] * 1.03, pts[j][1], pts[j][2] * 1.03), axis='x' if abs(pts[j][0]) > abs(pts[j][2]) else 'z', r=0.0028, h=0.006, n=10)
         prim('cyl', T, 'chrome', pts[-1], axis='x', r=0.006, h=0.018, n=12)
-prim('box', T, 'chrome', (0, 0.24, interp(tb, 0.24) - 0.01), scale=(0.05, 0.22, 0.014), bevel=0.006)
-for y in (0.17, 0.23, 0.29, 0.33):
-    prim('cyl', T, 'steel', (0, y, interp(tb, y) - 0.002), axis='z', r=0.006, h=0.01, n=12)
+# the sternum frame comes away forward as one piece, so what sits behind it can come out too
+st = empty('stern', T, (0, 0, 0))
+zs = lambda y: interp(tb, y) - 0.012
+for s_ in (-1, 1):
+    tube('sternum', st, [(s_ * 0.024, y, zs(y)) for y in (0.13, 0.2, 0.27, 0.35)], 0.0055, 'gunmetal', res=4)
+for y in (0.14, 0.17, 0.235, 0.255, 0.32, 0.345):
+    prim('box', st, 'steel', (0, y, zs(y) + 0.001), scale=(0.048, 0.006, 0.006), bevel=0.0015)
+for y in (0.205, 0.29):
+    z = zs(y) + 0.004
+    prim('cyl', st, 'gunmetal', (0, y, z), axis='z', r=0.025, h=0.012, n=40, bevel=0.002)
+    prim('torus', st, 'chrome', (0, y, z + 0.006), axis='z', R=0.022, r=0.0022, n=40, m=8)
+    prim('torus', st, 'steel', (0, y, z + 0.007), axis='z', R=0.015, r=0.0016, n=32, m=6)
+    prim('cyl', st, 'armor_gloss', (0, y, z + 0.008), axis='z', r=0.011, h=0.004, n=32, bevel=0.001)
+    for a in range(8):
+        ang = a * math.pi / 4
+        prim('cyl', st, 'chrome', (0.019 * math.cos(ang), y + 0.019 * math.sin(ang), z + 0.006), axis='z', r=0.0016, h=0.004, n=8)
+st['shell'] = 'part'
+st['dir'] = [0, 0.02, 0.2]
+for s_ in (-1, 1):
+    prim('cyl', T, 'steel', (s_ * 0.075, 0.405, 0.035), axis='y', r=0.013, h=0.03, n=28, bevel=0.002)
+    for k in range(5):
+        prim('torus', T, 'gunmetal', (s_ * 0.075, 0.393 + k * 0.006, 0.035), axis='y', R=0.0133, r=0.0011, n=24, m=4)
+    prim('cyl', T, 'chrome', (s_ * 0.075, 0.422, 0.035), axis='y', r=0.009, h=0.006, n=20)
+anchor('ribcage', T, (0.06, 0.26, 0.07))
 # the structural battery behind the ribs, its cells, the compute and the speaker
 bat = empty('bat', T, (0, 0.17, 0.0))
 prim('box', bat, 'steel', (0, 0, 0), scale=(0.17, 0.16, 0.085), bevel=0.006)
@@ -374,12 +413,13 @@ bat['dir'] = [0, 0, 0.07]
 anchor('battery', bat, (0.05, 0.02, 0.05))
 comp = empty('comp', T, (0, 0.31, 0.01))
 for i, (y, z) in enumerate(((0, 0.03), (0.035, 0.012))):
-    prim('box', comp, 'board', (0, y, z), scale=(0.15, 0.03, 0.005))
-    prim('box', comp, 'gunmetal', (-0.025, y, z + 0.005), scale=(0.035, 0.022, 0.006), bevel=0.001)
-    prim('box', comp, 'accent_yel', (0.04, y, z + 0.004), scale=(0.02, 0.01, 0.004))
+    # narrow enough to come out between the rib ends once the sternum is off
+    prim('box', comp, 'board', (0, y, z), scale=(0.084, 0.03, 0.005))
+    prim('box', comp, 'gunmetal', (-0.014, y, z + 0.005), scale=(0.03, 0.022, 0.006), bevel=0.001)
+    prim('box', comp, 'accent_yel', (0.026, y, z + 0.004), scale=(0.018, 0.01, 0.004))
 comp['shell'] = 'part'
 comp['dir'] = [0, 0.02, 0.11]
-anchor('compute', comp, (-0.03, 0, 0.04))
+anchor('compute', comp, (-0.014, 0, 0.04))
 spk = empty('spk', T, (0, 0.37, 0.05))
 prim('cyl', spk, 'gunmetal', (0, 0, 0), axis='z', r=0.032, h=0.018, n=32, bevel=0.002)
 prim('torus', spk, 'chrome', (0, 0, 0.009), axis='z', R=0.028, r=0.003)
@@ -416,8 +456,8 @@ for i, (y0, y1) in enumerate(((0.175, 0.232), (0.112, 0.168), (0.048, 0.105))):
 # the status strip on the chest, and the marks
 scr = prim('box', T, 'screen', (0.0, 0.43, interp(tb, 0.43) + 0.006), scale=(0.07, 0.012, 0.004), shell='front', d=(0, 0.06, 0.18))
 anchor('sidescreen', T, (0.0, 0.43, interp(tb, 0.43) + 0.01))
-decal(T, (0.075, 0.37, interp(tb, 0.37) + 0.012), (0.06, 0.012), (176, 10, 330, 70), rot=(-0.1, 0.42, 0), shell='front', d=(0.34, 0.07, 0.14))
-decal(T, (-0.08, 0.30, interp(tb, 0.30) + 0.012), (0.07, 0.006), (16, 78, 400, 96), rot=(0, -0.45, 0), shell='front', d=(-0.34, 0.07, 0.14))
+decal(T, (0.078, 0.372, interp(tb, 0.37) + 0.011), (0.1, 0.016), (14, 14, 298, 59), rot=(-0.1, 0.42, 0), shell='front', d=(0.34, 0.07, 0.14))
+decal(T, (-0.078, 0.372, interp(tb, 0.37) + 0.011), (0.11, 0.0085), (14, 76, 264, 97), rot=(-0.1, -0.42, 0), shell='front', d=(-0.34, 0.07, 0.14))
 for s in (-1, 1):
     prim('box', T, 'accent_red', (s * 0.12, 0.34, 0.072), scale=(0.012, 0.004, 0.003), rot=(0, s * 0.8, 0), shell='front', d=(s * 0.34, 0.07, 0.14))
 
@@ -479,16 +519,29 @@ for s in (-1, 1):
     pod['shell'] = 'part'
     pod['dir'] = [s * 0.05, 0, 0]
     if s > 0: anchor('mic', pod, (0.01, 0, 0))
-# inside: the camera cluster behind the visor and a coil of cables where a brain would be
+# inside: the two optical modules behind the visor (each a lens barrel of stacked rings, the front element, an iris of
+# six blades and its focus motor beside it) on a bridge with the depth sensor between, and a coil of cables where a
+# brain would be
 cams = empty('cams', Hd, (0, 0.025, 0.055))
-prim('box', cams, 'gunmetal', (0, 0, -0.012), scale=(0.12, 0.028, 0.014), bevel=0.003)
-for x, r in ((-0.038, 0.011), (0.0, 0.008), (0.038, 0.011)):
-    prim('cyl', cams, 'gunmetal', (x, 0, 0.002), axis='z', r=r, h=0.02, n=28, bevel=0.001)
-    prim('cyl', cams, 'lens', (x, 0, 0.0125), axis='z', r=r * 0.68, h=0.003, n=28)
-    prim('torus', cams, 'accent_yel', (x, 0, 0.013), axis='z', R=r * 0.8, r=0.0012, n=28, m=6)
+prim('box', cams, 'gunmetal', (0, 0, -0.014), scale=(0.13, 0.03, 0.012), bevel=0.003)
+prim('box', cams, 'steel', (0, 0.017, -0.01), scale=(0.05, 0.006, 0.02), bevel=0.002)
+for s_ in (-1, 1):
+    x = s_ * 0.034
+    prim('cyl', cams, 'gunmetal', (x, 0, -0.002), axis='z', r=0.0175, h=0.018, n=40, bevel=0.0015)
+    prim('cyl', cams, 'steel', (x, 0, 0.0075), axis='z', r=0.0185, h=0.004, n=40, bevel=0.0008)
+    prim('torus', cams, 'chrome', (x, 0, 0.0105), axis='z', R=0.0158, r=0.0017, n=40, m=8)
+    prim('torus', cams, 'gunmetal', (x, 0, 0.0118), axis='z', R=0.0122, r=0.0013, n=36, m=6)
+    for a in range(6):
+        ang = a * math.pi / 3
+        prim('box', cams, 'gunmetal', (x + 0.0085 * math.cos(ang), 0.0085 * math.sin(ang), 0.0112), scale=(0.009, 0.0035, 0.0006), rot=(0, 0, ang + 1.0))
+    prim('cyl', cams, 'lens', (x, 0, 0.0115), axis='z', r=0.0078, h=0.003, n=36)
+    prim('torus', cams, 'accent_yel', (x, 0, 0.0125), axis='z', R=0.0092, r=0.0007, n=36, m=4)
+    prim('cyl', cams, 'steel', (x + s_ * 0.021, -0.008, -0.004), axis='z', r=0.0045, h=0.014, n=16, bevel=0.0008)
+    prim('box', cams, 'steel', (x, -0.019, -0.006), scale=(0.024, 0.005, 0.012), bevel=0.001)
+prim('cyl', cams, 'gunmetal', (0, 0.004, 0.0), axis='z', r=0.0065, h=0.012, n=24, bevel=0.001)
+prim('cyl', cams, 'lens', (0, 0.004, 0.0062), axis='z', r=0.0042, h=0.002, n=24)
 cams['shell'] = 'part'
 cams['dir'] = [0, 0, 0.03]
-anchor('cameras', cams, (0.038, 0, 0.02))
 for k in range(5):
     pts = []
     for j in range(14):
@@ -496,7 +549,8 @@ for k in range(5):
         pts.append((0.045 * math.cos(a) * (0.6 + 0.08 * k), 0.035 + 0.03 * math.sin(a * 0.5) + 0.008 * k, -0.02 + 0.04 * math.sin(a) * (0.6 + 0.06 * k)))
     tube('coil', Hd, pts, 0.0042, 'cable' if k % 2 else 'gunmetal', res=3)
 prim('box', Hd, 'bone', (0, 0.0, -0.02), scale=(0.07, 0.05, 0.08), bevel=0.012)
-decal(Hd, (-0.085, 0.045, -0.035), (0.05, 0.016), (14, 10, 170, 70), rot=(0, -1.75, 0), shell='back', d=(0, 0.06, -0.12))
+anchor('cameras', cams, (0.034, 0, 0.012))
+decal(Hd, (-0.086, 0.045, -0.035), (0.056, 0.02), (14, 14, 140, 59), rot=(0, -1.75, 0), shell='back', d=(0, 0.06, -0.12))
 prim('box', Hd, 'accent_red', (0.07, 0.07, 0.03), scale=(0.004, 0.01, 0.002), rot=(0.9, 0.7, 0), shell='back', d=(0, 0.06, -0.12))
 
 # ================================================================== UPPER ARM (left; origin: the shoulder joint)

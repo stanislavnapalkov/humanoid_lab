@@ -1258,25 +1258,45 @@
     }).join("") + "</tbody></table></section>";
   }
   function dayKey(iso) { return String(iso).slice(0, 10); }
+  // Views over time as stacked columns, one colour per kind of visitor. The buckets follow the range buttons:
+  // 24 hours by the hour, 7 and 30 days by the day, all time by the day (by the week once it spans more than 90 days).
   function chart(views) {
-    var days = {}, gh = {};
-    views.forEach(function (r) { var d = dayKey(r.ts); days[d] = days[d] || {}; days[d][r.kind] = (days[d][r.kind] || 0) + 1; });
-    var cut = ST.range === "all" ? "" : new Date(Date.now() - (+ST.range) * 864e5).toISOString().slice(0, 10);
-    var keys = Object.keys(days).concat(Object.keys(gh)).sort(), first = keys[0], list = [];
-    if (!first) return '<p class="dim">No visits in this range yet.</p>';
-    for (var d = new Date(first + "T00:00:00Z"); d.toISOString().slice(0, 10) <= new Date().toISOString().slice(0, 10); d.setUTCDate(d.getUTCDate() + 1)) list.push(d.toISOString().slice(0, 10));
-    var max = 1; list.forEach(function (k) { var t = 0, o = days[k] || {}; for (var x in o) t += o[x]; max = Math.max(max, t, gh[k] || 0); });
-    var W = Math.max(list.length * 22, 320), H = 180, bw = W / list.length;
-    var svg = '<svg class="st-chart" viewBox="0 0 ' + W + " " + (H + 24) + '" preserveAspectRatio="none" role="img" aria-label="Views per day">';
-    list.forEach(function (k, i) {
-      var x = i * bw, y = H, o = days[k] || {}, tip = k;
-      if (gh[k]) { var gh_h = gh[k] / max * H; svg += '<rect x="' + (x + 1) + '" y="' + (H - gh_h) + '" width="' + Math.max(bw - 2, 1) + '" height="' + gh_h + '" fill="none" stroke="#8b909c" stroke-dasharray="3 2"/>'; tip += " · GitHub: " + gh[k]; }
+    var now = Date.now(), H = 3600e3, D = 864e5, start, step, label, title;
+    if (ST.range === "1") { step = H; start = Math.floor(now / H) * H - 23 * H; }
+    else if (ST.range === "7" || ST.range === "30") { step = D; start = Math.floor(now / D) * D - (+ST.range - 1) * D; }
+    else {
+      var first = ST.rows.length ? Date.parse(ST.rows[ST.rows.length - 1].ts) : now;
+      step = now - first > 90 * D ? 7 * D : D;
+      start = Math.floor(first / step) * step;
+    }
+    var n = Math.max(1, Math.floor((now - start) / step) + 1), cols = [];
+    for (var i = 0; i < n; i++) cols.push({});
+    views.forEach(function (r) { var i = Math.floor((Date.parse(r.ts) - start) / step); if (i >= 0 && i < n) cols[i][r.kind] = (cols[i][r.kind] || 0) + 1; });
+    var max = 0; cols.forEach(function (o) { var t = 0; for (var k in o) t += o[k]; max = Math.max(max, t); });
+    if (!max) return '<p class="dim">No visits in this range yet.</p>';
+    // a round top for the scale: 1, 2, 5, 10, 20, 50...
+    var top = 1; while (top < max) top = top * (String(top)[0] === "2" ? 2.5 : 2);
+    var W = 760, Hh = 200, Tm = 10, L = 34, B = 22, cw = (W - L) / n, pad = Math.min(cw * 0.22, 6), ticks = Math.min(4, top);
+    var fmt = function (t) {
+      var d = new Date(t);
+      if (step === H) return String(d.getUTCHours()).padStart(2, "0") + ":00";
+      return d.toISOString().slice(5, 10);
+    };
+    var svg = '<svg class="st-chart" viewBox="0 ' + -Tm + " " + W + " " + (Hh + B + Tm) + '" role="img" aria-label="Views over time">';
+    for (var g = 0; g <= ticks; g++) {
+      var y = Hh - (g / ticks) * Hh;
+      svg += '<line x1="' + L + '" x2="' + W + '" y1="' + y + '" y2="' + y + '" class="grid"/><text x="' + (L - 6) + '" y="' + (y + 3) + '" text-anchor="end">' + Math.round((g / ticks) * top) + "</text>";
+    }
+    var every = Math.ceil(n / 12);
+    cols.forEach(function (o, i) {
+      var x = L + i * cw, y = Hh, t0 = start + i * step, tip = (step === H ? new Date(t0).toISOString().slice(0, 13).replace("T", " ") + ":00 UTC" : new Date(t0).toISOString().slice(0, 10)) + (step === 7 * D ? " (week)" : ""), tot = 0;
       Object.keys(KINDS).forEach(function (kd) {
-        if (!o[kd]) return; var h = o[kd] / max * H; y -= h;
-        svg += '<rect x="' + (x + 3) + '" y="' + y + '" width="' + Math.max(bw - 6, 1) + '" height="' + h + '" fill="' + KINDS[kd][1] + '"/>'; tip += " · " + KINDS[kd][0] + ": " + o[kd];
+        if (!o[kd]) return; var h = (o[kd] / top) * Hh; y -= h; tot += o[kd];
+        svg += '<rect x="' + (x + pad) + '" y="' + y + '" width="' + Math.max(cw - 2 * pad, 1) + '" height="' + h + '" fill="' + KINDS[kd][1] + '"/>';
+        tip += " · " + KINDS[kd][0] + ": " + o[kd];
       });
-      svg += '<rect x="' + x + '" y="0" width="' + bw + '" height="' + H + '" fill="transparent"><title>' + esc(tip) + "</title></rect>";
-      if (list.length <= 16 || i % Math.ceil(list.length / 12) === 0) svg += '<text x="' + (x + bw / 2) + '" y="' + (H + 16) + '" text-anchor="middle">' + k.slice(5) + "</text>";
+      svg += '<rect x="' + x + '" y="0" width="' + cw + '" height="' + Hh + '" fill="transparent"><title>' + esc(tip + (tot ? " · total " + tot : " · no visits")) + "</title></rect>";
+      if (i % every === 0) svg += '<text x="' + (x + cw / 2) + '" y="' + (Hh + 15) + '" text-anchor="middle">' + fmt(t0) + "</text>";
     });
     return svg + "</svg>";
   }
@@ -1295,7 +1315,7 @@
     var card = function (n, l, c) { return '<div class="st-num"' + (c ? ' style="--c:' + c + '"' : "") + "><b>" + n + "</b><span>" + l + "</span></div>"; };
     var btn = function (grp, v, label, on) { return '<button type="button" class="availbtn" data-' + grp + '="' + v + '" aria-pressed="' + on + '">' + label + "</button>"; };
     var shown = views.slice(0, 300);
-    main.innerHTML = '<p><a class="btn ghost" href="#/account">&larr; Back</a></p><h1>Visit statistics</h1>' +
+    main.innerHTML = '<p class="crumb"><a href="#/account" title="Back to your account">&larr; Back</a></p><h1>Visit statistics</h1>' +
       '<p class="lead">People and AI agents on HUMANOID//LAB. Detailed tracking since <b>' + (firstTracked ? esc(firstTracked.slice(0, 10)) : "today") + "</b>" +
       '. Times are UTC. GitHub Pages keeps no visitor logs, so site visits from before that day cannot be recovered.</p>' +
       '<div class="availbtns">' + [["1", "24 hours"], ["7", "7 days"], ["30", "30 days"], ["all", "All time"]].map(function (x) { return btn("range", x[0], x[1], ST.range === x[0]); }).join("") + "</div>" +
@@ -1307,7 +1327,7 @@
       card(uniq(views, function (r) { return r.country_code; }), "Countries") + card(avgT + " s", "Avg time on page") + card(avgS + "%", "Avg scroll depth") + card(bounce + "%", "One-page sessions") +
       Object.keys(KINDS).map(function (k) { return card(byKind[k] || 0, KINDS[k][0], KINDS[k][1]); }).join("") +
       (ghTotal ? card(ghTotal + " / " + ghUniq, "Views / unique viewers of the GitHub repo page since " + (ghFirst ? ghFirst.day : "")) : "") + "</div>" +
-      '<section class="card st-wide"><h3>Views per day</h3><div class="st-legend">' + Object.keys(KINDS).map(function (k) { return '<span><i style="background:' + KINDS[k][1] + '"></i>' + KINDS[k][0] + "</span>"; }).join("") + '</div><div class="st-chartwrap">' + chart(views) + "</div></section>" +
+      '<section class="card st-wide"><h3>' + ({ "1": "Views per hour, last 24 hours", "7": "Views per day, last 7 days", "30": "Views per day, last 30 days" }[ST.range] || "Views over time, all time") + '</h3><div class="st-legend">' + Object.keys(KINDS).map(function (k) { return '<span><i style="background:' + KINDS[k][1] + '"></i>' + KINDS[k][0] + "</span>"; }).join("") + '</div><div class="st-chartwrap">' + chart(views) + "</div></section>" +
       '<div class="st-grid">' +
       topTable("Pages", countBy(views, function (r) { return r.path; }), views.length) +
       topTable("Referrers", countBy(views, function (r) { return r.ref_host; }), views.length) +
@@ -1354,17 +1374,25 @@
     };
   }
 
+  var adminKnown = null;   // null: not asked yet for this sign-in; true / false after the first answer
   function accountPage() {
     if (!me) { go("#/signin"); return; }
+    // ask once whether this account is an admin, then draw the whole page together (all cards appear the same way)
+    if (adminKnown === null || adminKnown.id !== me.id) {
+      FB.isAdmin().then(function (ok) { adminKnown = { id: me && me.id, ok: ok }; }, function () { adminKnown = { id: me && me.id, ok: false }; })
+        .then(function () { if (location.hash.indexOf("#/account") === 0) accountPage(); });
+      return;
+    }
+    var adminCard = adminKnown.ok ? '<section class="card"><h2>Admin</h2><p>Who visits the site: people and AI agents, with place, IP, network, device and pages.</p>' +
+      '<a class="btn ghost" href="#/admin/stats">Visit statistics</a></section>' : "";
     main.innerHTML = "<h1>Your account</h1>" + demoBanner() +
       '<p class="lead">Signed in as <b>@' + esc(me.username) + '</b>. Your data is yours: take a copy, or delete it all.</p>' +
-      '<div id="adminbox"></div>' +
+      adminCard +
       '<section class="card"><h2>Download my data</h2><p>A JSON file (a plain text file that other programs can read) with your account details, your posts and threads, and your progress.</p>' +
       '<button class="btn ghost" id="dl" type="button">Download my data</button></section>' +
       '<section class="card"><h2>Delete my account</h2><p>This permanently deletes your account, your progress, and every thread and reply you wrote. Replies from other people under your threads go too. It cannot be undone. Backups may keep a copy for a short time (see the <a href="#/privacy">Privacy policy</a>).</p>' +
       '<form class="form" id="delf" novalidate><label>Type your username (<b>' + esc(me.username) + '</b>) to confirm<input name="c" autocomplete="off" autocapitalize="off"></label>' +
       '<div id="de" class="err" hidden role="alert"></div><div><button class="btn danger" id="delb" type="submit" disabled>Delete my account</button></div></form></section>';
-    FB.isAdmin().then(function (ok) { var bx = document.getElementById("adminbox"); if (ok && bx) bx.innerHTML = '<section class="card"><h2>Admin</h2><p>Who visits the site: people and AI agents, with place, IP, network, device and pages.</p><a class="btn" href="#/admin/stats">Visit statistics</a></section>'; });
     var dl = document.getElementById("dl");
     dl.onclick = function () {
       dl.disabled = true; var old = dl.textContent; dl.textContent = "Preparing...";
