@@ -300,6 +300,17 @@ def decal(parent, loc, size, uv, rot=(0, 0, 0), shell=None, d=None):
     o.location = B(*loc)
     return finish(o, parent, 'decal', smooth=False, shell=shell, d=d)
 
+# the robot's name with each part's code, printed along the part (tex/decals.json holds where each label is on the sheet)
+import json as _json
+LABEL_UV = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tex', 'decals.json')))
+def label(parent, key, loc, length, rot=(0, 0, 0), shell=None, d=None):
+    u0, v0, u1, v1 = LABEL_UV[key]
+    return decal(parent, loc, (length, length * (v1 - v0) / (u1 - u0)), (u0, v0, u1, v1), rot=rot, shell=shell, d=d)
+def label_on_limb(parent, key, prof, phi, y, length, t=0.005, shell=None, d=None):
+    """a label running down a round limb plate (lathe_plate at angle phi), reading from the top"""
+    r = interp(prof, y) + t + 0.0012
+    return label(parent, key, (r * math.sin(phi), y, r * math.cos(phi)), length, rot=(0, phi, -math.pi / 2), shell=shell, d=d)
+
 def anchor(name, parent, loc):
     return empty('ANCHOR_' + name, parent, loc)
 
@@ -408,6 +419,7 @@ for r_ in range(5):
     for c in range(6):
         prim('cyl', bat, 'cell', (-0.0625 + c * 0.025, -0.05 + r_ * 0.025, 0.045), axis='z', r=0.0105, h=0.006, n=16)
 prim('box', bat, 'accent_yel', (0, 0.07, 0.044), scale=(0.15, 0.008, 0.003))
+label(bat, 'cell', (0, -0.071, 0.0442), 0.125)
 bat['shell'] = 'part'
 bat['dir'] = [0, 0, 0.07]
 anchor('battery', bat, (0.05, 0.02, 0.05))
@@ -551,6 +563,7 @@ for k in range(5):
 prim('box', Hd, 'bone', (0, 0.0, -0.02), scale=(0.07, 0.05, 0.08), bevel=0.012)
 anchor('cameras', cams, (0.034, 0, 0.012))
 decal(Hd, (-0.086, 0.045, -0.035), (0.056, 0.02), (14, 14, 140, 59), rot=(0, -1.75, 0), shell='back', d=(0, 0.06, -0.12))
+label(Hd, 'head', (-0.0868, 0.029, -0.034), 0.058, rot=(0, -1.75, 0), shell='back', d=(0, 0.06, -0.12))
 prim('box', Hd, 'accent_red', (0.07, 0.07, 0.03), scale=(0.004, 0.01, 0.002), rot=(0.9, 0.7, 0), shell='back', d=(0, 0.06, -0.12))
 
 # ================================================================== UPPER ARM (left; origin: the shoulder joint)
@@ -569,6 +582,7 @@ prim('box', UA, 'accent_red', (0.05, -0.0, 0.04), scale=(0.003, 0.012, 0.004), r
 lathe_plate('bicep', UA, ua_prof, -0.85, 0.85, -0.25, -0.07, shell='front', d=(0, 0, 0.08))
 lathe_plate('tricep', UA, ua_prof, 2.3, 3.98, -0.25, -0.07, matname='carbon', shell='back', d=(0, 0, -0.08))
 lathe_plate('arm_out', UA, ua_prof, 1.0, 2.15, -0.22, -0.1, matname='matte', shell='side', d=(0.08, 0, 0))
+label_on_limb(UA, 'arm', ua_prof, 1.57, -0.16, 0.1, shell='side', d=(0.08, 0, 0))
 anchor('shoulder', UA, (0.02, 0.0, 0.05))
 anchor('upperarm', UA, (0.04, -0.14, 0.04))
 
@@ -589,6 +603,7 @@ anchor('tendons', FA, (0.03, -0.14, 0.03))
 tube('fcable', FA, [(-0.025, -0.02, -0.02), (-0.03, -0.12, -0.025), (-0.02, -0.23, -0.015)], 0.0038, 'cable')
 fa_prof = [(-0.03, 0.044), (-0.08, 0.044), (-0.16, 0.038), (-0.22, 0.032)]
 lathe_plate('fore_top', FA, fa_prof, 0.35, 2.3, -0.22, -0.035, shell='side', d=(0.08, 0, 0))
+label_on_limb(FA, 'arm', fa_prof, 1.3, -0.13, 0.1, shell='side', d=(0.08, 0, 0))
 lathe_plate('fore_in', FA, fa_prof, -2.4, -0.45, -0.2, -0.05, matname='carbon', shell='back', d=(-0.07, 0, -0.02))
 # a sapphire-glass window over the palm-side tendons: the flexor tendons are seen working through it
 lathe_plate('fore_window', FA, fa_prof, -0.42, 0.33, -0.2, -0.05, matname='sapphire', t=0.0025, shell='front', d=(0, 0, 0.07))
@@ -656,6 +671,7 @@ lathe_plate('thigh_out', TH, th_prof, 1.1, 2.05, -0.32, -0.04, matname='matte', 
 lathe_plate('hamstring', TH, th_prof, 2.35, 3.93, -0.33, -0.08, shell='back', d=(0, 0, -0.1))
 prim('box', TH, 'accent_red', (0.06, -0.1, 0.045), scale=(0.003, 0.03, 0.006), rot=(0, 0.6, 0), shell='front', d=(0, 0, 0.1))
 decal(TH, (0.072, -0.2, 0.0), (0.06, 0.012), (16, 150, 256, 176), rot=(0, 1.57, math.pi / 2), shell='side', d=(0.1, 0, 0))
+label_on_limb(TH, 'leg', th_prof, 1.57, -0.095, 0.1, shell='side', d=(0.1, 0, 0))
 anchor('thigh', TH, (0.07, -0.2, 0.03))
 
 # ================================================================== SHIN (origin: the knee)
@@ -677,6 +693,7 @@ sh_prof = [(-0.03, 0.058), (-0.1, 0.062), (-0.2, 0.054), (-0.3, 0.044), (-0.38, 
 lathe_plate('calf', SH, sh_prof, 2.3, 3.98, -0.3, -0.05, shell='back', d=(0, 0, -0.1))
 lathe_plate('shin_front', SH, sh_prof, -0.7, 0.7, -0.36, -0.07, matname='sapphire', t=0.003, shell='front', d=(0, 0, 0.1))
 lathe_plate('shin_out', SH, sh_prof, 0.9, 1.9, -0.33, -0.1, matname='matte', shell='side', d=(0.08, 0, 0))
+label_on_limb(SH, 'shin', sh_prof, 1.4, -0.215, 0.11, shell='side', d=(0.08, 0, 0))
 prim('box', SH, 'accent_yel', (0.0, -0.08, 0.064), scale=(0.02, 0.004, 0.003), shell='front', d=(0, 0, 0.1))
 anchor('ankleAct', SH, (0.022, -0.26, -0.045))
 anchor('achilles', SH, (0.0, -0.33, -0.05))

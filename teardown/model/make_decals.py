@@ -19,5 +19,19 @@ for k in range(8):
     x = 16 + k * 30
     d.polygon([((x) * S, 150 * S), ((x + 14) * S, 150 * S), ((x + 30) * S, 176 * S), ((x + 16) * S, 176 * S)], fill=YEL if k % 2 == 0 else INK)
 text(16, 190, 'DO NOT STEP · 2 KW COIL', 17, WHITE)
+# part labels, the robot's name on every assembly with a part code (right column and the bottom rows)
+LABELS = [('head', 'KAGE LB-2 · HEAD HD-01'), ('torso', 'KAGE LB-2 · TORSO TR-02'), ('arm', 'KAGE LB-2 · ARM AR-03'),
+          ('hand', 'KAGE LB-2 · HAND HN-04'), ('leg', 'KAGE LB-2 · LEG LG-05'), ('shin', 'KAGE LB-2 · SHIN SH-06'),
+          ('foot', 'KAGE LB-2 · FOOT FT-07'), ('cell', 'KAGE LB-2 · CELL PACK CP-08'), ('core', 'KAGE LB-2 · CORE CR-09'),
+          ('optic', 'KAGE LB-2 · OPTICS OP-10')]
+spots = [(300, 70 + 15 * k) for k in range(9)] + [(16, 214), (16, 232)]
+uv = {}
+font = ImageFont.truetype(F, 12 * S)
+for (key, label), (x, y) in zip(LABELS, spots):
+    d.text((x * S, y * S), label, font=font, fill=WHITE)
+    b = d.textbbox((x * S, y * S), label, font=font)
+    uv[key] = [round(b[0] / S, 1) - 1, round(b[1] / S, 1) - 1, round(b[2] / S, 1) + 1, round(b[3] / S, 1) + 1]
+import json
+json.dump(uv, open(os.path.join(HERE, 'tex', 'decals.json'), 'w'), indent=1)
 im.save(os.path.join(HERE, 'tex', 'decals.png'))
-print('decals.png', im.size)
+print('decals.png', im.size, uv)
