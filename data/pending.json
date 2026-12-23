@@ -108,7 +108,7 @@
       "country": "China",
       "reason": "Re-checked 2026-12-22: no new source beyond Origin of Bots; no leg count, specs, price or press coverage. https://www.originofbots.com/robot/booster-1-booster-robotics",
       "source": "https://www.originofbots.com/humanoids?sortBy=rank",
-      "checked": "2026-12-22"
+      "checked": "2026-12-23"
     },
     {
       "id": "idol-aidol-2",
@@ -198,7 +198,7 @@
       "country": "China",
       "reason": "Re-checked 2026-12-22: no new source since the June 2026 KOMATEK release; still no specs, price or sale status. https://www.roboticstomorrow.com/news/2026/06/10/zoomlions-humanoid-robot-z01-shines-at-komatek-2026-showcasing-advances-in-embodied-ai-and-industrial-robotics/26693/",
       "source": "https://www.roboticstomorrow.com/news/2026/06/10/zoomlions-humanoid-robot-z01-shines-at-komatek-2026-showcasing-advances-in-embodied-ai-and-industrial-robotics/26693/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-23"
     },
     {
       "id": "galbot-fullsize-biped-2026",
@@ -207,25 +207,25 @@
       "country": "China",
       "reason": "Re-checked 2026-12-22: Sina (Dec 2026) says the new full-size humanoid builds on the bipedal ET1 and will be an 'Apple-level' product, but gives no name, specs, price, sale plan or even confirmation that it is bipedal. (ET1 itself is a separate pre-order biped, CNY 79,000.) https://cj.sina.com.cn/articles/view/8018195504/1ddebf430001018d10",
       "source": "https://finance.sina.cn/stock/jdts/2026-12-10/detail-inkcrwsc6051467.d.html",
-      "checked": "2026-12-22"
+      "checked": "2026-12-23"
     },
     {
       "id": "galaxea-dynamics-kengo",
       "name": "Kengo",
       "maker": "Galaxea Dynamics",
       "country": "China",
-      "reason": "Bipedal is confirmed (unveiled 2 Jun 2026; Origin of Bots lists 140 cm, 40 kg, 23+ DOF, ROS2 and the maker gives specs). Whether it can be bought is unclear: Origin of Bots says 'order via sales quote' but its own FAQ calls it a prototype not yet for sale, and Gasgoo reports no pricing or sales timeline. The official product page could not be fetched.",
+      "reason": "Re-checked 2026-12-23: bipedal confirmed (Gasgoo, IT Home, June 2026), but Galaxea still has not published specs or price and no order channel was found. https://autonews.gasgoo.com/articles/market-industry/2062159428718252032",
       "source": "https://www.originofbots.com/robot/kengo-by-galaxea-dynamics-details-specifications-rating",
-      "checked": "2026-12-22"
+      "checked": "2026-12-23"
     },
     {
       "id": "seres-airob-r11",
       "name": "AIROB R11",
       "maker": "Seres (AIROB brand)",
       "country": "China",
-      "reason": "Launched 14 Dec 2026 as a reception/showroom humanoid. Origin of Bots calls it two-legged with 'order via sales quote', but CnEVPost gives no leg configuration, price or sales status. Neither the body type nor availability is confirmed by the maker.",
+      "reason": "Re-checked 2026-12-23: National Business Daily (mrjjxw, Dec 15, 2026) lists a bipedal reception humanoid (双足人形机器人) in the Seres AIROB lineup, so legs are now press-confirmed, but no price, orders or sales channel are given; the other AIROB robots are wheeled. https://www.mrjjxw.com/articles/2026-12-15/4678630.html",
       "source": "https://cnevpost.com/2026/12/15/seres-launches-airob-robotics-brand/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-23"
     },
     {
       "id": "engineai-sa02",
@@ -234,7 +234,7 @@
       "country": "China",
       "reason": "Announced Aug 2025 at CNY 38,500 (TechNode: 125 cm, 25 kg, 28 DOF). Robozaps calls it bipedal, but TechNode does not say so. No sale or pre-order was found, it is not on EngineAI's English product pages, and Robozaps lists it as 'Announced'.",
       "source": "https://technode.com/2025/08/11/engineai-to-launch-sa02-a-5500-humanoid-robot-aimed-at-young-people/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-23"
     },
     {
       "id": "kawada-robotics-hrp-4",
@@ -243,16 +243,16 @@
       "country": "Japan",
       "reason": "A legacy bipedal research platform that Origin of Bots says has been supplied to university labs since 2011. Whether it is still on sale is unconfirmed.",
       "source": "https://www.originofbots.com/articles/japanese-humanoid-robots-in-2026-every-major-model-compared",
-      "checked": "2026-12-22"
+      "checked": "2026-12-23"
     },
     {
       "id": "clone-robotics-clone-alpha",
       "name": "Clone Alpha",
       "maker": "Clone Robotics",
       "country": "Poland/US",
-      "reason": "Listed on Robozaps (contact for pricing). Whether it can walk on two legs has not been confirmed. Not researched further in this run.",
+      "reason": "Re-checked 2026-12-23: press covers a pre-order for Clone Alpha, but none found confirms it walks on its own two legs; body type still unconfirmed. https://www.maginative.com/article/meet-clone-alpha-a-humanoid-robot-built-with-synthetic-organs-and-artificial-muscles/",
       "source": "https://robozaps.com/categories/humanoids",
-      "checked": "2026-12-22"
+      "checked": "2026-12-23"
     }
   ]
 }
