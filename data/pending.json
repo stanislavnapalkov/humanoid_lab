@@ -196,9 +196,9 @@
       "name": "Unnamed full-size bipedal humanoid",
       "maker": "Galbot",
       "country": "China",
-      "reason": "Re-checked 2026-12-24: NCSTI (10 Dec 2026) says only that Galbot unveiled a new full-size humanoid for the first time. It gives no name, body type, specs, price or sale timing. https://www.ncsti.gov.cn/kjdt/xwjj/202612/t20261210_268627.html",
+      "reason": "Re-checked 2026-12-25: Gasgoo (14 Dec 2026) confirms Galbot unveiled a new-generation full-sized bipedal humanoid at its 9 Dec 2026 Ecosystem Conference, but gives no name, specs, price or sales status. https://autonews.gasgoo.com/articles/news/galbot-unveils-full-sized-bipedal-humanoid-robot-2132463983831220225",
       "source": "https://finance.sina.cn/stock/jdts/2026-12-10/detail-inkcrwsc6051467.d.html",
-      "checked": "2026-12-24"
+      "checked": "2026-12-25"
     },
     {
       "id": "galaxea-dynamics-kengo",
@@ -235,6 +235,15 @@
       "reason": "Industrial humanoid (two arms, dexterous hands) deployed at KAFEA TERRA coffee plants; press says only that it 'moves independently' - legs vs wheels not confirmed, and no external sales/pricing found (may be in-group deployment only).",
       "source": "https://greekherald.com.au/news/greece-unveils-its-first-humanoid-robot-for-factory-work/",
       "checked": "2026-12-24"
+    },
+    {
+      "id": "lg-cloid-biped",
+      "name": "CLOiD (two-legged version)",
+      "maker": "LG Electronics",
+      "country": "South Korea",
+      "reason": "Added 2026-12-25: Korea JoongAng Daily (1 Dec 2026) says LG will show a new CLOiD walking on two legs at CES 2027 (5 Jan 2027), moving from wheels to legs; LG has not disclosed specs, price or sales plans. The earlier CLOiD (CES 2026) is wheeled and is not listed.",
+      "source": "https://www.koreajoongangdaily.com/business/lg-to-unveil-twolegged-humanoid-cloid-at-ces-2027/12998994",
+      "checked": "2026-12-25"
     }
   ]
 }
