@@ -250,9 +250,18 @@
       "name": "Junior",
       "maker": "AXIBO",
       "country": "Canada",
-      "reason": "Found 2026-12-26: 140 cm research humanoid, waitlist/pre-order on axibo.com, first shipments January 2027 (Humanoids Daily); price on request. Bipedal stated only by Origin of Bots. https://www.humanoidsdaily.com/news/axibo-five-humanoids-one-platform-junior-january-2027",
+      "reason": "Found 2026-12-26: 140 cm research humanoid, waitlist/pre-order on axibo.com, first shipments January 2027 (Humanoids Daily); price on request. Bipedal stated only by Origin of Bots. https://www.humanoidsdaily.com/news/axibo-five-humanoids-one-platform-junior-january-2027 Re-checked 2026-12-27: Humanoids Daily (23 Dec 2026) still does not say whether Junior walks on legs (its siblings Clanker and Clad are listed as bipeds, Axle uses a base); sale and shipping planned January 2027, no price.",
       "source": "https://www.originofbots.com/robot/junior-axibo",
-      "checked": "2026-12-26"
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "yobotics-r2",
+      "name": "Yobotics R2",
+      "maker": "Yobotics",
+      "country": "China",
+      "reason": "Found 2026-12-27: Origin of Bots lists R2 as bipedal (1.7 m, 46 kg, 33 DoF, order via sales quote, price only a tracker estimate USD 30k-50k), citing only a Feb 2025 Shandong news showing; it also says Yobotics has moved on to the lighter E1. Bipedal and current sales not confirmed by the maker or reliable press. https://www.originofbots.com/robot/yobotics-r2-yobotics",
+      "source": "https://www.originofbots.com/humanoids",
+      "checked": "2026-12-27"
     }
   ]
 }
