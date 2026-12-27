@@ -1,6 +1,6 @@
 {
   "note": "Humanoids found in trackers whose body type is not confirmed yet. The daily check adds a robot to robots.json once its maker confirms it walks on legs and it can be bought, pre-ordered or is sold to businesses.",
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "robots": [
     {
       "id": "star-dynamics-xingmai-a",
@@ -106,9 +106,9 @@
       "name": "Booster 1",
       "maker": "Booster Robotics",
       "country": "China",
-      "reason": "Re-checked 2026-12-26: presale opened 23 Dec 2026 (RMB 99 deposit counts as RMB 4,099 toward purchase; retail price not announced); 95 cm, 15 kg, 23 DoF. No press page states bipedal yet; only Origin of Bots' description of the launch film. https://pandaily.com/booster-robotics-booster-1-home-companion-humanoid-robot-presale",
+      "reason": "Re-checked 2026-12-27: Unite.AI and Pandaily (presale opened 23 Dec 2026, RMB 99 deposit counts as RMB 4,099; 95 cm, 15 kg, 23 DoF; retail price not announced) never mention legs or walking, and Unite.AI says the presale video is AI-generated and never shows the physical robot; bipedal only from Origin of Bots (moderate confidence). Recheck after the launch event. https://www.unite.ai/booster-robotics-opens-booster-1-presale-for-companionship-and-development/",
       "source": "https://www.originofbots.com/humanoids?sortBy=rank",
-      "checked": "2026-12-26"
+      "checked": "2026-12-27"
     },
     {
       "id": "idol-aidol-2",
@@ -234,7 +234,7 @@
       "country": "South Korea",
       "reason": "Re-checked 2026-12-26: LG says CLOiD will appear in a bipedal form at CES 2027 (5 Jan); no specs, price or sales plan yet. Recheck after 5 Jan 2027. https://www.humanoidsdaily.com/news/lg-bipedal-cloid-ces-2027-world-premiere",
       "source": "https://www.koreajoongangdaily.com/business/lg-to-unveil-twolegged-humanoid-cloid-at-ces-2027/12998994",
-      "checked": "2026-12-26"
+      "checked": "2026-12-27"
     },
     {
       "id": "tuesday-labs-voxel",

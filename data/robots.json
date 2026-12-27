@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "note": "One entry per robot. 'sources' are the maker's own pages (or the maker's press releases). 'other_sources' are not official and are labeled that way on the site. null = not published or not yet verified; the site shows it as unverified. price_usd is the lowest listed price ('from'); price_max_usd, when present, is the top of the listed range. Chinese prices are converted at about 7.1 yuan to the dollar, euro prices at about 1.17 dollars.",
   "robots": [
     {
@@ -1470,7 +1470,7 @@
         "notes": "Wandercraft describes a full-body control algorithm that adapts to the load, a 3D sensor and vision stack, and a certifiable safety system meant to allow work without physical barriers. No SDK is published."
       },
       "summary": "Wandercraft's two-legged industrial humanoid, developed with Renault, built to carry heavy loads in factories. It has no head (the main camera sits between the shoulders), and Wandercraft expects first series deliveries in the first half of 2027.",
-      "spec_note": "Height, weight, DoF and battery are not published by Wandercraft (its Calvin page gives no figures, only 'first series delivery expected in H1 2027' and a target failure rate below 1 in 1,000). Renault's article and TechRepublic (Dec 14, 2026) give a carrying capacity of 40 to 50 kg. Wandercraft told Interesting Engineering that Calvin runs seven to eight hours continuously at customer sites, and says it is designed for 8 to 22 hours of operation a day; no per-charge battery figure is published, so battery is left empty. Trackers disagree and are not maker-confirmed: Origin of Bots gives about 170 cm and about 4 hours; humanoid.guide gives 170 cm, 80 kg, 28 DoF and 4 hours. Interesting Engineering (Dec 11, 2026) repeats the 40-50 kg load figure and gives no height, weight, DoF or battery; the 7-8 h continuous-operation quote is from this article. Rechecked 2026-12-19: no new official specs. Checked 2026-12-20: no new figures; maker product pages timed out, maker newsroom still confirms 12 customers. Checked 2026-12-21: Maker Calvin-40 page loaded (en.wandercraft.eu/calvin-40): still no height, weight, DoF, payload or battery; first series delivery still H1 2027, target failure rate below 1 in 1,000. The page links Wandercraft's Ekso Bionics acquisition (Oct 2026, medical exoskeletons, not Calvin). No new Calvin news since 2026-12-20; no laundry shown. Checked 2026-12-22: Maker Calvin page (en.wandercraft.eu/calvin-40) still gives no height, weight, DoF, payload or battery; first series delivery still H1 2027. No new Calvin press since 2026-12-21. Checked 2026-12-23: search found no new Calvin specs or press; height, weight, DoF and battery still unpublished by Wandercraft. Checked 2026-12-24: searches found no new Calvin-40 press or specs since 2026-12-23 (latest still TechRepublic Dec 14 and Interesting Engineering Dec 11). Height, weight, DoF and battery are still not published by Wandercraft; first series delivery still H1 2027.",
+      "spec_note": "Height, weight, DoF and battery are not published by Wandercraft (its Calvin page gives no figures, only 'first series delivery expected in H1 2027' and a target failure rate below 1 in 1,000). Renault's article and TechRepublic (Dec 14, 2026) give a carrying capacity of 40 to 50 kg. Wandercraft told Interesting Engineering that Calvin runs seven to eight hours continuously at customer sites, and says it is designed for 8 to 22 hours of operation a day; no per-charge battery figure is published, so battery is left empty. Trackers disagree and are not maker-confirmed: Origin of Bots gives about 170 cm and about 4 hours; humanoid.guide gives 170 cm, 80 kg, 28 DoF and 4 hours. Interesting Engineering (Dec 11, 2026) repeats the 40-50 kg load figure and gives no height, weight, DoF or battery; the 7-8 h continuous-operation quote is from this article. Rechecked 2026-12-19: no new official specs. Checked 2026-12-20: no new figures; maker product pages timed out, maker newsroom still confirms 12 customers. Checked 2026-12-21: Maker Calvin-40 page loaded (en.wandercraft.eu/calvin-40): still no height, weight, DoF, payload or battery; first series delivery still H1 2027, target failure rate below 1 in 1,000. The page links Wandercraft's Ekso Bionics acquisition (Oct 2026, medical exoskeletons, not Calvin). No new Calvin news since 2026-12-20; no laundry shown. Checked 2026-12-22: Maker Calvin page (en.wandercraft.eu/calvin-40) still gives no height, weight, DoF, payload or battery; first series delivery still H1 2027. No new Calvin press since 2026-12-21. Checked 2026-12-23: search found no new Calvin specs or press; height, weight, DoF and battery still unpublished by Wandercraft. Checked 2026-12-24: searches found no new Calvin-40 press or specs since 2026-12-23 (latest still TechRepublic Dec 14 and Interesting Engineering Dec 11). Height, weight, DoF and battery are still not published by Wandercraft; first series delivery still H1 2027. Checked 2026-12-27: no new official specs found in news search.",
       "sources": [
         "https://www.wandercraft.eu/calvin",
         "https://en.wandercraft.eu/calvin-40"
@@ -1491,7 +1491,7 @@
       "guides": [
         "how-robots-learn"
       ],
-      "last_checked": "2026-12-26",
+      "last_checked": "2026-12-27",
       "status": "needs_review"
     },
     {
@@ -1593,7 +1593,7 @@
         "notes": "Closed system (Tesla FSD-derived AI). No public SDK."
       },
       "summary": "Tesla's third-generation Optimus, a two-legged humanoid that Tesla says is redesigned from first principles and meant to learn tasks by watching people. It works inside Tesla first; the robot has not been shown publicly yet, and Musk expects volume production around late 2027.",
-      "spec_note": "Tesla has not published Gen 3 specs and has not shown the robot. The only figure Musk has given is 22 DoF per hand. Earlier height, weight and payload figures were for older versions or unofficial, so they were removed. Checked 2026-12-20: still no V3 reveal, specs or price; external deliveries targeted around end-2027. A reported December production push (Crypto Briefing, citing Kalshi) is not confirmed by Tesla. Checked 2026-12-21: searches found no V3 reveal, specs or price since 2026-12-20 (latest coverage still TeslaNorth Dec 4 and TIKR); a 'December 2026 pricing announced' page on makiuto.github.io is an unsourced content-farm page and was ignored. Checked 2026-12-22: still no V3 reveal, specs or price. Not a Tesla App (Oct 22, 2026) reports early Gen 3 production on a Fremont line and external deliveries around end-2027; no newer coverage found. Checked 2026-12-23: still no Gen 3 reveal, specs or price; bybotix (Dec 11, 2026) says Optimus is not for sale and has no sales channel. Checked 2026-12-24: still no Optimus Gen 3 reveal, specs or price; latest coverage is still TeslaNorth (Dec 4) and TIKR. A makiuto.github.io 'pricing announced' page reappeared in search and was ignored again as an unsourced content farm.",
+      "spec_note": "Tesla has not published Gen 3 specs and has not shown the robot. The only figure Musk has given is 22 DoF per hand. Earlier height, weight and payload figures were for older versions or unofficial, so they were removed. Checked 2026-12-20: still no V3 reveal, specs or price; external deliveries targeted around end-2027. A reported December production push (Crypto Briefing, citing Kalshi) is not confirmed by Tesla. Checked 2026-12-21: searches found no V3 reveal, specs or price since 2026-12-20 (latest coverage still TeslaNorth Dec 4 and TIKR); a 'December 2026 pricing announced' page on makiuto.github.io is an unsourced content-farm page and was ignored. Checked 2026-12-22: still no V3 reveal, specs or price. Not a Tesla App (Oct 22, 2026) reports early Gen 3 production on a Fremont line and external deliveries around end-2027; no newer coverage found. Checked 2026-12-23: still no Gen 3 reveal, specs or price; bybotix (Dec 11, 2026) says Optimus is not for sale and has no sales channel. Checked 2026-12-24: still no Optimus Gen 3 reveal, specs or price; latest coverage is still TeslaNorth (Dec 4) and TIKR. A makiuto.github.io 'pricing announced' page reappeared in search and was ignored again as an unsourced content farm. Checked 2026-12-27: no Gen 3 unveiling or new specs found in news search.",
       "sources": [
         "https://www.tesla.com/master-plan-part-4",
         "https://www.tesla.com/we-robot"
@@ -1613,7 +1613,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-26",
+      "last_checked": "2026-12-27",
       "status": "needs_review"
     },
     {
@@ -5215,6 +5215,28 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-27",
+      "robot": "wandercraft-calvin-40",
+      "name": "Calvin-40",
+      "maker": "Wandercraft",
+      "type": "changed",
+      "changes": [],
+      "updated": [
+        "Spec notes"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "robot": "tesla-optimus-gen3",
+      "name": "Optimus Gen 3",
+      "maker": "Tesla",
+      "type": "changed",
+      "changes": [],
+      "updated": [
+        "Spec notes"
+      ]
+    },
     {
       "date": "2026-12-26",
       "robot": "primebot-q1",
