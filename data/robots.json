@@ -125,7 +125,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-26",
+      "last_checked": "2026-12-27",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -337,7 +337,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-26",
+      "last_checked": "2026-12-27",
       "status": "ok"
     },
     {
@@ -1362,7 +1362,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-26",
+      "last_checked": "2026-12-27",
       "status": "ok",
       "tasks": {
         "laundry": {
