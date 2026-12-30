@@ -1,6 +1,6 @@
 {
   "note": "Humanoids found in trackers whose body type is not confirmed yet. The daily check adds a robot to robots.json once its maker confirms it walks on legs and it can be bought, pre-ordered or is sold to businesses.",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "robots": [
     {
       "id": "star-dynamics-xingmai-a",
@@ -106,9 +106,9 @@
       "name": "Booster 1",
       "maker": "Booster Robotics",
       "country": "China",
-      "reason": "Re-checked 2026-12-29: Unite.ai says reservations opened 16 Dec and presale 23 Dec 2026, but the presale video is labelled AI-generated and the real robot is only shown at a launch event with no date; form (legs vs other) still not stated. https://unite.ai/booster-robotics-opens-booster-1-presale-for-companionship-and-development",
+      "reason": "Re-checked 2026-12-30: IT Home via iFeng (23 Dec 2026) and Pandaily confirm presale opened 23 Dec with a RMB 99 deposit credited as RMB 4,099; 95 cm, 15 kg, 23 DoF, fabric body, self-docking seat charger; retail price not announced. Neither article says it walks on legs (Origin of Bots tracker lists it as bipedal). https://tech.ifeng.com/c/8z5QLlnnopm",
       "source": "https://www.originofbots.com/humanoids?sortBy=rank",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     {
       "id": "idol-aidol-2",
@@ -232,18 +232,18 @@
       "name": "CLOiD (two-legged version)",
       "maker": "LG Electronics",
       "country": "South Korea",
-      "reason": "Re-checked 2026-12-26: LG says CLOiD will appear in a bipedal form at CES 2027 (5 Jan); no specs, price or sales plan yet. Recheck after 5 Jan 2027. https://www.humanoidsdaily.com/news/lg-bipedal-cloid-ces-2027-world-premiere",
+      "reason": "Re-checked 2026-12-30: HWBusters (28 Dec 2026) says LG gave no specs, price or availability; first look 5 Jan 2027 at LG World Premiere. Recheck after 5 Jan 2027. https://hwbusters.com/news/lg-cloid-bipedal-humanoid-robot-ces-2027/",
       "source": "https://www.koreajoongangdaily.com/business/lg-to-unveil-twolegged-humanoid-cloid-at-ces-2027/12998994",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     {
       "id": "axibo-junior",
       "name": "Junior",
       "maker": "AXIBO",
       "country": "Canada",
-      "reason": "Re-checked 2026-12-29: Origin of Bots and Humanoids Daily (23 Dec 2026): 140 cm, free waitlist only (no paid pre-order, no price), orders and first shipments planned January 2027; legs not stated for Junior (the bipedal Clanker is Q4 2027). https://www.humanoidsdaily.com/news/axibo-five-humanoids-one-platform-junior-january-2027",
+      "reason": "Re-checked 2026-12-30: Origin of Bots (updated 23 Dec 2026) now marks Junior 'Bipedal' as confirmed against maker specs, about 140 cm; still only a free waitlist (no payment), orders and first shipments planned January 2027; price only a tracker estimate USD 15k-35k. Move once AXIBO opens paid orders. https://www.originofbots.com/robot/junior-axibo",
       "source": "https://www.originofbots.com/robot/junior-axibo",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     {
       "id": "yobotics-r2",
@@ -367,9 +367,18 @@
       "name": "NORA",
       "maker": "AgiBot",
       "country": "China",
-      "reason": "Found 2026-12-29: TechNode (29 Dec 2026) says 174 cm, 49 kg, 103 DoF with 6-DoF legs; unveiled as a concept version, commercial version due 2027, price not announced, only brand-partnership inquiries. Recheck in 2027.",
+      "reason": "Re-checked 2026-12-30: Origin of Bots (29 Dec 2026) confirms full-size bipedal, 174 cm, 49 kg, up to 103 DoF, but the unit shown is a concept model; commercial version expected 2027, only brand-partner inquiries, no price. https://www.originofbots.com/news/agibot-unveils-nora-a-lifelike-humanoid-performer-built-as-an-embodied-ai-idol",
       "source": "https://technode.com/2026/12/29/agibot-debuts-nora-humanoid-robot-with-human-like-looks-dance-skills-and-outfit-changing-capabilities",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "unsupervized-copaei",
+      "name": "CoPAEI",
+      "maker": "Unsupervized",
+      "country": "USA",
+      "reason": "Found 2026-12-30: Origin of Bots (tracker, updated 21 Dec 2026) lists a full-size modular bipedal humanoid made in the USA, USD 38,890, offered only through a pilot 'Founding Cohort' of ten institutions (two robots each); height, weight, DoF not published; legs not yet confirmed on the maker's own blog. https://www.originofbots.com/robot/copaei-unsupervized",
+      "source": "https://unsupervized.com/blog/introducing-copaei",
+      "checked": "2026-12-30"
     }
   ]
 }
