@@ -1,6 +1,6 @@
 {
   "note": "Humanoids found in trackers whose body type is not confirmed yet. The daily check adds a robot to robots.json once its maker confirms it walks on legs and it can be bought, pre-ordered or is sold to businesses.",
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "robots": [
     {
       "id": "star-dynamics-xingmai-a",
@@ -9,7 +9,7 @@
       "country": "China",
       "reason": "Re-checked 2026-12-24: Origin of Bots profile (citing chinahongrun.com release, 6 Dec 2026 Ningbo launch) now calls it bipedal with 173 cm, 60 kg, 31 DoF, 10 h, but this is tracker-only; no public purchase channel ('contact Star Dynamics'), price only a tracker estimate USD 45k-110k; no Chinese press found on locomotion or sales. https://www.originofbots.com/robot/xingmai-robot-model-a-star-dynamics",
       "source": "https://www.originofbots.com/humanoids",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "eir-skywalker-2",
@@ -18,7 +18,7 @@
       "country": "China",
       "reason": "Re-checked 2026-12-24: Gasgoo (Tianxingzhe No. 2) gives 165 cm, 55 kg, 55 DoF and a 3-DoF waist but never says bipedal and gives no price or sales status; no JD.com listing found; bipedal still tracker-only. https://autonews.gasgoo.com/articles/news/eir-technology-tencent-cloud-team-up-on-humanoid-robotics-ecosystem-deployment-70039086",
       "source": "https://www.originofbots.com/humanoids",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "nineray-raynex-g3",
@@ -27,7 +27,7 @@
       "country": "China",
       "reason": "Re-checked 2026-12-24: no new source; China Daily HK (Aug 2026) remains the only reliable source (legs confirmed); no price, orders or sales channel found in English or Chinese search; USD 200k only from blogs/trackers. https://www.chinadailyhk.com/hk/article/638064",
       "source": "https://www.originofbots.com/robot/raynex-g3-nineray-technology",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "robotis-ai-sapiens-k0",
@@ -36,7 +36,7 @@
       "country": "South Korea",
       "reason": "Re-checked 2026-12-24: ROBOTIS US K0 page still a teaser (1.3 m, no price, cart, pre-order or quote); Humanoids Daily (Apr 2026) gives 1.3 m, 34 kg, 23 DoF (6 per leg) and says final price not announced, full release 'later in 2026'; no sale found by year end. https://www.humanoidsdaily.com/news/robotis-enters-the-open-source-humanoid-arena-with-ai-sapiens-k0-platform",
       "source": "https://www.originofbots.com/robot/ai-sapiens-k0-by-robotis-details-specifications-rating",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "westlake-titan-01",
@@ -45,7 +45,7 @@
       "country": "China",
       "reason": "Re-checked 2026-12-26: Interesting Engineering (Mar 2026) describes leg motion (step length, leg lift, kicking a ball), so legs are effectively confirmed; still no specs, price or explicit sale of this unit. https://interestingengineering.com/ai-robotics/china-humanoid-robot-titan-01",
       "source": "https://www.originofbots.com/humanoids",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "phybot-m1",
@@ -54,7 +54,7 @@
       "country": "China",
       "reason": "Re-checked 2026-12-24: no new source; Humanoids Daily (Nov 2025) still gives only 172 cm and a sub-USD 42,000 target price, no leg statement, order page or sale; Chinese search found nothing new. https://www.humanoidsdaily.com/feed/phybot-m1-debuts-with-a-backflip-and-a-most-powerful-claim",
       "source": "https://www.originofbots.com/humanoids",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "intbot-nylo",
@@ -63,7 +63,7 @@
       "country": "USA",
       "reason": "Re-checked 2026-12-28: humanoid.press (tracker) lists bipedal walking and contact for pricing, citing only a video; Robostore sells an IntBot AI head for Unitree G1, suggesting Nylo may be a G1 with IntBot's head, but nothing official. https://humanoid.press/database/humanoid-press-database-intbot-nylo/",
       "source": "https://www.originofbots.com/humanoids",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "dobot-lumo",
@@ -72,7 +72,7 @@
       "country": "China",
       "reason": "Re-checked 2026-12-24: China Daily (Chinese) and 10jqka (5 Aug 2026 launch) give ~1.3 m and describe walking/'拟人步态' over varied terrain but never say bipedal and give no weight, DoF, price or sale/pre-order date. https://cn.chinadaily.com.cn/a/202608/05/WS6a72ef29a310d709c2fc1b05.html",
       "source": "https://www.originofbots.com/humanoids",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "robros-igris-max",
@@ -81,7 +81,7 @@
       "country": "South Korea",
       "reason": "Re-checked 2026-12-24: Korean press (KIDD, MTN) confirms Robros builds only bipedal humanoids and sells IGRIS-C (17+ sold) with an IGRIS-C+ (15-20 kg payload) planned, but none mention IGRIS-MAX; IGRIS-MAX data (30 kg payload, H1 2027) still tracker-only. https://kidd.co.kr/news/246398",
       "source": "https://www.originofbots.com/news/robros-unveils-igris-max-a-humanoid-built-to-carry-up-to-30-kg",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "ihub-robotics-karna",
@@ -90,7 +90,7 @@
       "country": "India",
       "reason": "Re-checked 2026-12-29: CircuitDigest interview calls Karna iHub's third-generation bipedal humanoid; Indian Defence News gives 62 kg, 24 DoF, 8-10 kg payload, up to 3 h; manufacturing scales up from Jan 2027, no price or orders yet. https://circuitdigest.com/interview/ihub-robotics-kerala-startup-building-almost-every-layer-of-its-humanoids-in-house",
       "source": "https://www.originofbots.com/robot/karna-ihub-robotics (maker: https://www.ihubrobotics.com/karna)",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "aeirobot-alice-5",
@@ -99,16 +99,16 @@
       "country": "South Korea",
       "reason": "Re-checked 2026-12-24: Digital Today (Oct 2026) confirms ALICE 5 is bipedal (DAPA defence cohort, RoboCup 2026 award) and KIDD shows it at ROBOTWORLD 2026, but no height/weight, price or launch/order channel found; ZDNet's USD 47,000 July 2026 target not confirmed as a launch. https://www.digitaltoday.co.kr/en/view/111325/arobot-selected-for-dapas-defense-innovation-firms-5th-cohort-to-push-humanoid-defense-commercialisation",
       "source": "https://www.originofbots.com/humanoids?sortBy=rank",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "booster-robotics-booster-1",
       "name": "Booster 1",
       "maker": "Booster Robotics",
       "country": "China",
-      "reason": "Re-checked 2026-12-30: IT Home via iFeng (23 Dec 2026) and Pandaily confirm presale opened 23 Dec with a RMB 99 deposit credited as RMB 4,099; 95 cm, 15 kg, 23 DoF, fabric body, self-docking seat charger; retail price not announced. Neither article says it walks on legs (Origin of Bots tracker lists it as bipedal). https://tech.ifeng.com/c/8z5QLlnnopm",
+      "reason": "Re-checked 2027-01-01: iFeng (29 Dec 2026) says Booster 1 builds on Booster's biped motion-control work, has four limbs and 'walks lightly', under 1 m, 15 kg, 23 DoF, but still no explicit 'two legs' statement; Unite.ai (23 Dec 2026) says the promo video is AI-generated and no physical robot has been shown yet. Presale since 23 Dec (RMB 99 deposit credited as RMB 4,099); retail price not announced. Move once a real unit is shown walking. https://tech.ifeng.com/c/8zFP0nlXOKw",
       "source": "https://www.originofbots.com/humanoids?sortBy=rank",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "idol-aidol-2",
@@ -117,7 +117,7 @@
       "country": "Russia",
       "reason": "Re-checked 2026-12-24: no new source; Origin of Bots (15 Dec 2026) still the only source for AIdol 2.0 as a legged OEM platform from RUB 5.5 million with trials in 2027; BFM covers only the Nov 2025 AIdol 1 debut; no partner or order found. https://www.originofbots.com/news/aidol-20-the-robot-that-fell-on-stage-is-back-as-a-platform-for-other-brands",
       "source": "https://www.originofbots.com/humanoids?sortBy=rank",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "generative-bionics-gene-01",
@@ -126,7 +126,7 @@
       "country": "Italy",
       "reason": "Re-checked 2026-12-28: A3/automate.org (Jul 2026) now calls GENE.01 a 'bipedal humanoid', so legs are confirmed; still no price, orders or sales model. https://www.automate.org/robotics/industry-insights/research-rockets-raas-generative-bionics-journey-to-industrial-humanoids",
       "source": "https://en.ilsole24ore.com/art/generative-bionics-gene01-humanoid-robot-ready-AJXCHEQ",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "genisom-ne01",
@@ -135,7 +135,7 @@
       "country": "China",
       "reason": "Re-checked 2026-12-26: Gasgoo (WAIC 2026) confirms bipedal; still no specs, price or sale. https://autonews.gasgoo.com/articles/other/waic-2026-following-quadrupeds-genisom-ais-humanoid-robot-has-arrived-2079206713583435776",
       "source": "https://www.originofbots.com/news/genisom-ne01-humanoid-runs-down-rocky-slopes-after-winning-two-mount-taishan-titles",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "agile-robots-agile-one-sn",
@@ -144,7 +144,7 @@
       "country": "Germany",
       "reason": "Re-checked 2026-12-26: TechRepublic (Oct 2026) gives 1.4 m, 43 kg, 71 DoF, availability early 2027, but nothing on legs vs wheels and no price. https://techrepublic.com/article/news-nvidia-agile-one-sn-humanoid-robot",
       "source": "https://www.automate.org/robotics/news/agile-robots-launches-agile-one-sn-a-humanoid-reference-platform-built-on-nvidia-isaac-gr00t",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "highlanders-n",
@@ -153,7 +153,7 @@
       "country": "Japan",
       "reason": "Re-checked 2026-12-24: DX Magazine (Dec 2026) reports a walking demo at SEMICON Japan, 31 DoF, and mass production with Mitsubishi Motors from summer 2027. A CEATEC release (Oct 2026) says shipping starts in 2027 (payload 8 kg per arm, 12 kg with both). Still no explicit bipedal statement, height, weight, price or order channel. https://dxmagazine.jp/news/20261215950470/ ; https://www.techno-edge.net/release/prtimes2/20261013/24914.html",
       "source": "https://humanoid.press/database/database-n/",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "akinrobotics-akinci-5",
@@ -162,7 +162,7 @@
       "country": "Türkiye",
       "reason": "Re-checked 2026-12-24: AA via Foreks (18 Oct 2026) confirms it is bipedal (128 cm, 42 kg, 19 DoF, ~1.5 h swappable battery) and says it is in the series-production stage, but sale is planned only for the end of 2027, with no price or ordering. https://www.foreks.com/haber/detay/6ad49ae558b1b941c208c400/AA/tr/konya-da-gelistirilen-insansi-robot-akinci-5-seri-uretim-asamasinda-18-10-26/",
       "source": "https://raillynews.com/2026/10/akinrobotics-announces-launch-date-for-indigenous-humanoid-robot-akinci-5/",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "chengdu-hric-honghu-2",
@@ -171,7 +171,7 @@
       "country": "China",
       "reason": "Re-checked 2026-12-26: iFeng (7 Dec 2026) confirms bipedal, 2.05 m, 100 kg, 74 DoF; only partnerships, no orders, price or mass production. https://tech.ifeng.com/c/8yemqg3GbPl",
       "source": "https://cbgc.scol.com.cn/news/8205447 ; https://ithome.com/1/037/853.htm",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "zoomlion-z01",
@@ -180,7 +180,7 @@
       "country": "China",
       "reason": "Re-checked 2026-12-26: 10jqka (21 Dec 2026) confirms a bipedal humanoid (双足人形机器人); mass production follows once the humanoid factory runs; no external sales, price, height or weight. https://stock.10jqka.com.cn/20261221/c683077000.shtml",
       "source": "https://www.roboticstomorrow.com/news/2026/06/10/zoomlions-humanoid-robot-z01-shines-at-komatek-2026-showcasing-advances-in-embodied-ai-and-industrial-robotics/26693/",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "galbot-fullsize-biped-2026",
@@ -189,7 +189,7 @@
       "country": "China",
       "reason": "Re-checked 2026-12-25: Gasgoo (14 Dec 2026) confirms Galbot unveiled a new-generation full-sized bipedal humanoid at its 9 Dec 2026 Ecosystem Conference, but gives no name, specs, price or sales status. https://autonews.gasgoo.com/articles/news/galbot-unveils-full-sized-bipedal-humanoid-robot-2132463983831220225",
       "source": "https://finance.sina.cn/stock/jdts/2026-12-10/detail-inkcrwsc6051467.d.html",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "galaxea-dynamics-kengo",
@@ -198,7 +198,7 @@
       "country": "China",
       "reason": "Re-checked 2026-12-24: IT Home confirms it is bipedal (single-joint torque >130 N·m) but says Galaxea has not released specs or price. No sale or order channel was found. https://www.ithome.com/0/958/651.htm",
       "source": "https://www.originofbots.com/robot/kengo-by-galaxea-dynamics-details-specifications-rating",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "seres-airob-r11",
@@ -207,7 +207,7 @@
       "country": "China",
       "reason": "Re-checked 2026-12-26: QbitAI (20 Dec 2026) says R11 is in pilot deployment in AITO stores only, not for sale; form not stated. https://qbitai.com/2026/12/518025.html",
       "source": "https://cnevpost.com/2026/12/15/seres-launches-airob-robotics-brand/",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "clone-robotics-clone-alpha",
@@ -216,7 +216,7 @@
       "country": "Poland/US",
       "reason": "Re-checked 2026-12-24: Mike Kalil (27 Dec 2025) says Clone's full-body Protoclone 'has yet to demonstrate bipedal locomotion'; an untethered biped is still only a goal. Pre-orders are reported for hands and torso prototypes, and no newer source shows Clone Alpha walking. https://mikekalil.com/blog/clone-robotics-walking-synthetic-human/",
       "source": "https://robozaps.com/categories/humanoids",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "axl-imperial-mark-one",
@@ -225,25 +225,25 @@
       "country": "Greece",
       "reason": "Industrial humanoid (two arms, dexterous hands) deployed at KAFEA TERRA coffee plants; press says only that it 'moves independently' - legs vs wheels not confirmed, and no external sales/pricing found (may be in-group deployment only).",
       "source": "https://greekherald.com.au/news/greece-unveils-its-first-humanoid-robot-for-factory-work/",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "lg-cloid-biped",
       "name": "CLOiD (two-legged version)",
       "maker": "LG Electronics",
       "country": "South Korea",
-      "reason": "Re-checked 2026-12-30: HWBusters (28 Dec 2026) says LG gave no specs, price or availability; first look 5 Jan 2027 at LG World Premiere. Recheck after 5 Jan 2027. https://hwbusters.com/news/lg-cloid-bipedal-humanoid-robot-ces-2027/",
+      "reason": "Re-checked 2027-01-01: Korea JoongAng Daily (29 Dec 2026) says CLOiD 'has gained the ability to walk on two legs', to be unveiled 5 Jan 2027; plans are industrial for now and an analyst calls it a showcase rather than a product. No specs, price or availability. Recheck after 5 Jan 2027. https://www.koreajoongangdaily.com/business/hands-legs-and-a-twist-koreas-humanoids-gear-up-for-ces-2027/13038328",
       "source": "https://www.koreajoongangdaily.com/business/lg-to-unveil-twolegged-humanoid-cloid-at-ces-2027/12998994",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "axibo-junior",
       "name": "Junior",
       "maker": "AXIBO",
       "country": "Canada",
-      "reason": "Re-checked 2026-12-30: Origin of Bots (updated 23 Dec 2026) now marks Junior 'Bipedal' as confirmed against maker specs, about 140 cm; still only a free waitlist (no payment), orders and first shipments planned January 2027; price only a tracker estimate USD 15k-35k. Move once AXIBO opens paid orders. https://www.originofbots.com/robot/junior-axibo",
+      "reason": "Re-checked 2027-01-01: Humanoids Daily (23 Dec 2026) says AXIBO takes waitlist sign-ups without payment, has not published a price, and plans sales and first shipments in January 2027; no paid orders found yet. Origin of Bots (tracker) lists Junior as bipedal, about 140 cm. Move once AXIBO opens paid orders. https://www.humanoidsdaily.com/news/axibo-five-humanoids-one-platform-junior-january-2027",
       "source": "https://www.originofbots.com/robot/junior-axibo",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "yobotics-r2",
@@ -252,7 +252,7 @@
       "country": "China",
       "reason": "Re-checked 2026-12-29: Origin of Bots maker page (1.7 m, 46 kg, 33 DoF) does not state R2's leg layout and says Yobotics has moved on to the bipedal E1 (already listed); R2 looks discontinued. https://www.originofbots.com/companies/models/yobotics",
       "source": "https://www.originofbots.com/humanoids",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "zeroth-jupiter",
@@ -261,7 +261,7 @@
       "country": "China",
       "reason": "Re-checked 2026-12-29: Origin of Bots (17 Feb 2026) says Jupiter supports walking and running and was listed on Zeroth's store at USD 89,999 (sold out, no pre-order); Pandaily calls it a CES 2026 concept/preview; humanoid.guide (tracker) gives 165 cm, 60 kg, 30 DoF, USD 131,999. Maker page zeroth0.com still unreadable. https://www.originofbots.com/news/zeroths-jupiter-humanoid-debuts-amid-m1-launch-buzz",
       "source": "https://www.originofbots.com/robot/jupiter-by-zeroth-details-specifications-rating",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "tlibot-t1",
@@ -270,7 +270,7 @@
       "country": "China",
       "reason": "Re-checked 2026-12-29: Origin of Bots also lists TLIBOT Tianzhen Z1 (167 cm, ~45 kg, up to 40 DoF, quote on request, tracker est. USD 35k) and Tianling L3 (138 cm, ~38 kg) as bipedal, possibly the same line as T1; all tracker-only, page itself says full launch still ahead. https://www.originofbots.com/robot/tianzhen-z1-tlibot",
       "source": "https://humanoid.guide/welcome-tlibot-t1/",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "rokae-human-x",
@@ -279,7 +279,7 @@
       "country": "China",
       "reason": "Re-checked 2026-12-29: Xinhua WRC 2026 coverage of ROKAE lists only the wheeled Zhuoxing H1; GrabaRobot catalogue (170 cm, 75 kg, quote) is the only Human.X source; no first-party or press confirmation it exists as a product. https://www.news.cn/tech/20260819/7f5d37a4a1d84b908bab1ce1380fada3/c.html",
       "source": "https://www.originofbots.com/robot/humanx-by-rokae-details-specifications-rating",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "topstar-star",
@@ -288,7 +288,7 @@
       "country": "China",
       "reason": "Re-checked 2026-12-29: Pandaily (9 Nov 2026) confirms bipedal, 172 cm, 72 kg, 7-axis arms, 10 kg two-arm payload, unveiled at TOPS DAY 7 Nov 2026; no price, orders or customers. https://pandaily.com/topstar-star-industrial-biped-humanoid-s400-five-axis-machine",
       "source": "https://autonews.gasgoo.com/articles/news/topstar-unveils-industrial-bipedal-humanoid-robot-star-2120371531565408257",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "youibot-lever",
@@ -297,7 +297,7 @@
       "country": "China",
       "reason": "Re-checked 2026-12-29: 36Kr Japan says YOUIBOT's Tianyan series spans bipedal, wheeled, quadruped and tracked models but does not name LEVER; still tracker-only, no price or sale. https://36kr.jp/346963/",
       "source": "https://humanoid.guide/product/youibot-lever/",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "vinmotion-motion-2",
@@ -306,7 +306,7 @@
       "country": "Vietnam",
       "reason": "Re-checked 2026-12-29: Mike Kalil (30 Dec 2025) describes a humanlike walking gait and a 40 kg lift demo; no specs, price or sales channel. Smaller sibling MiniMotion (Origin of Bots) also not on sale. https://mikekalil.com/blog/vietnam-vinmotion-motion2-humanoid-robot/",
       "source": "https://humanoid.press/database/database-vinmotion-motion-2/",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "digit-robotics-xiaqi",
@@ -315,7 +315,7 @@
       "country": "China",
       "reason": "Re-checked 2026-12-29: Origin of Bots (tracker) lists bipedal walking, 169 cm, 69 kg, ~2 h, USD 75k estimate; KrASIA reports orders across Digit's products but not by model. Do not confuse with Digit's leg/wheel Xingxingxia P01. https://www.originofbots.com/robot/xiaqi-x02-by-digit-robotics-details-specifications-rating",
       "source": "https://humanoid.guide/product/xiaqi/",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "general-autonomy-taara",
@@ -324,7 +324,7 @@
       "country": "India",
       "reason": "Found 2026-12-29: India TV (17 Dec 2026) calls it a bipedal humanoid co-developed with the Indian Army; Origin of Bots (tracker) gives 143 cm, 60 kg, 23 DoF, 3-4 h and order via sales quote (tracker est. USD 25-50k). Sale to businesses not confirmed by maker or press.",
       "source": "https://www.indiatvnews.com/news/india/meet-taara-indian-army-s-new-bipedal-humanoid-robot-for-future-warfare-2026-12-17-1062128",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "speedbot-weldroid-w1",
@@ -333,7 +333,7 @@
       "country": "China",
       "reason": "Found 2026-12-29: Origin of Bots (tracker only) lists a bipedal welding humanoid (170 cm, 60 kg, 27 DoF, 30 kg payload) launched 4 Nov 2026, sales quote, shipyard work from end 2026; no maker or press confirmation read yet.",
       "source": "https://www.originofbots.com/robot/weldroid-w1-speedbot-robotics",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "ymbot-e3",
@@ -342,7 +342,7 @@
       "country": "China",
       "reason": "Found 2026-12-29: Origin of Bots and humanoid.guide (trackers) list a bipedal research humanoid (~140 cm, 35 kg, 27 DoF, ROS2) sold to institutions on request, shown at WRC Aug 2026; no maker or press confirmation read yet.",
       "source": "https://www.originofbots.com/robot/ymbot-e3-jiangsu-yunmu-intelligent-manufacturing-technology-co-ltd",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "ymbot-c2",
@@ -351,7 +351,7 @@
       "country": "China",
       "reason": "Found 2026-12-29: Origin of Bots (tracker only) lists a bipedal lifelike-face service humanoid (~175 cm, 55 kg, 65-73 DoF) by sales quote; no maker or press confirmation read yet.",
       "source": "https://www.originofbots.com/robot/ymbot-c2-jiangsu-yunmu-intelligent-manufacturing-technology-co-ltd",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "xspecies-homie",
@@ -360,7 +360,7 @@
       "country": "India",
       "reason": "Found 2026-12-29: Origin of Bots (tracker only) lists a bipedal home/service humanoid (165 cm, 70 kg, 31 DoF, 15 kg payload) on a pre-order waitlist, tracker est. USD 15k; no maker or press confirmation read yet.",
       "source": "https://www.originofbots.com/robot/homie-xspecies-ai",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "agibot-nora",
@@ -369,7 +369,7 @@
       "country": "China",
       "reason": "Re-checked 2026-12-30: Origin of Bots (29 Dec 2026) confirms full-size bipedal, 174 cm, 49 kg, up to 103 DoF, but the unit shown is a concept model; commercial version expected 2027, only brand-partner inquiries, no price. https://www.originofbots.com/news/agibot-unveils-nora-a-lifelike-humanoid-performer-built-as-an-embodied-ai-idol",
       "source": "https://technode.com/2026/12/29/agibot-debuts-nora-humanoid-robot-with-human-like-looks-dance-skills-and-outfit-changing-capabilities",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "id": "unsupervized-copaei",
@@ -378,7 +378,25 @@
       "country": "USA",
       "reason": "Found 2026-12-30: Origin of Bots (tracker, updated 21 Dec 2026) lists a full-size modular bipedal humanoid made in the USA, USD 38,890, offered only through a pilot 'Founding Cohort' of ten institutions (two robots each); height, weight, DoF not published; legs not yet confirmed on the maker's own blog. https://www.originofbots.com/robot/copaei-unsupervized",
       "source": "https://unsupervized.com/blog/introducing-copaei",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "gon-future-kuki",
+      "name": "KUKI",
+      "maker": "GON FUTURE (KARMAAI)",
+      "country": "China",
+      "reason": "Found 2027-01-01: GON FUTURE's own press release (GlobeNewswire, 22 Dec 2026) calls KUKI a 'biped humanoid robot', one of four KARMAAI companion robots at CES 2027 (booth 41015); no specs, price or sales channel for KUKI yet. Legs confirmed; sale not confirmed.",
+      "source": "https://www.globenewswire.com/news-release/2026/12/22/3425924/0/en/engineered-to-be-trusted-gon-future-brings-full-chain-embodied-ai-ecosystem-to-ces-2027.html",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "simplexity-a7",
+      "name": "A7",
+      "maker": "Simplexity Robotics",
+      "country": "China",
+      "reason": "Found 2027-01-01: The Robot Daily (28 Dec 2026, citing a 26 Dec company release) calls A7 'a full-size general-purpose bipedal humanoid' launching at CES 2027 (booth 40729); Simplexity has disclosed no height, weight, payload, price or ship date. Its wheeled i7 Pro and iX are already sold (not eligible). Legs press-confirmed; sale not confirmed.",
+      "source": "https://therobotdaily.com/simplexity-a7-bipedal-humanoid-last-ces-2027",
+      "checked": "2027-01-01"
     }
   ]
 }

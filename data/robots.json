@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "note": "One entry per robot. 'sources' are the maker's own pages (or the maker's press releases). 'other_sources' are not official and are labeled that way on the site. null = not published or not yet verified; the site shows it as unverified. price_usd is the lowest listed price ('from'); price_max_usd, when present, is the top of the listed range. Chinese prices are converted at about 7.1 yuan to the dollar, euro prices at about 1.17 dollars.",
   "robots": [
     {
@@ -41,7 +41,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -75,7 +75,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -125,7 +125,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -170,7 +170,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -216,7 +216,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -251,7 +251,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -287,7 +287,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -337,7 +337,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok"
     },
     {
@@ -380,7 +380,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -417,7 +417,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -453,7 +453,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -497,7 +497,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -541,7 +541,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -577,7 +577,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -622,7 +622,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -659,7 +659,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -695,7 +695,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -740,7 +740,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -775,7 +775,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -812,7 +812,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -847,7 +847,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -881,7 +881,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok"
     },
     {
@@ -920,7 +920,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -955,7 +955,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1000,7 +1000,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok"
     },
     {
@@ -1033,7 +1033,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1074,7 +1074,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1107,7 +1107,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1148,7 +1148,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "tasks": {
         "laundry": {
@@ -1198,7 +1198,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1241,7 +1241,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1279,7 +1279,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok"
     },
     {
@@ -1319,7 +1319,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok"
     },
     {
@@ -1364,7 +1364,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "tasks": {
         "laundry": {
@@ -1406,7 +1406,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok"
     },
     {
@@ -1447,7 +1447,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok"
     },
     {
@@ -1494,7 +1494,7 @@
       "guides": [
         "how-robots-learn"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "needs_review"
     },
     {
@@ -1529,7 +1529,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1571,7 +1571,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok"
     },
     {
@@ -1581,7 +1581,7 @@
       "country": "USA",
       "form": "Bipedal",
       "availability": "Not for sale",
-      "availability_note": "Used inside Tesla. Optimus V3 was not shown at Tesla's Dec 3, 2026 shareholder meeting and has no reveal date; Musk said no orders would open in December and expects robots 'made at scale' around Q4 2027. Reports say Tesla will probably rent rather than sell Optimus.",
+      "availability_note": "Used inside Tesla. On 31 Dec 2026 Tesla posted the first official Optimus Gen 3 video on X (robots playing soccer, carrying a sofa, moving groceries; Tesla says fully autonomous, no teleoperation). The video says it is not currently available for sale; no price or delivery date. Musk expects robots 'made at scale' around Q4 2027. Reports say Tesla will probably rent rather than sell Optimus.",
       "price_usd": null,
       "price_note": "No list price. Musk's long-term target is under $20,000 to $30,000 at scale (estimate).",
       "height_cm": null,
@@ -1595,13 +1595,15 @@
         "sdk": null,
         "notes": "Closed system (Tesla FSD-derived AI). No public SDK."
       },
-      "summary": "Tesla's third-generation Optimus, a two-legged humanoid that Tesla says is redesigned from first principles and meant to learn tasks by watching people. It works inside Tesla first; the robot has not been shown publicly yet, and Musk expects volume production around late 2027.",
-      "spec_note": "Tesla has not published Gen 3 specs and has not shown the robot. The only figure Musk has given is 22 DoF per hand. Earlier height, weight and payload figures were for older versions or unofficial, so they were removed. Checked 2026-12-20: still no V3 reveal, specs or price; external deliveries targeted around end-2027. A reported December production push (Crypto Briefing, citing Kalshi) is not confirmed by Tesla. Checked 2026-12-21: searches found no V3 reveal, specs or price since 2026-12-20 (latest coverage still TeslaNorth Dec 4 and TIKR); a 'December 2026 pricing announced' page on makiuto.github.io is an unsourced content-farm page and was ignored. Checked 2026-12-22: still no V3 reveal, specs or price. Not a Tesla App (Oct 22, 2026) reports early Gen 3 production on a Fremont line and external deliveries around end-2027; no newer coverage found. Checked 2026-12-23: still no Gen 3 reveal, specs or price; bybotix (Dec 11, 2026) says Optimus is not for sale and has no sales channel. Checked 2026-12-24: still no Optimus Gen 3 reveal, specs or price; latest coverage is still TeslaNorth (Dec 4) and TIKR. A makiuto.github.io 'pricing announced' page reappeared in search and was ignored again as an unsourced content farm. Checked 2026-12-27: no Gen 3 unveiling or new specs found in news search. Checked 2026-12-28: no new maker or press source; still unconfirmed as above. Checked 2026-12-30: news and tracker scan found no new maker or press figures; maker pages could not be fetched this run.",
+      "summary": "Tesla's third-generation Optimus, a two-legged humanoid with slim five-fingered hands, meant to learn tasks by watching people. Tesla first showed it in a video on 31 Dec 2026; it works inside Tesla first and is not for sale, with volume production expected around late 2027.",
+      "spec_note": "Tesla has not published Gen 3 specs. The first official video (Tesla on X, 31 Dec 2026) gives no height, weight, DoF, speed or price (Humanoids Daily). The only figure Musk has given is 22 DoF per hand. Earlier height, weight and payload figures were for older versions or unofficial, so they were removed.",
       "sources": [
         "https://www.tesla.com/master-plan-part-4",
-        "https://www.tesla.com/we-robot"
+        "https://www.tesla.com/we-robot",
+        "https://x.com/Tesla/status/2138675713834365309"
       ],
       "other_sources": [
+        "https://www.humanoidsdaily.com/news/tesla-reveals-optimus-gen-3-video-soccer",
         "https://teslanorth.com/2026/12/04/tesla-optimus-gen-3-humanoids-summit/",
         "https://www.tikr.com/blog/musk-says-optimus-will-have-a-great-hand-no-demo-robot-has-optimus-v3-is-already-8-months-late",
         "https://humanoid.press/database/humanoid-press-database-tesla-optimus-3/",
@@ -1616,7 +1618,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "needs_review"
     },
     {
@@ -1648,7 +1650,7 @@
       "guides": [
         "how-robots-learn"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok"
     },
     {
@@ -1682,7 +1684,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1717,7 +1719,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13",
       "form": "Bipedal"
@@ -1762,7 +1764,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1797,7 +1799,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1832,7 +1834,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1876,7 +1878,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13",
       "price_max_usd": 34700
@@ -1912,7 +1914,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13",
       "price_max_usd": 28000
@@ -1948,7 +1950,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -1992,7 +1994,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2034,7 +2036,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2070,7 +2072,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2106,7 +2108,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2150,7 +2152,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2194,7 +2196,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2229,7 +2231,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2266,7 +2268,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2311,7 +2313,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13",
       "form": "Bipedal"
@@ -2356,7 +2358,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2392,7 +2394,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2427,7 +2429,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13",
       "price_max_usd": 72000
@@ -2465,7 +2467,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2504,7 +2506,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2537,7 +2539,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13",
       "form": "Bipedal"
@@ -2575,7 +2577,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2616,7 +2618,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2659,7 +2661,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2703,7 +2705,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2746,7 +2748,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13",
       "price_max_usd": null
@@ -2783,7 +2785,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2818,7 +2820,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2854,7 +2856,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13",
       "price_max_usd": 120000
@@ -2899,7 +2901,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -2935,7 +2937,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13",
       "price_max_usd": null
@@ -2971,7 +2973,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13",
       "price_max_usd": 34000
@@ -3015,7 +3017,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -3051,7 +3053,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -3094,7 +3096,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -3106,7 +3108,7 @@
       "availability": "For sale",
       "availability_note": "The first batch of the Bridge Geek Edition went on sale in September 2026, with the OpenBridge open-source developer program.",
       "price_usd": 3999,
-      "price_note": "List price from HumanoidStore open data (checked 2026-10), not an official quote.",
+      "price_note": "List price from HumanoidStore open data (checked 2026-10), not an official quote. In China the Geek Edition launched at ¥8,888 (about $1,250) and a later batch was priced ¥12,888 (about $1,800), per SMZDM (Dec 2026); the first batch sold out within days.",
       "height_cm": 88,
       "weight_kg": 13,
       "dof": 21,
@@ -3124,14 +3126,15 @@
       "other_sources": [
         "https://humanoidstore.co/robots/zeroth-bridge",
         "https://humanoidstore.co/data",
-        "https://www.roboticstomorrow.com/news/2026/09/02/zeroth-launches-bridge-the-worlds-first-ai-native-embodied-robot-and-openbridge-open-source-ecosystem/27030/"
+        "https://www.roboticstomorrow.com/news/2026/09/02/zeroth-launches-bridge-the-worlds-first-ai-native-embodied-robot-and-openbridge-open-source-ecosystem/27030/",
+        "https://post.smzdm.com/p/aggg6pv7/"
       ],
       "refresh": null,
       "guides": [
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13",
       "form": "Bipedal"
@@ -3169,7 +3172,7 @@
         "walking-policy-sim-first",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13",
       "price_max_usd": 2899
@@ -3219,7 +3222,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "needs_review",
       "added": "2026-12-13"
     },
@@ -3259,7 +3262,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "needs_review",
       "added": "2026-12-13"
     },
@@ -3299,7 +3302,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -3343,7 +3346,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "needs_review",
       "added": "2026-12-13"
     },
@@ -3392,7 +3395,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -3439,7 +3442,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -3484,7 +3487,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "needs_review",
       "added": "2026-12-13"
     },
@@ -3529,7 +3532,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "needs_review",
       "added": "2026-12-13"
     },
@@ -3567,7 +3570,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -3606,7 +3609,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -3649,7 +3652,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -3697,7 +3700,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13",
       "price_max_usd": null
@@ -3745,7 +3748,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -3787,7 +3790,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "needs_review",
       "added": "2026-12-13",
       "price_max_usd": null
@@ -3832,7 +3835,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13",
       "price_max_usd": null
@@ -3872,7 +3875,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -3918,7 +3921,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13",
       "price_max_usd": null
@@ -3958,7 +3961,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13",
       "price_max_usd": null
@@ -3996,7 +3999,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13"
     },
@@ -4043,7 +4046,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "needs_review",
       "added": "2026-12-13"
     },
@@ -4076,7 +4079,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-13",
       "form": "Bipedal"
@@ -4119,7 +4122,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-14"
     },
@@ -4157,7 +4160,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "needs_review",
       "added": "2026-12-14"
     },
@@ -4196,7 +4199,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-14"
     },
@@ -4236,7 +4239,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "needs_review",
       "added": "2026-12-14"
     },
@@ -4279,7 +4282,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "needs_review",
       "added": "2026-12-14"
     },
@@ -4318,7 +4321,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-14"
     },
@@ -4364,7 +4367,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "needs_review",
       "added": "2026-12-14"
     },
@@ -4408,7 +4411,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "needs_review",
       "added": "2026-12-14"
     },
@@ -4451,7 +4454,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-14"
     },
@@ -4494,7 +4497,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "needs_review",
       "added": "2026-12-14"
     },
@@ -4505,7 +4508,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "id": "magiclab-magicbot-x1",
       "name": "MagicBot X1",
       "maker": "MagicLab",
@@ -4545,7 +4548,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "id": "keenon-xman-l1",
       "name": "XMAN-L1",
       "maker": "KEENON Robotics",
@@ -4590,7 +4593,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "id": "lumos-nix",
       "name": "NIX",
       "maker": "Lumos Robotics",
@@ -4636,7 +4639,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "id": "rotaku-domo",
       "name": "Domo",
       "maker": "ROTAKU",
@@ -4675,7 +4678,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "id": "ubtech-walker-c",
       "name": "Walker C",
       "maker": "UBTECH Robotics",
@@ -4714,7 +4717,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "id": "noetix-dora",
       "name": "Dora",
       "maker": "Noetix Robotics",
@@ -4788,7 +4791,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-14"
     },
@@ -4833,7 +4836,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-14"
     },
@@ -4877,7 +4880,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "needs_review",
       "added": "2026-12-14"
     },
@@ -4922,7 +4925,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "needs_review",
       "added": "2026-12-14"
     },
@@ -4967,7 +4970,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-15"
     },
@@ -5009,7 +5012,7 @@
         "safety-checklist"
       ],
       "status": "ok",
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "added": "2026-12-18"
     },
     {
@@ -5056,7 +5059,7 @@
         "safety-checklist"
       ],
       "status": "needs_review",
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "added": "2026-12-18"
     },
     {
@@ -5100,7 +5103,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-22"
     },
@@ -5141,7 +5144,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-22"
     },
@@ -5183,7 +5186,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "needs_review",
       "added": "2026-12-24"
     },
@@ -5216,7 +5219,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "status": "ok",
       "added": "2026-12-26"
     },
@@ -5227,7 +5230,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "added": "2026-12-28",
       "id": "tuesday-labs-voxel",
       "name": "Voxel Series-1",
@@ -5271,7 +5274,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "added": "2026-12-28",
       "id": "infiforce-yuanzi",
       "name": "Yuanzi (Little Atom)",
@@ -5311,7 +5314,7 @@
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2026-12-31",
+      "last_checked": "2027-01-01",
       "added": "2026-12-28",
       "id": "igus-humanoid-open-platform",
       "name": "Humanoid Open Platform (NimbRo-OP2X)",
@@ -5346,6 +5349,33 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2027-01-01",
+      "robot": "tesla-optimus-gen3",
+      "name": "Optimus Gen 3",
+      "maker": "Tesla",
+      "type": "changed",
+      "changes": [],
+      "updated": [
+        "Description",
+        "Availability note",
+        "Spec notes",
+        "Official sources",
+        "Other sources"
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "robot": "zeroth-bridge",
+      "name": "Bridge",
+      "maker": "Zeroth",
+      "type": "changed",
+      "changes": [],
+      "updated": [
+        "Price details",
+        "Other sources"
+      ]
+    },
     {
       "date": "2026-12-31",
       "robot": "ubtech-walker-s3",
