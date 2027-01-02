@@ -5205,7 +5205,12 @@
       "battery_hours": 8,
       "payload_kg": null,
       "dof": null,
-      "software": "Donut Robotics plans to put its own donut Gamma AI chip into cinnamon 2 and later models.",
+      "software": {
+        "languages": [],
+        "ros2": false,
+        "sdk": null,
+        "notes": "Donut Robotics plans to put its own donut Gamma AI chip into cinnamon 2 and later models."
+      },
       "summary": "A 173 cm, 60 kg walking humanoid from Japan's Donut Robotics, leased to builders for site inspection and security and shown operating a backhoe with Nishimatsu Construction.",
       "spec_note": "Height, weight, up to 8 h runtime and lease terms are from MONOist (24 Dec 2026). DoF and payload are not published. The maker's site covers only the older cinnamon Guide and cinnamon Z.",
       "sources": [],

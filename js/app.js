@@ -71,7 +71,8 @@
   function fmt(v, unit) { return v == null ? null : v + (unit || ""); }
   function langs(r) {
     if (!r.software) return null;
-    var out = r.software.languages.slice();
+    if (typeof r.software === "string") r.software = { languages: [], ros2: false, sdk: null, notes: r.software }; // tolerate a plain note
+    var out = (r.software.languages || []).slice();
     if (r.software.ros2) out.push("ROS 2");
     return out.length ? out.join(", ") : "None public";
   }
