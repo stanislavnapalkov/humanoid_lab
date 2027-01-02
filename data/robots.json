@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "note": "One entry per robot. 'sources' are the maker's own pages (or the maker's press releases). 'other_sources' are not official and are labeled that way on the site. null = not published or not yet verified; the site shows it as unverified. price_usd is the lowest listed price ('from'); price_max_usd, when present, is the top of the listed range. Chinese prices are converted at about 7.1 yuan to the dollar, euro prices at about 1.17 dollars.",
   "robots": [
     {
@@ -1581,9 +1581,9 @@
       "country": "USA",
       "form": "Bipedal",
       "availability": "Not for sale",
-      "availability_note": "Used inside Tesla. On 31 Dec 2026 Tesla posted the first official Optimus Gen 3 video on X (robots playing soccer, carrying a sofa, moving groceries; Tesla says fully autonomous, no teleoperation). The video says it is not currently available for sale; no price or delivery date. Musk expects robots 'made at scale' around Q4 2027. Reports say Tesla will probably rent rather than sell Optimus.",
+      "availability_note": "Not for sale. Tesla started early production on its high-volume line in Fremont in October 2026 and calls these its first production-quality bots (Q3 2026 shareholder letter); the first units work inside Tesla and at its Optimus Academy, a training area where robots practise real tasks. Tesla's first Gen 3 video (31 Dec 2026, on X and YouTube) ends with 'not currently available for sale' and gives no price or date. On the Q3 2026 call Musk said deliveries to outside companies should begin around the end of 2027, and that a rate of 20,000 robots a week will take at least a year.",
       "price_usd": null,
-      "price_note": "No list price. Musk's long-term target is under $20,000 to $30,000 at scale (estimate).",
+      "price_note": "No list price. Musk has said he expects Optimus to cost under $20,000 to $30,000 once made at scale (a target, not a price).",
       "height_cm": null,
       "weight_kg": null,
       "battery_hours": null,
@@ -1595,31 +1595,31 @@
         "sdk": null,
         "notes": "Closed system (Tesla FSD-derived AI). No public SDK."
       },
-      "summary": "Tesla's third-generation Optimus, a two-legged humanoid with slim five-fingered hands, meant to learn tasks by watching people. Tesla first showed it in a video on 31 Dec 2026; it works inside Tesla first and is not for sale, with volume production expected around late 2027.",
-      "spec_note": "Tesla has not published Gen 3 specs. The first official video (Tesla on X, 31 Dec 2026) gives no height, weight, DoF, speed or price (Humanoids Daily). The only figure Musk has given is 22 DoF per hand. Earlier height, weight and payload figures were for older versions or unofficial, so they were removed.",
+      "summary": "Tesla's third-generation Optimus, a two-legged humanoid with new five-fingered hands whose motors sit in the slim forearm. In Tesla's first video (31 Dec 2026) robots play soccer, carry a sofa together and move groceries on their own, using only their cameras and onboard AI. It works inside Tesla first; outside deliveries are expected around late 2027.",
+      "spec_note": "Tesla has not published Gen 3 specs: the 31 Dec 2026 video gives no height, weight, speed, battery, actuator count or price. The one figure Tesla has given is a hand with 22 degrees of freedom (Musk). The 173 cm and 57 kg that spec databases list come from Optimus Gen 2, and their payload, speed, runtime and total DoF numbers disagree with each other (for example 28+, 50+, 72 or 73 DoF) and are estimates, so they are not shown here.",
       "sources": [
+        "https://x.com/Tesla/status/2138675713834365309",
+        "https://ir.tesla.com/",
         "https://www.tesla.com/master-plan-part-4",
-        "https://www.tesla.com/we-robot",
-        "https://x.com/Tesla/status/2138675713834365309"
+        "https://www.tesla.com/we-robot"
       ],
       "other_sources": [
         "https://www.humanoidsdaily.com/news/tesla-reveals-optimus-gen-3-video-soccer",
-        "https://teslanorth.com/2026/12/04/tesla-optimus-gen-3-humanoids-summit/",
-        "https://www.tikr.com/blog/musk-says-optimus-will-have-a-great-hand-no-demo-robot-has-optimus-v3-is-already-8-months-late",
-        "https://humanoid.press/database/humanoid-press-database-tesla-optimus-3/",
-        "https://aiwiki.ai/wiki/tesla_optimus_gen_3",
-        "https://www.neoteo.com/en/tesla-optimus-reservations-may-open-around-the-humanoids-summit",
-        "https://teslanewswire.com/articles/tesla-optimus-v3-gen-3-no-reveal-date-shareholder-meeting-dec-2026",
+        "https://www.invenglobal.com/articles/30691/no-teleop-tesla-unveils-optimus-gen-3-playing-soccer",
+        "https://www.notateslaapp.com/news/5282/tesla-unveils-optimus-3-playing-soccer-on-its-own-video",
+        "https://techcrunch.com/2026/10/21/tesla-stars-optimus-robot-production-in-california-as-profit-falls-43/",
+        "https://decrypt.co/381624/teslas-profit-drops-musk-robots-driverless-cabs",
         "https://finance.yahoo.com/markets/stocks/article/teslas-optimus-v3-robot-is-8-months-late-and-musk-still-isnt-saying-when-well-see-it-170918981.html",
-        "https://notateslaapp.com/news/4866/tesla-officially-begins-optimus-robot-production"
+        "https://www.teslarati.com/elon-musk-tesla-optimus-autonomous-tennis-ball-catch-next-year",
+        "https://en.wikipedia.org/wiki/Optimus_(robot)"
       ],
       "refresh": null,
       "guides": [
         "how-robots-learn",
         "safety-checklist"
       ],
-      "last_checked": "2027-01-01",
-      "status": "needs_review"
+      "last_checked": "2027-01-02",
+      "status": "ok"
     },
     {
       "id": "xiaomi-cyberone",
@@ -5349,6 +5349,22 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2027-01-02",
+      "robot": "tesla-optimus-gen3",
+      "name": "Optimus Gen 3",
+      "maker": "Tesla",
+      "type": "changed",
+      "changes": [],
+      "updated": [
+        "Description",
+        "Availability note",
+        "Price details",
+        "Spec notes",
+        "Official sources",
+        "Other sources"
+      ]
+    },
     {
       "date": "2027-01-01",
       "robot": "tesla-optimus-gen3",
